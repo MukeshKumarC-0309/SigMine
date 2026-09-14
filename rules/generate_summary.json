@@ -1,0 +1,1640 @@
+{
+  "signals_seen": 148,
+  "rules_generated": 146,
+  "skipped_no_signal": 2,
+  "validation_failures": 0,
+  "validation_pass_rate": "146/146",
+  "invalid": [],
+  "skipped": [
+    "CA_PetiPotam_etw_rpc_efsr_5_6.evtx",
+    "Persistence_Winsock_Catalog Change EventId_1.evtx"
+  ],
+  "rules": [
+    {
+      "sample": "CA_keefarce_keepass_credump.evtx",
+      "tactic": "Credential Access",
+      "technique": null,
+      "rule_id": "5602e9fd-6cd9-59a7-bae4-e1bb70f8140e",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\CA_keefarce_keepass_credump.yml"
+    },
+    {
+      "sample": "CVE-2020-0796_SMBV3Ghost_LocalPrivEsc_Sysmon_3_1_10.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "f1597945-b6d3-5548-91c7-aac4cd85f370",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\CVE-2020-0796_SMBV3Ghost_LocalPrivEsc_Sysmon_3_1_10.yml"
+    },
+    {
+      "sample": "DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "36ca13a3-7faf-51fc-bddf-32d744e0160a",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.yml"
+    },
+    {
+      "sample": "DE_EventLog_Service_Crashed.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "f8ce94d8-68e8-5443-9aad-f018b56951d7",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\DE_EventLog_Service_Crashed.yml"
+    },
+    {
+      "sample": "DE_ProcessHerpaderping_Sysmon_11_10_1_7.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "d2b07d47-ff26-5ef0-ba7e-d55b06d611a3",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\DE_ProcessHerpaderping_Sysmon_11_10_1_7.yml"
+    },
+    {
+      "sample": "DE_UAC_Disabled_Sysmon_12_13.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "02994fde-10e5-5ede-9067-0d47b11ae838",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\DE_UAC_Disabled_Sysmon_12_13.yml"
+    },
+    {
+      "sample": "DE_remote_eventlog_svc_crash_byt3bl33d3r_sysmon_17_1_3.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "b858fd53-9f42-561c-a43b-b0825846e175",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\DE_remote_eventlog_svc_crash_byt3bl33d3r_sysmon_17_1_3.yml"
+    },
+    {
+      "sample": "DE_sysmon-3-rdp-tun.evtx",
+      "tactic": "Command and Control",
+      "technique": null,
+      "rule_id": "93df7243-d3cb-54fe-b0f8-3107780f02f4",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\DE_sysmon-3-rdp-tun.yml"
+    },
+    {
+      "sample": "DE_timestomp_and_dll_sideloading_and_RunPersist.evtx",
+      "tactic": "Malware",
+      "technique": null,
+      "rule_id": "2f569599-87fa-52d1-b6f5-342470f3065a",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\DE_timestomp_and_dll_sideloading_and_RunPersist.yml"
+    },
+    {
+      "sample": "DSE_bypass_BYOV_TDL_dummydriver_sysmon_6_7_13.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "06e52391-f399-59be-831d-a722dbfa7b4f",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\DSE_bypass_BYOV_TDL_dummydriver_sysmon_6_7_13.yml"
+    },
+    {
+      "sample": "EfsPotato_sysmon_17_18_privesc_seimpersonate_to_system.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "786a3a5c-e7e7-5aa1-a010-dc1a918f930a",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\EfsPotato_sysmon_17_18_privesc_seimpersonate_to_system.yml"
+    },
+    {
+      "sample": "Exec_sysmon_meterpreter_reversetcp_msipackage.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "d90e6675-0298-5655-935e-fc9d53b8478d",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Exec_sysmon_meterpreter_reversetcp_msipackage.yml"
+    },
+    {
+      "sample": "ImpersonateUser-via local Pass The Hash Sysmon and Security.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "4c9886ac-f24a-56b7-a092-99e0da2d6fb6",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\ImpersonateUser-via local Pass The Hash Sysmon and Security.yml"
+    },
+    {
+      "sample": "LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "642b8dbb-959f-5ae2-800d-b26b8c46e0b3",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1.yml"
+    },
+    {
+      "sample": "LM_PowershellRemoting_sysmon_1_wsmprovhost.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "d4654cc4-c561-52d5-ae1c-d4b786207c61",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\LM_PowershellRemoting_sysmon_1_wsmprovhost.yml"
+    },
+    {
+      "sample": "LM_impacket_docmexec_mmc_sysmon_01.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "998357a4-1d99-58a3-af1d-59a50e315767",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\LM_impacket_docmexec_mmc_sysmon_01.yml"
+    },
+    {
+      "sample": "LM_sysmon_1_12_13_3_tsclient_SharpRdp.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "c8197c46-33bc-5491-a3a1-d4d162af2ed6",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\LM_sysmon_1_12_13_3_tsclient_SharpRdp.yml"
+    },
+    {
+      "sample": "LM_sysmon_3_12_13_1_SharpRDP.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "d8ba92a2-4e91-5a12-896a-fa5edf66bc37",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\LM_sysmon_3_12_13_1_SharpRDP.yml"
+    },
+    {
+      "sample": "LM_sysmon_psexec_smb_meterpreter.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "804d2ad6-1b4b-5ed1-8a36-3f96bca21e77",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\LM_sysmon_psexec_smb_meterpreter.yml"
+    },
+    {
+      "sample": "LM_typical_IIS_webshell_sysmon_1_10_traces.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "753e3726-1ea7-53bf-945e-e3e2b01e0961",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\LM_typical_IIS_webshell_sysmon_1_10_traces.yml"
+    },
+    {
+      "sample": "LM_winrm_exec_sysmon_1_winrshost.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "2b61a32b-1a17-526e-82c6-4cdbe56eae96",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\LM_winrm_exec_sysmon_1_winrshost.yml"
+    },
+    {
+      "sample": "LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "31aabf5e-1bd3-556c-9e60-a19e5c19b8af",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.yml"
+    },
+    {
+      "sample": "LM_wmiexec_impacket_sysmon_whoami.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "970af5e0-faa7-5dbb-89f8-f1cb02537391",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\LM_wmiexec_impacket_sysmon_whoami.yml"
+    },
+    {
+      "sample": "PanacheSysmon_vs_AtomicRedTeam01.evtx",
+      "tactic": "AutomatedTestingTools",
+      "technique": null,
+      "rule_id": "95749d7b-52b1-5568-b260-607482e9db83",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\PanacheSysmon_vs_AtomicRedTeam01.yml"
+    },
+    {
+      "sample": "PrivEsc_Imperson_NetSvc_to_Sys_Decoder_Sysmon_1_17_18.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "fb180a2e-31d7-5f74-b80e-20118e66138e",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\PrivEsc_Imperson_NetSvc_to_Sys_Decoder_Sysmon_1_17_18.yml"
+    },
+    {
+      "sample": "RogueWinRM.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "1adf60b6-8ab2-5dba-ae5e-043742bb7517",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\RogueWinRM.yml"
+    },
+    {
+      "sample": "Sysmon 7  Update Session Orchestrator Dll Hijack.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "6a1b94e2-495e-53bd-ace8-dd96812720dc",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon 7  Update Session Orchestrator Dll Hijack.yml"
+    },
+    {
+      "sample": "Sysmon 7 dllhijack_cdpsshims_CDPSvc.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "6bae022c-bd1e-5a0c-8f4d-889b4cba7ceb",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon 7 dllhijack_cdpsshims_CDPSvc.yml"
+    },
+    {
+      "sample": "Sysmon_13_1_UACBypass_SDCLTBypass.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "562e78de-a2f6-54e4-8982-64c132b76603",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_13_1_UACBypass_SDCLTBypass.yml"
+    },
+    {
+      "sample": "Sysmon_13_1_UAC_Bypass_EventVwrBypass.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "66bcaa7c-6c06-5154-bf5e-abac4d32ee99",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_13_1_UAC_Bypass_EventVwrBypass.yml"
+    },
+    {
+      "sample": "Sysmon_Exec_CompiledHTML.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "66e5a0df-1d07-5d85-ab76-91d8c509ba79",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_Exec_CompiledHTML.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_22.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "ba9ad5a4-2125-5edf-ab56-c1d407dd6022",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_22.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_23.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "136773e0-0a64-5df3-8c50-f732c70f4019",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_23.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_30.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "8a13d924-47ca-5f68-9f6b-8f1370cd65b9",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_30.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_32.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "9a49f2e6-e50c-5c66-beaa-f08d93f7eb41",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_32.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_33.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "311d2890-ada8-57a1-9254-fc0d363975a3",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_33.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_34.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "48752e21-9964-5e99-932b-c79f3e3fb856",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_34.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_36_FileCreate.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "d4a39b61-c6d6-5043-8fec-d8714b9b9eab",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_36_FileCreate.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_37_FileCreate.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "49fc0bfb-0821-501e-854c-04a1ff2264b6",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_37_FileCreate.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_38.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "711b0730-a1bd-5217-8630-38d7134c2964",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_38.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_39.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "bd059df4-68e8-54ba-9c1a-4ada2d4c6667",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_39.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_41.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "8d28cfb6-405b-5c1f-bba9-51e0e8ca3696",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_41.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_43.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "51ada249-4c0b-5daa-a916-383b0a455837",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_43.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_45.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "373a4895-7464-5de5-ba5e-732b08bb159d",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_45.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_53.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "bc1cee24-0291-5e38-80db-c23116efa621",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_53.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_54.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "ee31ebc5-3ad6-5094-82c0-cb4d9c3f64a3",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_54.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_56.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "323658f0-734d-5438-b7b5-2e0d4d4ac6bd",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_56.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_63.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "89b24d5d-77a3-5ef0-aab2-b466b75ea132",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_63.yml"
+    },
+    {
+      "sample": "Sysmon_UACME_64.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "06f5535a-ce6d-5021-9985-09f789e9ab95",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_UACME_64.yml"
+    },
+    {
+      "sample": "Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "a7d58c6c-3b77-5f28-8b28-43bd7cf9d506",
+      "selections": [
+        "selection_parent_child"
+      ],
+      "out": "rules\\Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.yml"
+    },
+    {
+      "sample": "Sysmon_uacme_58.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "578d37a4-1769-5d1e-bf74-9abc3fa12e80",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\Sysmon_uacme_58.yml"
+    },
+    {
+      "sample": "UACME_59_Sysmon.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "210ae6af-a049-5e22-b1c7-fcd2e4263faf",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\UACME_59_Sysmon.1.yml"
+    },
+    {
+      "sample": "UACME_59_Sysmon.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "ad47526a-6167-51e9-8811-abed58424bcf",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\UACME_59_Sysmon.yml"
+    },
+    {
+      "sample": "UACME_61_Changepk.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "4f5cd1b5-f020-5d62-8be9-7cf4b1d0fc7e",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\UACME_61_Changepk.yml"
+    },
+    {
+      "sample": "apt10_jjs_sideloading_prochollowing_persist_as_service_sysmon_1_7_8_13.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "466b8895-0d56-5f33-b918-da103308a1e8",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\apt10_jjs_sideloading_prochollowing_persist_as_service_sysmon_1_7_8_13.yml"
+    },
+    {
+      "sample": "babyshark_mimikatz_powershell.evtx",
+      "tactic": "Credential Access",
+      "technique": null,
+      "rule_id": "b01aef05-2aa4-505e-8dfd-dbd39f27a786",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\babyshark_mimikatz_powershell.yml"
+    },
+    {
+      "sample": "de_hiding_files_via_attrib_cmdlet.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "8b9c0933-a1e0-5109-9a8f-e95597744f8c",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\de_hiding_files_via_attrib_cmdlet.yml"
+    },
+    {
+      "sample": "de_portforward_netsh_rdp_sysmon_13_1.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "e0fb5ee4-3611-5151-b829-f01c841f16cd",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\de_portforward_netsh_rdp_sysmon_13_1.yml"
+    },
+    {
+      "sample": "discovery_sysmon_1_iis_pwd_and_config_discovery_appcmd.evtx",
+      "tactic": "Credential Access",
+      "technique": null,
+      "rule_id": "675cb3cf-483f-5016-9fcf-67dc779f7233",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\discovery_sysmon_1_iis_pwd_and_config_discovery_appcmd.yml"
+    },
+    {
+      "sample": "eop_appcontainer_il_broker_filewrite.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "524e8ba6-95bb-58f4-85ec-fb6cbf8596e5",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\eop_appcontainer_il_broker_filewrite.yml"
+    },
+    {
+      "sample": "evasion_codeinj_odzhan_conhost_sysmon_10_1.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "5e501aaa-0a6b-5d04-a491-035a5f65d6e6",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\evasion_codeinj_odzhan_conhost_sysmon_10_1.yml"
+    },
+    {
+      "sample": "evasion_codeinj_odzhan_spoolsv_sysmon_10_1.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "69a009d2-a7fb-54ee-9def-eb397428238d",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\evasion_codeinj_odzhan_spoolsv_sysmon_10_1.yml"
+    },
+    {
+      "sample": "evasion_execution_imageload_wuauclt_lolbas.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "b34b69c8-8de7-58d7-ba6a-9bde14d0d7d0",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\evasion_execution_imageload_wuauclt_lolbas.yml"
+    },
+    {
+      "sample": "exec_driveby_cve-2018-15982_sysmon_1_10.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "25a28b82-d3a9-53f3-99ef-29fd52c03e94",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_driveby_cve-2018-15982_sysmon_1_10.yml"
+    },
+    {
+      "sample": "exec_emotet_sysmon_1.evtx",
+      "tactic": "emotet",
+      "technique": null,
+      "rule_id": "765242b2-dcf0-588e-a814-0a90036a0979",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_emotet_sysmon_1.yml"
+    },
+    {
+      "sample": "exec_msxsl_xsl_sysmon_1_7.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "08c62ef9-6fe2-5242-af72-7273b1d2a39c",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_msxsl_xsl_sysmon_1_7.yml"
+    },
+    {
+      "sample": "exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "f7db0b61-a10a-58fc-8ecf-b6f4ee838f8b",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.yml"
+    },
+    {
+      "sample": "exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "fe903034-eeaf-5e01-8fbe-d5e9be5b774d",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.yml"
+    },
+    {
+      "sample": "exec_sysmon_1_11_lolbin_rundll32_shdocvw_openurl.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "01e17ad2-3eff-58f9-883e-dd7075ba8768",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_sysmon_1_11_lolbin_rundll32_shdocvw_openurl.yml"
+    },
+    {
+      "sample": "exec_sysmon_1_11_lolbin_rundll32_zipfldr_RouteTheCall.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "30c077e1-0eb9-5eaf-b844-5e467f97d091",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_sysmon_1_11_lolbin_rundll32_zipfldr_RouteTheCall.yml"
+    },
+    {
+      "sample": "exec_sysmon_1_7_jscript9_defense_evasion.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "58377d83-0502-526e-a85b-6d58097f5691",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_sysmon_1_7_jscript9_defense_evasion.yml"
+    },
+    {
+      "sample": "exec_sysmon_1_ftp.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "3386f1a5-6038-596b-935e-742c37f79ddf",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_sysmon_1_ftp.yml"
+    },
+    {
+      "sample": "exec_sysmon_1_lolbin_pcalua.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "ed68b047-9882-5cb8-8608-1d67455e00ea",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_sysmon_1_lolbin_pcalua.yml"
+    },
+    {
+      "sample": "exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "e340fb9b-5b52-5b42-8ecf-3329f0c9814f",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.yml"
+    },
+    {
+      "sample": "exec_sysmon_1_lolbin_rundll32_advpack_RegisterOCX.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "0a1d3b01-28e1-5638-b3d3-955d394aa7fa",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_sysmon_1_lolbin_rundll32_advpack_RegisterOCX.yml"
+    },
+    {
+      "sample": "exec_sysmon_1_rundll32_pcwutl_LaunchApplication.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "f33dfd9f-d343-5407-ad9d-bf6a48390392",
+      "selections": [
+        "selection_parent_child"
+      ],
+      "out": "rules\\exec_sysmon_1_rundll32_pcwutl_LaunchApplication.yml"
+    },
+    {
+      "sample": "exec_sysmon_lobin_regsvr32_sct.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "594691cf-5f1f-505e-8fc8-14b57fd78318",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_sysmon_lobin_regsvr32_sct.yml"
+    },
+    {
+      "sample": "exec_wmic_xsl_internet_sysmon_3_1_11.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "94fd6cf8-0706-5df6-85a6-83088d7c6acf",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\exec_wmic_xsl_internet_sysmon_3_1_11.yml"
+    },
+    {
+      "sample": "execution_evasion_visual_studio_prebuild_event.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "94ead486-3da9-5d23-a788-8518ad426acb",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\execution_evasion_visual_studio_prebuild_event.yml"
+    },
+    {
+      "sample": "faxhell_sysmon_7_1_18_3_bindshell_dllhijack.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "efe90b11-3b97-5ebb-b11f-4b76d4fa208f",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\faxhell_sysmon_7_1_18_3_bindshell_dllhijack.yml"
+    },
+    {
+      "sample": "lm_remote_registry_sysmon_1_13_3.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "07511510-ba85-5410-8fec-e3b60bbcd706",
+      "selections": [
+        "selection_parent_child"
+      ],
+      "out": "rules\\lm_remote_registry_sysmon_1_13_3.yml"
+    },
+    {
+      "sample": "lm_sysmon_18_remshell_over_namedpipe.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "eb3a8a47-6ce5-5a13-84e8-bf60c3797d43",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\lm_sysmon_18_remshell_over_namedpipe.yml"
+    },
+    {
+      "sample": "maldoc_mshta_via_shellbrowserwind_rundll32.evtx",
+      "tactic": "Other",
+      "technique": null,
+      "rule_id": "fee43b95-27ba-5f02-ba13-930459927dd9",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\maldoc_mshta_via_shellbrowserwind_rundll32.yml"
+    },
+    {
+      "sample": "panache_sysmon_vs_EDRTestingScript.evtx",
+      "tactic": "AutomatedTestingTools",
+      "technique": null,
+      "rule_id": "7e85acdc-f0a2-5e92-895f-b1a522eaf2c9",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\panache_sysmon_vs_EDRTestingScript.yml"
+    },
+    {
+      "sample": "persist_firefox_comhijack_sysmon_11_13_7_1.evtx",
+      "tactic": "Persistence",
+      "technique": null,
+      "rule_id": "559784ed-ceba-571c-8290-3cad2f577def",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\persist_firefox_comhijack_sysmon_11_13_7_1.yml"
+    },
+    {
+      "sample": "persistence_SilentProcessExit_ImageHijack_sysmon_13_1.evtx",
+      "tactic": "Persistence",
+      "technique": null,
+      "rule_id": "e4d87473-010b-58e5-8077-2ec3bfb63395",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\persistence_SilentProcessExit_ImageHijack_sysmon_13_1.yml"
+    },
+    {
+      "sample": "persistence_accessibility_features_osk_sysmon1.evtx",
+      "tactic": "Persistence",
+      "technique": null,
+      "rule_id": "53105800-fd86-50d4-bf39-45762557b95a",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\persistence_accessibility_features_osk_sysmon1.yml"
+    },
+    {
+      "sample": "persistence_sysmon_11_13_1_shime_appfix.evtx",
+      "tactic": "Persistence",
+      "technique": null,
+      "rule_id": "01f06f23-967b-5e8a-885c-b781aeed5e4c",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\persistence_sysmon_11_13_1_shime_appfix.yml"
+    },
+    {
+      "sample": "powercat_revShell_sysmon_1_3.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "01289d0d-bb22-5779-9d7e-0f72e21757e6",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\powercat_revShell_sysmon_1_3.yml"
+    },
+    {
+      "sample": "ppl_bypass_ppldump_knowdll_hijack_sysmon_security.evtx",
+      "tactic": "Credential Access",
+      "technique": null,
+      "rule_id": "ceb63f9b-2453-5e94-b59a-28165bb3bf4a",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\ppl_bypass_ppldump_knowdll_hijack_sysmon_security.yml"
+    },
+    {
+      "sample": "privesc_roguepotato_sysmon_17_18.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "a585ccf1-db51-5caf-8154-c40619b940b8",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\privesc_roguepotato_sysmon_17_18.yml"
+    },
+    {
+      "sample": "privesc_rotten_potato_from_webshell_metasploit_sysmon_1_8_3.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "9546dfe2-6d30-5f23-9d25-6389e26be4b2",
+      "selections": [
+        "selection_parent_child"
+      ],
+      "out": "rules\\privesc_rotten_potato_from_webshell_metasploit_sysmon_1_8_3.yml"
+    },
+    {
+      "sample": "privesc_seimpersonate_tosys_spoolsv_sysmon_17_18.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "a489adce-42fa-5820-8b1c-1be87a489ad6",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\privesc_seimpersonate_tosys_spoolsv_sysmon_17_18.yml"
+    },
+    {
+      "sample": "privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "35b33628-3fc7-5daa-9b48-205137fa6222",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.yml"
+    },
+    {
+      "sample": "privesc_spoolsv_spl_file_write_sysmon11.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "56b5f6cf-eb21-5536-a63d-3929695c54aa",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\privesc_spoolsv_spl_file_write_sysmon11.yml"
+    },
+    {
+      "sample": "privesc_sysmon_cve_20201030_spooler.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "060a175a-4935-5cbd-894c-952ccedd5762",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\privesc_sysmon_cve_20201030_spooler.yml"
+    },
+    {
+      "sample": "privesc_unquoted_svc_sysmon_1_11.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "586d12d2-b06a-5277-8f6b-1987d23abfba",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\privesc_unquoted_svc_sysmon_1_11.yml"
+    },
+    {
+      "sample": "remote_file_copy_system_proc_file_write_sysmon_11.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "3e79d42c-fc2f-5883-91e2-ee137b90189c",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\remote_file_copy_system_proc_file_write_sysmon_11.yml"
+    },
+    {
+      "sample": "revshell_cmd_svchost_sysmon_1.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "9ba9f2d7-5633-53b5-96a8-3991621f607d",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\revshell_cmd_svchost_sysmon_1.yml"
+    },
+    {
+      "sample": "rundll32_cmd_schtask.evtx",
+      "tactic": "Malware",
+      "technique": null,
+      "rule_id": "750a7d8a-7abe-5921-b207-add6a1c8f836",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\rundll32_cmd_schtask.yml"
+    },
+    {
+      "sample": "rundll32_hollowing_wermgr_masquerading.evtx",
+      "tactic": "Malware",
+      "technique": null,
+      "rule_id": "ebaee356-ece3-56ca-b385-e9e01e577df8",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\rundll32_hollowing_wermgr_masquerading.yml"
+    },
+    {
+      "sample": "sharprdp_sysmon_7_mstscax.dll.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "fce2109b-efb6-5b0b-aeee-3fa22cbd5521",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sharprdp_sysmon_7_mstscax.dll.yml"
+    },
+    {
+      "sample": "sideloading_injection_persistence_run_key.evtx",
+      "tactic": "Malware",
+      "technique": null,
+      "rule_id": "8462e1cc-6f7e-515c-b4d3-ef5a393094cb",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sideloading_injection_persistence_run_key.yml"
+    },
+    {
+      "sample": "sideloading_uacbypass_rundll32_injection_c2.evtx",
+      "tactic": "Malware",
+      "technique": null,
+      "rule_id": "72d94a46-08a6-5c13-9332-9124444c9496",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sideloading_uacbypass_rundll32_injection_c2.yml"
+    },
+    {
+      "sample": "sideloading_wwlib_sysmon_7_1_11.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "5ae5c9a8-ab2d-5fdf-9d91-618d11fbae8a",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sideloading_wwlib_sysmon_7_1_11.yml"
+    },
+    {
+      "sample": "smbmap_upload_exec_sysmon.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "9368d4e5-2c4b-5a41-bca0-cdad702ceec5",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\smbmap_upload_exec_sysmon.yml"
+    },
+    {
+      "sample": "susp_explorer_exec.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "3e85f62b-ff5b-554f-8c8a-b15462a3a157",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\susp_explorer_exec.yml"
+    },
+    {
+      "sample": "susp_explorer_exec_root_cmdline_@rimpq_@CyberRaiju.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "32b4521d-3987-5cd0-980c-88c480b7323e",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\susp_explorer_exec_root_cmdline_@rimpq_@CyberRaiju.yml"
+    },
+    {
+      "sample": "sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.evtx",
+      "tactic": "Credential Access",
+      "technique": null,
+      "rule_id": "fd35187b-840d-54b3-8803-12264799c5ce",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.yml"
+    },
+    {
+      "sample": "sysmon_10_1_memdump_comsvcs_minidump.evtx",
+      "tactic": "Credential Access",
+      "technique": null,
+      "rule_id": "61314054-a973-53be-a428-5bebe44d682d",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_10_1_memdump_comsvcs_minidump.yml"
+    },
+    {
+      "sample": "sysmon_10_1_ppid_spoofing.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "4868041b-8d65-54a4-a06a-371cd7ff5637",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_10_1_ppid_spoofing.yml"
+    },
+    {
+      "sample": "sysmon_11_1_15_WScriptBypassUAC.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "983ddb10-6c06-5faa-863a-31937eea3cb0",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_11_1_15_WScriptBypassUAC.yml"
+    },
+    {
+      "sample": "sysmon_11_1_7_uacbypass_cliconfg.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "f2098689-8848-5406-a81a-ccdcf910e65c",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_11_1_7_uacbypass_cliconfg.yml"
+    },
+    {
+      "sample": "sysmon_11_1_lolbas_downldr_desktopimgdownldr.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "2077fbf9-adb1-5e6b-a04d-3e22830aa830",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_11_1_lolbas_downldr_desktopimgdownldr.yml"
+    },
+    {
+      "sample": "sysmon_11_7_1_uacbypass_windirectory_mocking.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "91282f97-da4e-54ef-8bcf-178032e086c2",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_11_7_1_uacbypass_windirectory_mocking.yml"
+    },
+    {
+      "sample": "sysmon_13_1_12_11_perfmonUACBypass.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "8d28d1f0-73dc-5452-960f-f3ee9d7be736",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_13_1_12_11_perfmonUACBypass.yml"
+    },
+    {
+      "sample": "sysmon_13_1_compmgmtlauncherUACBypass.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "e3046a12-f26e-5c85-b5cc-c82744cd74c4",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_13_1_compmgmtlauncherUACBypass.yml"
+    },
+    {
+      "sample": "sysmon_13_1_meterpreter_getsystem_NamedPipeImpersonation.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "80bd5cde-828c-52f3-baf5-c3d8d3853a4b",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_13_1_meterpreter_getsystem_NamedPipeImpersonation.yml"
+    },
+    {
+      "sample": "sysmon_13_1_persistence_via_winlogon_shell.evtx",
+      "tactic": "Persistence",
+      "technique": null,
+      "rule_id": "93080300-d3f5-587f-8ef5-e317c727cafa",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_13_1_persistence_via_winlogon_shell.yml"
+    },
+    {
+      "sample": "sysmon_13_keylogger_directx.evtx",
+      "tactic": "Credential Access",
+      "technique": null,
+      "rule_id": "c6faef82-6f0a-5def-b04c-1bd5d24db9e9",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_13_keylogger_directx.yml"
+    },
+    {
+      "sample": "sysmon_13_rdp_settings_tampering.evtx",
+      "tactic": "Defense Evasion",
+      "technique": null,
+      "rule_id": "f0090c65-b1f9-534d-8f4e-c47a1b01520d",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_13_rdp_settings_tampering.yml"
+    },
+    {
+      "sample": "sysmon_1_11_exec_as_system_via_schedtask.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "e09587a2-7b1c-5e54-a44c-c4a49c276cac",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_1_11_exec_as_system_via_schedtask.yml"
+    },
+    {
+      "sample": "sysmon_1_11_rundll32_cpl_ostap.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "5ec5d87b-2423-597a-99e3-36d6c05072a0",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_1_11_rundll32_cpl_ostap.yml"
+    },
+    {
+      "sample": "sysmon_1_13_11_cmstp_ini_uacbypass.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "78082f15-eadc-57c3-adcc-e714b630a843",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_1_13_11_cmstp_ini_uacbypass.yml"
+    },
+    {
+      "sample": "sysmon_1_13_UACBypass_AppPath_Control.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "adc1d2f5-87a0-5517-9be3-4f850cc03b87",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_1_13_UACBypass_AppPath_Control.yml"
+    },
+    {
+      "sample": "sysmon_1_7_11_mcx2prov_uacbypass.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "332eeb32-657b-51f5-9cdc-f38f0069211a",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_1_7_11_mcx2prov_uacbypass.yml"
+    },
+    {
+      "sample": "sysmon_1_7_11_migwiz.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "3f0b7cd1-06d0-5422-baac-15060cf95e8d",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_1_7_11_migwiz.yml"
+    },
+    {
+      "sample": "sysmon_1_7_11_sysprep_uacbypass.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "c89cdea0-b5f8-5c09-80dc-cd6f3ed26c5f",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_1_7_11_sysprep_uacbypass.yml"
+    },
+    {
+      "sample": "sysmon_1_7_elevate_uacbypass_sysprep.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "0d6bcb1b-bcd9-5329-89ff-a0071fca8b0f",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_1_7_elevate_uacbypass_sysprep.yml"
+    },
+    {
+      "sample": "sysmon_1_exec_via_sql_xpcmdshell.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "f67e975c-7c20-5f2d-b995-1f6dcd1d615b",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_1_exec_via_sql_xpcmdshell.yml"
+    },
+    {
+      "sample": "sysmon_1_persist_bitsjob_SetNotifyCmdLine.evtx",
+      "tactic": "Persistence",
+      "technique": null,
+      "rule_id": "a366116f-00ba-5a5f-b117-f54e02556da1",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_1_persist_bitsjob_SetNotifyCmdLine.yml"
+    },
+    {
+      "sample": "sysmon_1_smss_child_proc_bootexecute_setupexecute.evtx",
+      "tactic": "Persistence",
+      "technique": null,
+      "rule_id": "8ec9a998-cba2-527c-ad86-ccad85ac6824",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_1_smss_child_proc_bootexecute_setupexecute.yml"
+    },
+    {
+      "sample": "sysmon_20_21_1_CommandLineEventConsumer.evtx",
+      "tactic": "Persistence",
+      "technique": null,
+      "rule_id": "4a4e2521-9d2e-5c5f-8e47-b10d8ba01712",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_20_21_1_CommandLineEventConsumer.yml"
+    },
+    {
+      "sample": "sysmon_exec_from_vss_persistence.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "46b1c275-14a3-5161-8464-a7e3acd6978d",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_exec_from_vss_persistence.yml"
+    },
+    {
+      "sample": "sysmon_lolbas_rundll32_zipfldr_routethecall_shell.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "9a9bc04f-b163-50a2-aa7f-9ee7a84fdd6d",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_lolbas_rundll32_zipfldr_routethecall_shell.yml"
+    },
+    {
+      "sample": "sysmon_lolbin_bohops_vshadow_exec.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "26ba4a79-0131-5e69-b9e5-2ebe55e5ae2b",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_lolbin_bohops_vshadow_exec.yml"
+    },
+    {
+      "sample": "sysmon_mshta_sharpshooter_stageless_meterpreter.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "916331c9-f926-5f8a-8a38-3224492b767d",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_mshta_sharpshooter_stageless_meterpreter.yml"
+    },
+    {
+      "sample": "sysmon_privesc_from_admin_to_system_handle_inheritance.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "a1275f34-c191-55c0-b6e7-4de30da2360e",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_privesc_from_admin_to_system_handle_inheritance.yml"
+    },
+    {
+      "sample": "sysmon_privesc_psexec_dwell.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "54dbbc22-d20a-5b07-9581-5ce092c6ef62",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_privesc_psexec_dwell.yml"
+    },
+    {
+      "sample": "sysmon_rdrleakdiag_lsass_dump.evtx",
+      "tactic": "Credential Access",
+      "technique": null,
+      "rule_id": "16c07b1e-2d4c-5717-84c8-897258924916",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_rdrleakdiag_lsass_dump.yml"
+    },
+    {
+      "sample": "sysmon_uacbypass_CDSSync_schtask_hijack_byeintegrity5.evtx",
+      "tactic": "Privilege Escalation",
+      "technique": null,
+      "rule_id": "2bd3546e-cf84-5a32-891f-bd5acf0b6450",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_uacbypass_CDSSync_schtask_hijack_byeintegrity5.yml"
+    },
+    {
+      "sample": "sysmon_vbs_sharpshooter_stageless_meterpreter.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "93985eea-0eab-5316-a6bc-d2959f440a14",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_vbs_sharpshooter_stageless_meterpreter.yml"
+    },
+    {
+      "sample": "sysmon_zipexec.evtx",
+      "tactic": "Execution",
+      "technique": null,
+      "rule_id": "a48eb4ca-0a43-5f3c-a904-909213825e00",
+      "selections": [
+        "selection_cmdline",
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\sysmon_zipexec.yml"
+    },
+    {
+      "sample": "tutto_malseclogon.evtx",
+      "tactic": "Credential Access",
+      "technique": null,
+      "rule_id": "7380e7cb-7d71-59e7-aecf-c095ca79cbd9",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\tutto_malseclogon.yml"
+    },
+    {
+      "sample": "wmi_remote_registry_sysmon.evtx",
+      "tactic": "Lateral Movement",
+      "technique": null,
+      "rule_id": "18f063bc-4240-5d34-bdb5-6146c7ddcacc",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\wmi_remote_registry_sysmon.yml"
+    },
+    {
+      "sample": "wmighost_sysmon_20_21_1.evtx",
+      "tactic": "Persistence",
+      "technique": null,
+      "rule_id": "6fd251ab-5655-55b4-9a23-c4d1b280f639",
+      "selections": [
+        "selection_parent_child",
+        "selection_novel_image"
+      ],
+      "out": "rules\\wmighost_sysmon_20_21_1.yml"
+    }
+  ]
+}
