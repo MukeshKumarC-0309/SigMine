@@ -1,0 +1,71 @@
+{
+  "sample": "persistence_SilentProcessExit_ImageHijack_sysmon_13_1.evtx",
+  "tactic": "Persistence",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 10,
+  "flagged_records": 9,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 9,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\reg.exe",
+          "count": 3
+        },
+        {
+          "ParentImage_endswith": "\\werfault.exe",
+          "Image_endswith": "\\evil.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\notepad.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\taskeng.exe",
+          "Image_endswith": "\\flashplayerupdateservice.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\services.exe",
+          "Image_endswith": "\\flashplayerupdateservice.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\taskeng.exe",
+          "Image_endswith": "\\flashutil32_30_0_0_134_plugin.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "6 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 8,
+      "benign_hits": 0,
+      "values": [
+        "\\reg.exe",
+        "\\evil.exe",
+        "\\flashplayerupdateservice.exe",
+        "\\flashutil32_30_0_0_134_plugin.exe"
+      ],
+      "rationale": "4 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

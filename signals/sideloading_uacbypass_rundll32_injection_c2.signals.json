@@ -1,0 +1,76 @@
+{
+  "sample": "sideloading_uacbypass_rundll32_injection_c2.evtx",
+  "tactic": "Malware",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 7,
+  "flagged_records": 7,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 7,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\explorer.exe",
+          "Image_endswith": "\\test.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\dllhost.exe",
+          "Image_endswith": "\\test.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\test.exe",
+          "Image_endswith": "\\winword.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\winword.exe",
+          "Image_endswith": "\\rundll32.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\winword.exe",
+          "Image_endswith": "\\explorer.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\winword.exe",
+          "Image_endswith": "\\winword.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\winword.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "7 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 6,
+      "benign_hits": 0,
+      "values": [
+        "\\test.exe",
+        "\\winword.exe",
+        "\\explorer.exe",
+        "\\cmd.exe"
+      ],
+      "rationale": "4 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

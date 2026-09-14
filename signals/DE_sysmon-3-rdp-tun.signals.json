@@ -1,0 +1,91 @@
+{
+  "sample": "DE_sysmon-3-rdp-tun.evtx",
+  "tactic": "Command and Control",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 13,
+  "flagged_records": 13,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 13,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\smss.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\csrss.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\winlogon.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\winlogon.exe",
+          "Image_endswith": "\\logonui.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\plink.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\ui0detect.exe",
+          "Image_endswith": "\\ui0detect.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\svchost.exe",
+          "Image_endswith": "\\tstheme.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\winlogon.exe",
+          "Image_endswith": "\\atbroker.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\services.exe",
+          "Image_endswith": "\\taskhost.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "9 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 13,
+      "benign_hits": 0,
+      "values": [
+        "\\smss.exe",
+        "\\csrss.exe",
+        "\\winlogon.exe",
+        "\\logonui.exe",
+        "\\plink.exe",
+        "\\ui0detect.exe",
+        "\\tstheme.exe",
+        "\\atbroker.exe",
+        "\\taskhost.exe"
+      ],
+      "rationale": "9 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

@@ -1,0 +1,91 @@
+{
+  "sample": "sysmon_exec_from_vss_persistence.evtx",
+  "tactic": "Execution",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 16,
+  "flagged_records": 16,
+  "selections": [
+    {
+      "name": "selection_cmdline",
+      "field": "CommandLine",
+      "confidence": "high",
+      "malicious_hits": 8,
+      "benign_hits": 0,
+      "rationale": "Command line matches suspicious indicator(s) ['lolbin_wmic'] that never appear in the 114 benign EID-1 command lines.",
+      "modifier": "contains",
+      "values": [
+        "wmic"
+      ]
+    },
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 16,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\notepad.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 7
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\wmic.exe",
+          "count": 4
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\whoami.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\vssadmin.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\find.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\wmiprvse.exe",
+          "Image_endswith": "\\svhost64.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\schtasks.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "7 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 16,
+      "benign_hits": 0,
+      "values": [
+        "\\cmd.exe",
+        "\\wmic.exe",
+        "\\whoami.exe",
+        "\\vssadmin.exe",
+        "\\find.exe",
+        "\\svhost64.exe",
+        "\\schtasks.exe"
+      ],
+      "rationale": "7 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_cmdline or selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

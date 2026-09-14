@@ -1,0 +1,66 @@
+{
+  "sample": "ImpersonateUser-via local Pass The Hash Sysmon and Security.evtx",
+  "tactic": "Lateral Movement",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 4,
+  "flagged_records": 4,
+  "selections": [
+    {
+      "name": "selection_cmdline",
+      "field": "CommandLine",
+      "confidence": "high",
+      "malicious_hits": 1,
+      "benign_hits": 0,
+      "rationale": "Command line matches suspicious indicator(s) ['powershell_noprofile'] that never appear in the 114 benign EID-1 command lines.",
+      "modifier": "contains",
+      "values": [
+        "-nop"
+      ]
+    },
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 4,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\?",
+          "Image_endswith": "\\svchost.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\powershell.exe",
+          "Image_endswith": "\\powershell.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\powershell.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "3 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 2,
+      "benign_hits": 0,
+      "values": [
+        "\\powershell.exe",
+        "\\cmd.exe"
+      ],
+      "rationale": "2 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_cmdline or selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

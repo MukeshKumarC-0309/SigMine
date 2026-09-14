@@ -1,0 +1,9 @@
+# SigmaForge pipeline (Phases 1-5)
+python-evtx>=0.8.0      # EVTX parsing (Phase 1)
+pySigma>=1.5.0          # Sigma rule modeling + schema validation (Phase 3)
+PyYAML>=6.0             # rule serialization (Phase 3)
+
+# Phase 4 rule matching is delegated to Zircolite, which is installed and run
+# in its OWN virtual environment (its Rust `evtx` binding conflicts with
+# python-evtx on a case-insensitive filesystem). See README "Setup" for how to
+# clone Zircolite and install tools/Zircolite/requirements.txt separately.

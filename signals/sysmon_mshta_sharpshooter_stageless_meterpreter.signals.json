@@ -1,0 +1,61 @@
+{
+  "sample": "sysmon_mshta_sharpshooter_stageless_meterpreter.evtx",
+  "tactic": "Execution",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 2,
+  "flagged_records": 2,
+  "selections": [
+    {
+      "name": "selection_cmdline",
+      "field": "CommandLine",
+      "confidence": "high",
+      "malicious_hits": 1,
+      "benign_hits": 0,
+      "rationale": "Command line matches suspicious indicator(s) ['lolbin_mshta'] that never appear in the 114 benign EID-1 command lines.",
+      "modifier": "contains",
+      "values": [
+        "mshta"
+      ]
+    },
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 2,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\iexplore.exe",
+          "Image_endswith": "\\mshta.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\svchost.exe",
+          "Image_endswith": "\\dllhost.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "2 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 2,
+      "benign_hits": 0,
+      "values": [
+        "\\mshta.exe",
+        "\\dllhost.exe"
+      ],
+      "rationale": "2 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_cmdline or selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

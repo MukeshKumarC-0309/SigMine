@@ -1,0 +1,155 @@
+{
+  "sample": "PanacheSysmon_vs_AtomicRedTeam01.evtx",
+  "tactic": "AutomatedTestingTools",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 511,
+  "flagged_records": 505,
+  "selections": [
+    {
+      "name": "selection_cmdline",
+      "field": "CommandLine",
+      "confidence": "high",
+      "malicious_hits": 38,
+      "benign_hits": 0,
+      "rationale": "Command line matches suspicious indicator(s) ['lolbin_bitsadmin', 'lolbin_regsvr32', 'lolbin_certutil', 'bcdedit_recovery', 'lolbin_cscript', 'lolbin_wmic', 'powershell_encoded'] that never appear in the 114 benign EID-1 command lines.",
+      "modifier": "contains",
+      "values": [
+        "bitsadmin",
+        "regsvr32",
+        "certutil",
+        "bcdedit",
+        "cscript",
+        "wmic",
+        "-enc"
+      ]
+    },
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 505,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\ping.exe",
+          "count": 254
+        },
+        {
+          "ParentImage_endswith": "\\powershell.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 148
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\reg.exe",
+          "count": 38
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\bitsadmin.exe",
+          "count": 6
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 5
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\sc.exe",
+          "count": 4
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\powershell.exe",
+          "count": 3
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\net.exe",
+          "count": 3
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\pcalua.exe",
+          "count": 3
+        },
+        {
+          "ParentImage_endswith": "\\explorer.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\services.exe",
+          "Image_endswith": "\\atomicservice.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\csc.exe",
+          "Image_endswith": "\\cvtres.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\vssadmin.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\bcdedit.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\findstr.exe",
+          "count": 2
+        }
+      ],
+      "rationale": "37 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 505,
+      "benign_hits": 0,
+      "values": [
+        "\\ping.exe",
+        "\\cmd.exe",
+        "\\reg.exe",
+        "\\bitsadmin.exe",
+        "\\regsvr32.exe",
+        "\\sc.exe",
+        "\\powershell.exe",
+        "\\net.exe",
+        "\\calc.exe",
+        "\\pcalua.exe",
+        "\\atomicservice.exe",
+        "\\csc.exe",
+        "\\cvtres.exe",
+        "\\vssadmin.exe",
+        "\\bcdedit.exe",
+        "\\findstr.exe",
+        "\\wmic.exe",
+        "\\certutil.exe",
+        "\\schtasks.exe",
+        "\\forfiles.exe",
+        "\\regasm.exe",
+        "\\regsvcs.exe",
+        "\\wbadmin.exe",
+        "\\wbengine.exe",
+        "\\vds.exe"
+      ],
+      "rationale": "31 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_cmdline or selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

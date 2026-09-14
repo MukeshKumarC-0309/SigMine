@@ -1,0 +1,55 @@
+{
+  "sample": "Sysmon_13_1_UAC_Bypass_EventVwrBypass.evtx",
+  "tactic": "Privilege Escalation",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 4,
+  "flagged_records": 4,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 4,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\powershell.exe",
+          "Image_endswith": "\\eventvwr.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\eventvwr.exe",
+          "Image_endswith": "\\powershell.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\services.exe",
+          "Image_endswith": "\\wsqmcons.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "3 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 4,
+      "benign_hits": 0,
+      "values": [
+        "\\eventvwr.exe",
+        "\\powershell.exe",
+        "\\wsqmcons.exe"
+      ],
+      "rationale": "3 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

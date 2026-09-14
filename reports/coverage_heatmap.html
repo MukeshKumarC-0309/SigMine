@@ -1,0 +1,244 @@
+<title>Sigma Coverage Scorecard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --ground: #f4f6f9;
+    --surface: #ffffff;
+    --surface-2: #eef1f6;
+    --ink: #141821;
+    --muted: #5a6473;
+    --faint: #8a93a3;
+    --hair: #e2e6ec;
+    --accent: #2f6fed;
+    --accept: #1f9d6b;
+    --accept-bg: #e5f4ee;
+    --flag: #c8890a;
+    --flag-bg: #fbf1dc;
+    --discard: #c8443a;
+    --shadow: 0 1px 2px rgba(20,24,33,.06), 0 4px 16px rgba(20,24,33,.05);
+    --mono: "IBM Plex Mono", ui-monospace, "Cascadia Code", Menlo, monospace;
+    --sans: "IBM Plex Sans", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  :root:not([data-theme="light"]) {
+    @media (prefers-color-scheme: dark) {
+      --ground: #0e1116; --surface: #161b23; --surface-2: #1c2230;
+      --ink: #e7ebf2; --muted: #99a2b2; --faint: #707a8b;
+      --hair: #262d3a; --accent: #5b8dff;
+      --accept: #39c088; --accept-bg: #12291f; --flag: #e0a83a; --flag-bg: #2a2110;
+      --discard: #e2685c;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #0e1116; --surface: #161b23; --surface-2: #1c2230;
+    --ink: #e7ebf2; --muted: #99a2b2; --faint: #707a8b;
+    --hair: #262d3a; --accent: #5b8dff;
+    --accept: #39c088; --accept-bg: #12291f; --flag: #e0a83a; --flag-bg: #2a2110;
+    --discard: #e2685c;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+  }
+
+  * { box-sizing: border-box; }
+  body { background: var(--ground); color: var(--ink); font-family: var(--sans);
+    line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 40px 24px 64px; }
+
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 10px; }
+  h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; font-weight: 700;
+    margin: 0 0 12px; text-wrap: balance; letter-spacing: -.01em; }
+  .lede { color: var(--muted); max-width: 62ch; margin: 0; font-size: 16px; }
+  .provenance { font-family: var(--mono); font-size: 12px; color: var(--faint);
+    margin-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .provenance span::before { content: "› "; color: var(--accent); }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px; margin: 32px 0; }
+  .kpi { background: var(--surface); border: 1px solid var(--hair); border-radius: 10px;
+    padding: 16px 18px; box-shadow: var(--shadow); }
+  .kpi .n { font-family: var(--mono); font-size: 30px; font-weight: 600;
+    line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+  .kpi .l { font-size: 12px; color: var(--muted); margin-top: 8px;
+    text-transform: uppercase; letter-spacing: .06em; }
+  .kpi.accept .n { color: var(--accept); }
+  .kpi.flag .n { color: var(--flag); }
+
+  h2 { font-size: 13px; font-family: var(--mono); text-transform: uppercase;
+    letter-spacing: .1em; color: var(--muted); font-weight: 600;
+    margin: 40px 0 4px; }
+  .sub { color: var(--faint); font-size: 13px; margin: 0 0 18px; }
+
+  .row { display: grid; grid-template-columns: 210px 1fr 92px;
+    align-items: center; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--hair); }
+  .row:last-child { border-bottom: 0; }
+  .tac { min-width: 0; }
+  .tac .name { font-weight: 600; font-size: 15px; white-space: nowrap;
+    overflow: hidden; text-overflow: ellipsis; }
+  .chip { font-family: var(--mono); font-size: 11px; color: var(--muted);
+    background: var(--surface-2); border: 1px solid var(--hair); border-radius: 5px;
+    padding: 1px 6px; margin-top: 4px; display: inline-block; letter-spacing: .04em; }
+  .chip.none { color: var(--faint); }
+
+  .bar { height: 26px; background: var(--surface-2); border-radius: 6px;
+    overflow: hidden; display: flex; border: 1px solid var(--hair); }
+  .seg { height: 100%; display: flex; align-items: center; }
+  .seg.acc { background: var(--accent); }
+  .seg.flg { background: var(--flag); }
+  .seg .c { font-family: var(--mono); font-size: 11px; font-weight: 600;
+    color: #fff; padding: 0 7px; line-height: 1; }
+
+  .tpr { text-align: right; font-family: var(--mono);
+    font-variant-numeric: tabular-nums; }
+  .tpr .v { font-size: 17px; font-weight: 600; }
+  .tpr .k { font-size: 10px; color: var(--faint); text-transform: uppercase;
+    letter-spacing: .08em; }
+  .tpr .v.warn { color: var(--flag); }
+
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px;
+    color: var(--muted); margin: 16px 0 0; font-family: var(--mono); }
+  .legend i { width: 11px; height: 11px; border-radius: 3px; display: inline-block;
+    vertical-align: -1px; margin-right: 6px; }
+
+  .panel { background: var(--surface); border: 1px solid var(--hair);
+    border-left: 3px solid var(--flag); border-radius: 10px; padding: 20px 22px;
+    margin-top: 16px; box-shadow: var(--shadow); }
+  .panel h3 { margin: 0 0 6px; font-size: 15px; display: flex; align-items: center; gap: 8px; }
+  .panel h3 .tag { font-family: var(--mono); font-size: 10px; font-weight: 600;
+    letter-spacing: .08em; color: var(--flag); background: var(--flag-bg);
+    border-radius: 4px; padding: 2px 7px; text-transform: uppercase; }
+  .panel p { margin: 0; color: var(--muted); font-size: 14px; max-width: 68ch; }
+  .panel code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
+    padding: 1px 5px; border-radius: 4px; }
+
+  .gaps { margin-top: 16px; display: grid; gap: 10px; }
+  .gap { background: var(--surface); border: 1px solid var(--hair); border-radius: 9px;
+    padding: 13px 16px; display: grid; grid-template-columns: 26px 1fr; gap: 12px;
+    align-items: start; box-shadow: var(--shadow); }
+  .gap .i { font-family: var(--mono); font-weight: 600; color: var(--accent);
+    font-size: 13px; padding-top: 1px; }
+  .gap b { font-weight: 600; }
+  .gap span { color: var(--muted); font-size: 13.5px; }
+
+  footer { margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--hair);
+    font-family: var(--mono); font-size: 12px; color: var(--faint); line-height: 1.8; }
+
+  @media (max-width: 560px) {
+    .row { grid-template-columns: 1fr 84px; }
+    .row .barwrap { grid-column: 1 / -1; order: 3; }
+  }
+</style>
+
+<div class="wrap">
+  <p class="eyebrow">sigmagen · detection coverage</p>
+  <h1>Sigma Coverage Scorecard</h1>
+  <p class="lede">Sigma rules auto-generated from labeled EVTX attack samples, then
+    validated with Zircolite against a benign baseline. Coverage is reported at
+    ATT&amp;CK <em>tactic</em> granularity — read the honesty panel before the numbers.</p>
+  <div class="provenance">
+    <span>corpus: EVTX-ATTACK-SAMPLES (278 files)</span>
+    <span>scope: Sysmon EID 1 / process_creation</span>
+    <span>engine: Zircolite + pySigma</span>
+    <span>generated 2026-09-13</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">146</div><div class="l">Rules validated</div></div>
+    <div class="kpi accept"><div class="n">141</div><div class="l">Accepted</div></div>
+    <div class="kpi flag"><div class="n">5</div><div class="l">Flagged</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">Discarded</div></div>
+    <div class="kpi"><div class="n">96.6%</div><div class="l">Self-TPR</div></div>
+    <div class="kpi"><div class="n">7<span style="font-size:18px;color:var(--faint)">/7</span></div><div class="l">ATT&amp;CK tactics</div></div>
+  </div>
+
+  <h2>Coverage by ATT&amp;CK tactic</h2>
+  <p class="sub">Bar length ∝ rules per tactic (max 52). Segments split accepted vs flagged.
+    Self-TPR = rule detects its own source sample under Zircolite.</p>
+  <div id="attack"></div>
+  <div class="legend">
+    <span><i style="background:var(--accent)"></i>accepted</span>
+    <span><i style="background:var(--flag)"></i>flagged</span>
+    <span><i style="background:var(--surface-2);border:1px solid var(--hair)"></i>track = 52 rules</span>
+  </div>
+
+  <h2>Non-ATT&amp;CK corpus buckets</h2>
+  <p class="sub">Folders that are collection labels, not ATT&amp;CK tactics — excluded from
+    tactic coverage claims.</p>
+  <div id="other"></div>
+
+  <h2>Before you read the metrics</h2>
+  <div class="panel">
+    <h3>False-Positive Rate is not yet meaningful <span class="tag">circular</span></h3>
+    <p>Signals were selected as values <em>absent from</em> <code>benign_sysmon.evtx</code>,
+      and FPR was then measured against that <em>same</em> file — so 0 benign hits is true
+      by construction, not evidence. A real FPR needs an independent benign Sysmon EID-1
+      capture, which the project does not yet have. The <code>&lt;5%</code> acceptance gate
+      is therefore currently <b>untested, not passed</b>.</p>
+  </div>
+  <div class="panel" style="border-left-color:var(--accent)">
+    <h3>Coverage is tactic-level, not technique-level <span class="tag" style="color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)">scope</span></h3>
+    <p>The corpus manifest carries tactic (folder) but no reliable per-file technique ID
+      (only 3 of 278 filenames embed a <code>T####</code>, none in the process-creation
+      rule set). The DESIGN.md “15–20 distinct techniques” target cannot be claimed until
+      technique IDs are backfilled from upstream documentation.</p>
+  </div>
+
+  <h2>Full gap list</h2>
+  <div class="gaps" id="gaps"></div>
+
+  <footer>
+    pipeline: parse.py → extract_signals.py → generate_rules.py → validate.py → report.py<br>
+    artifacts: parsed/ · signals/ · rules/ (146 pySigma-valid) · reports/scorecard.{json,csv}<br>
+    TPR = self-detection under Zircolite · FPR pending independent benign corpus
+  </footer>
+</div>
+
+<script>
+  const ATTACK = [
+    ["Privilege Escalation","TA0004",52,48,4,0.923],
+    ["Execution","TA0002",30,29,1,0.967],
+    ["Lateral Movement","TA0008",19,19,0,1.0],
+    ["Defense Evasion","TA0005",17,17,0,1.0],
+    ["Credential Access","TA0006",9,9,0,1.0],
+    ["Persistence","TA0003",9,9,0,1.0],
+    ["Command and Control","TA0011",1,1,0,1.0],
+  ];
+  const OTHER = [
+    ["Malware",null,5,5,0,1.0],
+    ["AutomatedTestingTools",null,2,2,0,1.0],
+    ["Other",null,1,1,0,1.0],
+    ["emotet",null,1,1,0,1.0],
+  ];
+  const GAPS = [
+    ["Technique-ID mapping absent","reported at tactic granularity; blocks the “15–20 techniques” metric until IDs are backfilled from upstream docs."],
+    ["FPR circular / unproven","measured against the same benign set used to derive signals; needs an independent benign Sysmon capture."],
+    ["130 files have no Sysmon EID 1","outside v1 process-creation scope: 4688, 4698/4699, 5140/5145, registry- and network-only events not yet covered."],
+    ["Kerberos 4768/4769 out of scope","structurally impossible on a standalone VM with no domain controller — excluded by design."],
+    ["5 rules flagged","generic discriminators (\\cmd.exe, common parent→child) produce SQL identical to siblings; Zircolite dedups and credits one id. Detected, not uniquely attributed."],
+    ["Benign baseline is small","114 Sysmon EID-1 records; some “novel” images are novel only because the idle-VM capture is narrow."],
+    ["Windows Defender quarantines artifacts","parsed attack-sample JSON trips AV; C:\\SigmaForge is now excluded and batch steps skip-and-report."],
+    ["IOC ATT&CK-code reuse deferred","planned for the technique-backfill milestone, where technique-level mapping is what it provides."],
+  ];
+  const MAX = 52;
+  const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+  function rowHTML([name,id,rules,acc,flg,tpr]) {
+    const accW = (acc/MAX*100).toFixed(2), flgW = (flg/MAX*100).toFixed(2);
+    const chip = id ? `<span class="chip">${id}</span>`
+                    : `<span class="chip none">non-ATT&CK</span>`;
+    const accSeg = acc ? `<div class="seg acc" style="width:${accW}%"><span class="c">${acc}</span></div>` : "";
+    const flgSeg = flg ? `<div class="seg flg" style="width:${flgW}%"><span class="c">${flg}</span></div>` : "";
+    const warn = tpr < 1 ? " warn" : "";
+    return `<div class="row">
+      <div class="tac"><div class="name">${esc(name)}</div>${chip}</div>
+      <div class="barwrap"><div class="bar">${accSeg}${flgSeg}</div></div>
+      <div class="tpr"><div class="v${warn}">${(tpr*100).toFixed(tpr<1?1:0)}%</div><div class="k">self-tpr</div></div>
+    </div>`;
+  }
+  document.getElementById("attack").innerHTML = ATTACK.map(rowHTML).join("");
+  document.getElementById("other").innerHTML = OTHER.map(rowHTML).join("");
+  document.getElementById("gaps").innerHTML = GAPS.map((g,i) =>
+    `<div class="gap"><div class="i">${String(i+1).padStart(2,"0")}</div>
+      <div><b>${esc(g[0])}.</b> <span>${esc(g[1])}</span></div></div>`).join("");
+</script>

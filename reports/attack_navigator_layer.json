@@ -1,0 +1,26 @@
+{
+  "name": "sigmagen — EVTX-derived Sigma coverage",
+  "versions": {
+    "attack": "14",
+    "navigator": "4.9.1",
+    "layer": "4.5"
+  },
+  "domain": "enterprise-attack",
+  "description": "Auto-generated coverage from EVTX-derived Sigma rules. NOTE: coverage is validated at TACTIC granularity; per-technique cells are sparse because the corpus lacks reliable technique IDs (see the summary report gap list). Tactic-level coverage is in coverage_by_tactic.json.",
+  "techniques": [],
+  "gradient": {
+    "colors": [
+      "#ffffff",
+      "#66b1ff",
+      "#0d4a8f"
+    ],
+    "minValue": 0,
+    "maxValue": 3
+  },
+  "legendItems": [
+    {
+      "label": "accepted rule maps here",
+      "color": "#66b1ff"
+    }
+  ]
+}

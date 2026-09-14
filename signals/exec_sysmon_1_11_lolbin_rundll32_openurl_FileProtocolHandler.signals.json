@@ -1,0 +1,83 @@
+{
+  "sample": "exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.evtx",
+  "tactic": "Execution",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 9,
+  "flagged_records": 9,
+  "selections": [
+    {
+      "name": "selection_cmdline",
+      "field": "CommandLine",
+      "confidence": "high",
+      "malicious_hits": 1,
+      "benign_hits": 0,
+      "rationale": "Command line matches suspicious indicator(s) ['lolbin_mshta'] that never appear in the 114 benign EID-1 command lines.",
+      "modifier": "contains",
+      "values": [
+        "mshta"
+      ]
+    },
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 9,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\rundll32.exe",
+          "count": 4
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\python.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\python.exe",
+          "Image_endswith": "\\rundll32.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\rundll32.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\rundll32.exe",
+          "Image_endswith": "\\mshta.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\mshta.exe",
+          "Image_endswith": "\\calc.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "6 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 4,
+      "benign_hits": 0,
+      "values": [
+        "\\python.exe",
+        "\\cmd.exe",
+        "\\mshta.exe",
+        "\\calc.exe"
+      ],
+      "rationale": "4 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_cmdline or selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

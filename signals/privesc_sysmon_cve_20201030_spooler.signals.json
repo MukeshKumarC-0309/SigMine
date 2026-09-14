@@ -1,0 +1,49 @@
+{
+  "sample": "privesc_sysmon_cve_20201030_spooler.evtx",
+  "tactic": "Privilege Escalation",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 2,
+  "flagged_records": 2,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 2,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\pocacct.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\services.exe",
+          "Image_endswith": "\\spoolsv.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "2 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 2,
+      "benign_hits": 0,
+      "values": [
+        "\\pocacct.exe",
+        "\\spoolsv.exe"
+      ],
+      "rationale": "2 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

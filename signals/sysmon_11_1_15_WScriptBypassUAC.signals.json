@@ -1,0 +1,67 @@
+{
+  "sample": "sysmon_11_1_15_WScriptBypassUAC.evtx",
+  "tactic": "Privilege Escalation",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 12,
+  "flagged_records": 12,
+  "selections": [
+    {
+      "name": "selection_cmdline",
+      "field": "CommandLine",
+      "confidence": "high",
+      "malicious_hits": 4,
+      "benign_hits": 0,
+      "rationale": "Command line matches suspicious indicator(s) ['lolbin_wscript'] that never appear in the 114 benign EID-1 command lines.",
+      "modifier": "contains",
+      "values": [
+        "wscript"
+      ]
+    },
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 12,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\powershell.exe",
+          "Image_endswith": "\\wusa.exe",
+          "count": 8
+        },
+        {
+          "ParentImage_endswith": "\\powershell.exe",
+          "Image_endswith": "\\makecab.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\powershell.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 2
+        }
+      ],
+      "rationale": "3 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 12,
+      "benign_hits": 0,
+      "values": [
+        "\\wusa.exe",
+        "\\makecab.exe",
+        "\\cmd.exe"
+      ],
+      "rationale": "3 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_cmdline or selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

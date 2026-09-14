@@ -1,0 +1,202 @@
+{
+  "summary": {
+    "rules_total": 146,
+    "accepted": 141,
+    "flagged": 5,
+    "discarded": 0,
+    "self_TPR_overall": 0.966,
+    "mean_FPR_overall": 0.0,
+    "fpr_threshold": 0.05,
+    "by_tactic": {
+      "AutomatedTestingTools": {
+        "rules": 2,
+        "self_detected": 2,
+        "accepted": 2,
+        "self_TPR": 1.0,
+        "mean_FPR": 0.0
+      },
+      "Command and Control": {
+        "rules": 1,
+        "self_detected": 1,
+        "accepted": 1,
+        "self_TPR": 1.0,
+        "mean_FPR": 0.0
+      },
+      "Credential Access": {
+        "rules": 9,
+        "self_detected": 9,
+        "accepted": 9,
+        "self_TPR": 1.0,
+        "mean_FPR": 0.0
+      },
+      "Defense Evasion": {
+        "rules": 17,
+        "self_detected": 17,
+        "accepted": 17,
+        "self_TPR": 1.0,
+        "mean_FPR": 0.0
+      },
+      "Execution": {
+        "rules": 30,
+        "self_detected": 29,
+        "accepted": 29,
+        "self_TPR": 0.967,
+        "mean_FPR": 0.0
+      },
+      "Lateral Movement": {
+        "rules": 19,
+        "self_detected": 19,
+        "accepted": 19,
+        "self_TPR": 1.0,
+        "mean_FPR": 0.0
+      },
+      "Malware": {
+        "rules": 5,
+        "self_detected": 5,
+        "accepted": 5,
+        "self_TPR": 1.0,
+        "mean_FPR": 0.0
+      },
+      "Other": {
+        "rules": 1,
+        "self_detected": 1,
+        "accepted": 1,
+        "self_TPR": 1.0,
+        "mean_FPR": 0.0
+      },
+      "Persistence": {
+        "rules": 9,
+        "self_detected": 9,
+        "accepted": 9,
+        "self_TPR": 1.0,
+        "mean_FPR": 0.0
+      },
+      "Privilege Escalation": {
+        "rules": 52,
+        "self_detected": 48,
+        "accepted": 48,
+        "self_TPR": 0.923,
+        "mean_FPR": 0.0
+      },
+      "emotet": {
+        "rules": 1,
+        "self_detected": 1,
+        "accepted": 1,
+        "self_TPR": 1.0,
+        "mean_FPR": 0.0
+      }
+    }
+  },
+  "by_tactic": {
+    "AutomatedTestingTools": {
+      "attack_tactic_id": null,
+      "is_attack_tactic": false,
+      "rules_total": 2,
+      "accepted": 2,
+      "flagged": 0,
+      "discarded": 0,
+      "self_TPR": 1.0,
+      "mean_FPR": 0.0
+    },
+    "Command and Control": {
+      "attack_tactic_id": "TA0011",
+      "is_attack_tactic": true,
+      "rules_total": 1,
+      "accepted": 1,
+      "flagged": 0,
+      "discarded": 0,
+      "self_TPR": 1.0,
+      "mean_FPR": 0.0
+    },
+    "Credential Access": {
+      "attack_tactic_id": "TA0006",
+      "is_attack_tactic": true,
+      "rules_total": 9,
+      "accepted": 9,
+      "flagged": 0,
+      "discarded": 0,
+      "self_TPR": 1.0,
+      "mean_FPR": 0.0
+    },
+    "Defense Evasion": {
+      "attack_tactic_id": "TA0005",
+      "is_attack_tactic": true,
+      "rules_total": 17,
+      "accepted": 17,
+      "flagged": 0,
+      "discarded": 0,
+      "self_TPR": 1.0,
+      "mean_FPR": 0.0
+    },
+    "Execution": {
+      "attack_tactic_id": "TA0002",
+      "is_attack_tactic": true,
+      "rules_total": 30,
+      "accepted": 29,
+      "flagged": 1,
+      "discarded": 0,
+      "self_TPR": 0.967,
+      "mean_FPR": 0.0
+    },
+    "Lateral Movement": {
+      "attack_tactic_id": "TA0008",
+      "is_attack_tactic": true,
+      "rules_total": 19,
+      "accepted": 19,
+      "flagged": 0,
+      "discarded": 0,
+      "self_TPR": 1.0,
+      "mean_FPR": 0.0
+    },
+    "Malware": {
+      "attack_tactic_id": null,
+      "is_attack_tactic": false,
+      "rules_total": 5,
+      "accepted": 5,
+      "flagged": 0,
+      "discarded": 0,
+      "self_TPR": 1.0,
+      "mean_FPR": 0.0
+    },
+    "Other": {
+      "attack_tactic_id": null,
+      "is_attack_tactic": false,
+      "rules_total": 1,
+      "accepted": 1,
+      "flagged": 0,
+      "discarded": 0,
+      "self_TPR": 1.0,
+      "mean_FPR": 0.0
+    },
+    "Persistence": {
+      "attack_tactic_id": "TA0003",
+      "is_attack_tactic": true,
+      "rules_total": 9,
+      "accepted": 9,
+      "flagged": 0,
+      "discarded": 0,
+      "self_TPR": 1.0,
+      "mean_FPR": 0.0
+    },
+    "Privilege Escalation": {
+      "attack_tactic_id": "TA0004",
+      "is_attack_tactic": true,
+      "rules_total": 52,
+      "accepted": 48,
+      "flagged": 4,
+      "discarded": 0,
+      "self_TPR": 0.923,
+      "mean_FPR": 0.0
+    },
+    "emotet": {
+      "attack_tactic_id": null,
+      "is_attack_tactic": false,
+      "rules_total": 1,
+      "accepted": 1,
+      "flagged": 0,
+      "discarded": 0,
+      "self_TPR": 1.0,
+      "mean_FPR": 0.0
+    }
+  }
+}

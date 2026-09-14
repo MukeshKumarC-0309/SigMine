@@ -1,0 +1,16 @@
+{
+  "sample": "CA_PetiPotam_etw_rpc_efsr_5_6.evtx",
+  "tactic": "Credential Access",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 8,
+  "flagged_records": 0,
+  "selections": [],
+  "condition": null,
+  "usable": false,
+  "note": "No discriminating EID-1 signal found (attack not visible in process-creation events, or fields indistinguishable from benign)."
+}

@@ -1,0 +1,66 @@
+{
+  "sample": "Sysmon_UACME_56.evtx",
+  "tactic": "Privilege Escalation",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 10,
+  "flagged_records": 9,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 9,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\sihost.exe",
+          "Image_endswith": "\\reg.exe",
+          "count": 4
+        },
+        {
+          "ParentImage_endswith": "\\uacme.exe",
+          "Image_endswith": "\\wsreset.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\uacme.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\wsreset.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "5 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 9,
+      "benign_hits": 0,
+      "values": [
+        "\\reg.exe",
+        "\\wsreset.exe",
+        "\\cmd.exe",
+        "\\uacme.exe"
+      ],
+      "rationale": "4 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

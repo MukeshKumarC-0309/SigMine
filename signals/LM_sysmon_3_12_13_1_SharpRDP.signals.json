@@ -1,0 +1,70 @@
+{
+  "sample": "LM_sysmon_3_12_13_1_SharpRDP.evtx",
+  "tactic": "Lateral Movement",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 8,
+  "flagged_records": 6,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 6,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\explorer.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\notepad.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\explorer.exe",
+          "Image_endswith": "\\powershell.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\powershell.exe",
+          "Image_endswith": "\\notepad.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\?",
+          "Image_endswith": "\\cmd.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\userinit.exe",
+          "Image_endswith": "\\explorer.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "6 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 4,
+      "benign_hits": 0,
+      "values": [
+        "\\cmd.exe",
+        "\\powershell.exe",
+        "\\explorer.exe"
+      ],
+      "rationale": "3 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

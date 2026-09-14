@@ -1,0 +1,79 @@
+{
+  "sample": "sysmon_13_rdp_settings_tampering.evtx",
+  "tactic": "Defense Evasion",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 10,
+  "flagged_records": 9,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 9,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\ui0detect.exe",
+          "Image_endswith": "\\ui0detect.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\universaltermsrvpatch-x86.exe",
+          "Image_endswith": "\\icacls.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\explorer.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\cmd.exe",
+          "Image_endswith": "\\rdpwinst.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\rdpwinst.exe",
+          "Image_endswith": "\\netsh.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\explorer.exe",
+          "Image_endswith": "\\universaltermsrvpatch-x86.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\universaltermsrvpatch-x86.exe",
+          "Image_endswith": "\\takeown.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "7 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 9,
+      "benign_hits": 0,
+      "values": [
+        "\\ui0detect.exe",
+        "\\icacls.exe",
+        "\\cmd.exe",
+        "\\rdpwinst.exe",
+        "\\netsh.exe",
+        "\\universaltermsrvpatch-x86.exe",
+        "\\takeown.exe"
+      ],
+      "rationale": "7 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

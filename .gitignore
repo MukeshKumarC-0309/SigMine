@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Secrets / credentials (never commit real values)
+.env
+*.env
+!.env.example
+*.key
+*.pem
+*.pfx
+secrets.*
+credentials.*
+
+# Logs, local caches, temp DBs and API-response caches
+*.log
+*.cache
+*.tmp
+*.sqlite
+*.sqlite3
+*.db
+
+# Large, third-party, or regenerable data — not redistributed here
+data/
+tools/
+parsed/
+reports/zircolite_work/
+
+# Editor / OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

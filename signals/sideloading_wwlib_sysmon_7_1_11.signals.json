@@ -1,0 +1,55 @@
+{
+  "sample": "sideloading_wwlib_sysmon_7_1_11.evtx",
+  "tactic": "Defense Evasion",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 3,
+  "flagged_records": 3,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 3,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\cv.exe",
+          "Image_endswith": "\\calc.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\?",
+          "Image_endswith": "\\calculator.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\?",
+          "Image_endswith": "\\runtimebroker.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "3 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 3,
+      "benign_hits": 0,
+      "values": [
+        "\\calc.exe",
+        "\\calculator.exe",
+        "\\runtimebroker.exe"
+      ],
+      "rationale": "3 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

@@ -1,0 +1,137 @@
+{
+  "sample": "persistence_sysmon_11_13_1_shime_appfix.evtx",
+  "tactic": "Persistence",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 175,
+  "flagged_records": 168,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 168,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\services.exe",
+          "Image_endswith": "\\calc.exe",
+          "count": 22
+        },
+        {
+          "ParentImage_endswith": "\\winlogon.exe",
+          "Image_endswith": "\\utilman.exe",
+          "count": 14
+        },
+        {
+          "ParentImage_endswith": "\\ui0detect.exe",
+          "Image_endswith": "\\ui0detect.exe",
+          "count": 14
+        },
+        {
+          "ParentImage_endswith": "\\compatadmin.exe",
+          "Image_endswith": "\\sdbinst.exe",
+          "count": 11
+        },
+        {
+          "ParentImage_endswith": "\\utilman.exe",
+          "Image_endswith": "\\osk.exe",
+          "count": 8
+        },
+        {
+          "ParentImage_endswith": "\\services.exe",
+          "Image_endswith": "\\taskhost.exe",
+          "count": 8
+        },
+        {
+          "ParentImage_endswith": "\\services.exe",
+          "Image_endswith": "\\cmd.exe",
+          "count": 6
+        },
+        {
+          "ParentImage_endswith": "\\svchost.exe",
+          "Image_endswith": "\\gpscript.exe",
+          "count": 6
+        },
+        {
+          "ParentImage_endswith": "\\svchost.exe",
+          "Image_endswith": "\\slui.exe",
+          "count": 5
+        },
+        {
+          "ParentImage_endswith": "\\winlogon.exe",
+          "Image_endswith": "\\logonui.exe",
+          "count": 5
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\smss.exe",
+          "count": 5
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\csrss.exe",
+          "count": 5
+        },
+        {
+          "ParentImage_endswith": "\\compatadmin.exe",
+          "Image_endswith": "\\osk.exe",
+          "count": 5
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\winlogon.exe",
+          "count": 3
+        },
+        {
+          "ParentImage_endswith": "\\winlogon.exe",
+          "Image_endswith": "\\atbroker.exe",
+          "count": 3
+        }
+      ],
+      "rationale": "42 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 167,
+      "benign_hits": 0,
+      "values": [
+        "\\calc.exe",
+        "\\ui0detect.exe",
+        "\\osk.exe",
+        "\\utilman.exe",
+        "\\sdbinst.exe",
+        "\\cmd.exe",
+        "\\taskhost.exe",
+        "\\slui.exe",
+        "\\logonui.exe",
+        "\\gpscript.exe",
+        "\\smss.exe",
+        "\\csrss.exe",
+        "\\winlogon.exe",
+        "\\atbroker.exe",
+        "\\wininit.exe",
+        "\\services.exe",
+        "\\lsass.exe",
+        "\\lsm.exe",
+        "\\vboxservice.exe",
+        "\\spoolsv.exe",
+        "\\freesshdservice.exe",
+        "\\sysmon.exe",
+        "\\wlms.exe",
+        "\\unsecapp.exe",
+        "\\userinit.exe"
+      ],
+      "rationale": "35 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

@@ -1,0 +1,134 @@
+{
+  "sample": "privesc_unquoted_svc_sysmon_1_11.evtx",
+  "tactic": "Privilege Escalation",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 79,
+  "flagged_records": 29,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 29,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\smss.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\csrss.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\explorer.exe",
+          "Image_endswith": "\\eventvwr.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\explorer.exe",
+          "Image_endswith": "\\regedit.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\?",
+          "Image_endswith": "\\logonui.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\?",
+          "Image_endswith": "\\svchost.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\system",
+          "Image_endswith": "\\smss.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\autochk.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\wininit.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\winlogon.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\wininit.exe",
+          "Image_endswith": "\\services.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\wininit.exe",
+          "Image_endswith": "\\lsass.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\winlogon.exe",
+          "Image_endswith": "\\logonui.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\winlogon.exe",
+          "Image_endswith": "\\dwm.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\services.exe",
+          "Image_endswith": "\\upfc.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "25 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 28,
+      "benign_hits": 0,
+      "values": [
+        "\\smss.exe",
+        "\\logonui.exe",
+        "\\csrss.exe",
+        "\\eventvwr.exe",
+        "\\regedit.exe",
+        "\\autochk.exe",
+        "\\wininit.exe",
+        "\\winlogon.exe",
+        "\\services.exe",
+        "\\lsass.exe",
+        "\\dwm.exe",
+        "\\upfc.exe",
+        "\\dxgiadaptercache.exe",
+        "\\wlms.exe",
+        "\\program.exe",
+        "\\sihost.exe",
+        "\\userinit.exe",
+        "\\explorer.exe",
+        "\\localbridge.exe",
+        "\\bginfo.exe",
+        "\\securityhealthservice.exe",
+        "\\onedrive.exe"
+      ],
+      "rationale": "22 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}

@@ -1,0 +1,42 @@
+# sigmagen — Coverage & Validation Report
+
+_Generated 2026-09-13 from `reports/scorecard.json`._
+
+## Overview
+
+- Rules generated & validated: **146** (one per malicious Sysmon EID-1 sample)
+- Accepted: **141**  |  Flagged: **5**  |  Discarded: **0**
+- Overall self-detection TPR: **96.6%**
+- ATT&CK tactics with ≥1 accepted rule: **7** of 7 mapped tactics present
+
+## Coverage by tactic
+
+| Tactic | ATT&CK ID | Rules | Accept | Flag | Self-TPR | Mean FPR |
+|---|---|--:|--:|--:|--:|--:|
+| AutomatedTestingTools | — | 2 | 2 | 0 | 100% | 0.00% |
+| Command and Control | TA0011 | 1 | 1 | 0 | 100% | 0.00% |
+| Credential Access | TA0006 | 9 | 9 | 0 | 100% | 0.00% |
+| Defense Evasion | TA0005 | 17 | 17 | 0 | 100% | 0.00% |
+| Execution | TA0002 | 30 | 29 | 1 | 97% | 0.00% |
+| Lateral Movement | TA0008 | 19 | 19 | 0 | 100% | 0.00% |
+| Malware | — | 5 | 5 | 0 | 100% | 0.00% |
+| Other | — | 1 | 1 | 0 | 100% | 0.00% |
+| Persistence | TA0003 | 9 | 9 | 0 | 100% | 0.00% |
+| Privilege Escalation | TA0004 | 52 | 48 | 4 | 92% | 0.00% |
+| emotet | — | 1 | 1 | 0 | 100% | 0.00% |
+
+## Metrics — read with the caveats below
+
+- **Self-TPR 96.6%**: a rule detecting its own source sample under Zircolite. Cross-corpus generalization (a rule firing on other malicious samples) is recorded per rule in the scorecard.
+- **Mean FPR 0.00%**: see gap #2 — this number is **not yet meaningful** (measured against the same benign set used to derive the signals).
+
+## Gap list (required deliverable)
+
+1. **Technique-ID mapping absent.** The manifest carries tactic (folder) but no per-file technique ID (only 3/278 filenames embed a T####, none in the process-creation rule set). Coverage is therefore reported at tactic granularity, and the DESIGN.md '15–20 distinct techniques' metric cannot be claimed until technique IDs are backfilled from the upstream EVTX-ATTACK-SAMPLES documentation.
+2. **False-Positive Rate is not yet meaningful (circular).** Signals were selected as values absent from `benign_sysmon.evtx`, and FPR was measured against that same file → 0 benign hits by construction. A real FPR needs an INDEPENDENT benign Sysmon EID-1 capture; none is currently available (the benign Security log is 4624/4672 only; the Security-Datasets clone holds attack scenarios, not idle baselines).
+3. **130 malicious files have no Sysmon EID-1 (process creation)** and are outside the v1 scope, which targets process-creation. Techniques visible only in other event types (4688, 4698/4699, 5140/5145, registry-only, network-only) are not yet covered.
+4. **Kerberos-dependent techniques (Security 4768/4769) are structurally out of scope** for a standalone VM with no domain controller and are excluded from coverage claims entirely, by design.
+5. **5 rules are 'flagged' (self-detection not uniquely attributed).** Their discriminators are generic (e.g. `\cmd.exe`, common parent→child pairs) and produce detection SQL identical to sibling rules; Zircolite dedups identical queries and credits the hit to one representative rule id. The events are detected — just not under the rule's own id. Signal: low-confidence generic signals don't earn unique attribution.
+6. **Benign baseline is small (114 Sysmon EID-1 records).** Novel-image / novel-parent-child discriminators are sensitive to this; some are 'novel' only because the idle-VM capture is narrow, not because they are inherently malicious. A broader benign capture would tighten this.
+7. **Environment: Windows Defender quarantines parsed attack-sample artifacts** unless `C:\SigmaForge` is AV-excluded (already applied). Batch steps skip-and-report so a quarantine never silently drops data.
+8. **Deferred reuse.** The IOC-enrichment tool's ATT&CK-mapping code is a planned reuse at the technique-backfill milestone (technique-level mapping), not for the current tactic-level emitter.

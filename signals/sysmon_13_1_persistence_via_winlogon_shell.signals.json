@@ -1,0 +1,126 @@
+{
+  "sample": "sysmon_13_1_persistence_via_winlogon_shell.evtx",
+  "tactic": "Persistence",
+  "technique": null,
+  "event_id": 1,
+  "logsource": {
+    "product": "windows",
+    "category": "process_creation"
+  },
+  "eid1_records": 19,
+  "flagged_records": 19,
+  "selections": [
+    {
+      "name": "selection_parent_child",
+      "confidence": "medium",
+      "malicious_hits": 19,
+      "benign_hits": 0,
+      "pairs": [
+        {
+          "ParentImage_endswith": "\\winlogon.exe",
+          "Image_endswith": "\\logonui.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\svchost.exe",
+          "Image_endswith": "\\dllhost.exe",
+          "count": 2
+        },
+        {
+          "ParentImage_endswith": "\\explorer.exe",
+          "Image_endswith": "\\a.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\a.exe",
+          "Image_endswith": "\\a.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\a.exe",
+          "Image_endswith": "\\vbc.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\smss.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\csrss.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\smss.exe",
+          "Image_endswith": "\\winlogon.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\lsass.exe",
+          "Image_endswith": "\\efsui.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\winlogon.exe",
+          "Image_endswith": "\\atbroker.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\winlogon.exe",
+          "Image_endswith": "\\userinit.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\userinit.exe",
+          "Image_endswith": "\\bre6bge2jubb.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\userinit.exe",
+          "Image_endswith": "\\explorer.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\explorer.exe",
+          "Image_endswith": "\\vboxtray.exe",
+          "count": 1
+        },
+        {
+          "ParentImage_endswith": "\\bre6bge2jubb.exe",
+          "Image_endswith": "\\bre6bge2jubb.exe",
+          "count": 1
+        }
+      ],
+      "rationale": "17 parent->child process pair(s) observed here but absent from the benign EID-1 baseline (42 known-benign pairs)."
+    },
+    {
+      "name": "selection_novel_image",
+      "field": "Image",
+      "modifier": "endswith",
+      "confidence": "low",
+      "malicious_hits": 19,
+      "benign_hits": 0,
+      "values": [
+        "\\a.exe",
+        "\\vbc.exe",
+        "\\logonui.exe",
+        "\\dllhost.exe",
+        "\\bre6bge2jubb.exe",
+        "\\smss.exe",
+        "\\csrss.exe",
+        "\\winlogon.exe",
+        "\\efsui.exe",
+        "\\atbroker.exe",
+        "\\userinit.exe",
+        "\\explorer.exe",
+        "\\vboxtray.exe",
+        "\\eventvwr.exe"
+      ],
+      "rationale": "14 process image(s) not seen in the benign EID-1 baseline of 35 distinct images. Low confidence: sensitive to benign-corpus completeness — Phase 4 measures the real FPR."
+    }
+  ],
+  "condition": "selection_parent_child or selection_novel_image",
+  "usable": true,
+  "note": null
+}
