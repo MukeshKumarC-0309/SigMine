@@ -293,8 +293,31 @@ def extract_signal_set(
     }
 
 
+def train_parsed_names(split_json: str, malicious_dir: str) -> set[str]:
+    """Parsed-JSON basenames for the TRAIN side of a split file.
+
+    Resolved through Phase 1's parse_summary.json (source EVTX path -> parsed
+    output), so the mapping is exact and test files are never opened.
+    """
+    with open(split_json, encoding="utf-8") as fh:
+        train = {f["path"] for f in json.load(fh)["train"]}
+    with open(os.path.join(malicious_dir, "parse_summary.json"),
+              encoding="utf-8") as fh:
+        parsed = json.load(fh)["files"]
+    norm = lambda p: os.path.normpath(p).replace("\\", "/")  # noqa: E731
+    names = {os.path.basename(f["out"]) for f in parsed
+             if norm(f["path"]) in train and f.get("out")}
+    missing = train - {norm(f["path"]) for f in parsed}
+    if missing:
+        raise SystemExit(f"{len(missing)} train files absent from parse_summary: "
+                         f"{sorted(missing)[:3]} ...")
+    return names
+
+
 def run(malicious_dir: str, benign_path: str, out_dir: str,
-        manifest_path: str) -> dict[str, Any]:
+        manifest_path: str, include: set[str] | None = None) -> dict[str, Any]:
+    """`include`: if given, only these parsed-JSON basenames are read (held-out
+    evaluation feeds the train side here; everything else is never opened)."""
     benign = build_benign_profile(benign_path)
     tactic_map = _load_tactic_map(manifest_path)
     os.makedirs(out_dir, exist_ok=True)
@@ -303,6 +326,7 @@ def run(malicious_dir: str, benign_path: str, out_dir: str,
         os.path.join(malicious_dir, f)
         for f in os.listdir(malicious_dir)
         if f.endswith(".json") and f != "parse_summary.json"
+        and (include is None or f in include)
     )
 
     summaries: list[dict[str, Any]] = []
@@ -371,9 +395,14 @@ def main(argv: list[str] | None = None) -> int:
                     help="output directory for signal sets")
     ap.add_argument("--manifest", default="manifest.csv",
                     help="Phase 0 manifest for filename->tactic mapping")
+    ap.add_argument("--include", default=None, metavar="SPLIT_JSON",
+                    help="split file from split.py: extract from its TRAIN "
+                         "files only (held-out evaluation)")
     args = ap.parse_args(argv)
 
-    s = run(args.malicious, args.benign, args.out, args.manifest)
+    include = (train_parsed_names(args.include, args.malicious)
+               if args.include else None)
+    s = run(args.malicious, args.benign, args.out, args.manifest, include)
     print(f"benign baseline:     {s['benign_source']} "
           f"({s['benign_eid1_records']} EID-1 records)")
     print(f"malicious w/ EID-1:  {s['malicious_files_with_eid1']} "
