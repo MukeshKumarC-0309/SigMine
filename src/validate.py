@@ -14,7 +14,9 @@ Method:
     `OriginalLogfile`, so a single run per corpus yields per-rule, per-source
     attribution.
   * TPR signal per rule  = did the rule detect its OWN source sample
-    (self-detection), plus how many distinct malicious files it hit.
+    ("self-detection (train, circular)": the rule is scored on the data it was
+    derived from), plus how many distinct malicious files it hit. The
+    generalization measure is held-out TPR, computed by src/heldout.py.
   * FPR per rule         = benign EID-1 events matched / total benign EID-1
     events (rules target process_creation == Sysmon EID 1).
   * Verdict (thresholds from DESIGN.md):
@@ -241,7 +243,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  accepted:        {a['accepted']}")
     print(f"  flagged:         {a['flagged']}")
     print(f"  discarded:       {a['discarded']}  (FPR >= {a['fpr_threshold']:.0%})")
-    print(f"self-TPR overall:  {a['self_TPR_overall']:.1%}")
+    print(f"self-detection (train, circular): {a['self_TPR_overall']:.1%}"
+          "  [held-out TPR: run src/heldout.py]")
     print(f"mean FPR overall:  {a['mean_FPR_overall']:.2%}")
     print(f"scorecard:         {a['scorecard_csv']}")
     return 0

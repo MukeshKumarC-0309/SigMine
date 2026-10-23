@@ -148,13 +148,17 @@
     <div class="kpi accept"><div class="n">141</div><div class="l">Accepted</div></div>
     <div class="kpi flag"><div class="n">5</div><div class="l">Flagged</div></div>
     <div class="kpi"><div class="n">0</div><div class="l">Discarded</div></div>
-    <div class="kpi"><div class="n">96.6%</div><div class="l">Self-TPR</div></div>
+    <div class="kpi"><div class="n">88.1%<span style="font-size:14px;color:var(--faint)"> ±3.1</span></div><div class="l">Held-out TPR (5 seeds)</div></div>
+    <div class="kpi"><div class="n">96.6%</div><div class="l">Self-detection (train, circular)</div></div>
     <div class="kpi"><div class="n">7<span style="font-size:18px;color:var(--faint)">/7</span></div><div class="l">ATT&amp;CK tactics</div></div>
   </div>
 
   <h2>Coverage by ATT&amp;CK tactic</h2>
   <p class="sub">Bar length ∝ rules per tactic (max 52). Segments split accepted vs flagged.
-    Self-TPR = rule detects its own source sample under Zircolite.</p>
+    Per-tactic figure = self-detection (train, circular): a rule detecting the sample it
+    was derived from. Held-out TPR (rules from train files, scored on unseen test files)
+    is in <code>reports/heldout/heldout_report.md</code>; a median rule matches at least
+    23% of test files, so it reflects rule breadth as much as generalization.</p>
   <div id="attack"></div>
   <div class="legend">
     <span><i style="background:var(--accent)"></i>accepted</span>
@@ -190,7 +194,7 @@
   <footer>
     pipeline: parse.py → extract_signals.py → generate_rules.py → validate.py → report.py<br>
     artifacts: parsed/ · signals/ · rules/ (146 pySigma-valid) · reports/scorecard.{json,csv}<br>
-    TPR = self-detection under Zircolite · FPR pending independent benign corpus
+    Held-out TPR 88.1% ± 3.1% (seeds 0–4) · self-detection (train, circular) 96.6% · FPR pending independent benign corpus
   </footer>
 </div>
 
@@ -233,7 +237,7 @@
     return `<div class="row">
       <div class="tac"><div class="name">${esc(name)}</div>${chip}</div>
       <div class="barwrap"><div class="bar">${accSeg}${flgSeg}</div></div>
-      <div class="tpr"><div class="v${warn}">${(tpr*100).toFixed(tpr<1?1:0)}%</div><div class="k">self-tpr</div></div>
+      <div class="tpr"><div class="v${warn}">${(tpr*100).toFixed(tpr<1?1:0)}%</div><div class="k">self (circular)</div></div>
     </div>`;
   }
   document.getElementById("attack").innerHTML = ATTACK.map(rowHTML).join("");

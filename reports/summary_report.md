@@ -1,17 +1,18 @@
 # sigmagen — Coverage & Validation Report
 
-_Generated 2026-09-13 from `reports/scorecard.json`._
+_Generated 2026-10-23 from `reports/scorecard.json`._
 
 ## Overview
 
 - Rules generated & validated: **146** (one per malicious Sysmon EID-1 sample)
 - Accepted: **141**  |  Flagged: **5**  |  Discarded: **0**
-- Overall self-detection TPR: **96.6%**
+- Held-out TPR: **88.1% ± 3.1%** (min 83.9%, max 91.2%) over seeds [0, 1, 2, 3, 4], rules derived from train files only. Caveat: a median rule matches at least 23% of test files, so this reflects rule breadth as much as generalization — see `reports/heldout/heldout_report.md`
+- Self-detection (train, circular): 96.6% — each rule scored on the sample it was derived from
 - ATT&CK tactics with ≥1 accepted rule: **7** of 7 mapped tactics present
 
 ## Coverage by tactic
 
-| Tactic | ATT&CK ID | Rules | Accept | Flag | Self-TPR | Mean FPR |
+| Tactic | ATT&CK ID | Rules | Accept | Flag | Self-detection (train, circular) | Mean FPR |
 |---|---|--:|--:|--:|--:|--:|
 | AutomatedTestingTools | — | 2 | 2 | 0 | 100% | 0.00% |
 | Command and Control | TA0011 | 1 | 1 | 0 | 100% | 0.00% |
@@ -27,7 +28,7 @@ _Generated 2026-09-13 from `reports/scorecard.json`._
 
 ## Metrics — read with the caveats below
 
-- **Self-TPR 96.6%**: a rule detecting its own source sample under Zircolite. Cross-corpus generalization (a rule firing on other malicious samples) is recorded per rule in the scorecard.
+- **self-detection (train, circular) 96.6%**: a rule detecting its own source sample under Zircolite. Circular by construction (scored on the data it was derived from); the held-out TPR above is the generalization measure.
 - **Mean FPR 0.00%**: see gap #2 — this number is **not yet meaningful** (measured against the same benign set used to derive the signals).
 
 ## Gap list (required deliverable)

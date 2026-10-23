@@ -1,0 +1,351 @@
+{
+  "generated": "2026-10-23",
+  "seeds_used": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_ratio": 0.2,
+  "definition": "held-out TPR = in-scope test files matched by >=1 rule derived from train files only / in-scope test files; in-scope = >=1 Sysmon EID-1 record",
+  "self_detection_train_circular": 0.966,
+  "aggregate": {
+    "heldout_TPR_in_scope": {
+      "mean": 0.8808,
+      "std": 0.0313,
+      "min": 0.8387,
+      "max": 0.9118
+    },
+    "heldout_TPR_all_test": {
+      "mean": 0.4963,
+      "std": 0.048,
+      "min": 0.4444,
+      "max": 0.5741
+    },
+    "median_share_of_test_files_per_rule": {
+      "mean": 0.2315,
+      "std": 0.0769,
+      "min": 0.1296,
+      "max": 0.3148
+    },
+    "rules_from_train": {
+      "mean": 116,
+      "std": 2.5495,
+      "min": 112,
+      "max": 118
+    },
+    "test_in_scope": {
+      "mean": 30.4,
+      "std": 2.3022,
+      "min": 28,
+      "max": 34
+    }
+  },
+  "by_tactic_pooled": {
+    "AutomatedTestingTools": {
+      "in_scope": 4,
+      "detected": 4
+    },
+    "Credential Access": {
+      "in_scope": 11,
+      "detected": 8
+    },
+    "Defense Evasion": {
+      "in_scope": 16,
+      "detected": 13
+    },
+    "Execution": {
+      "in_scope": 32,
+      "detected": 30
+    },
+    "Lateral Movement": {
+      "in_scope": 17,
+      "detected": 16
+    },
+    "Malware": {
+      "in_scope": 5,
+      "detected": 5
+    },
+    "Persistence": {
+      "in_scope": 11,
+      "detected": 7
+    },
+    "Privilege Escalation": {
+      "in_scope": 56,
+      "detected": 51
+    }
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "split_file": "reports/heldout/splits/split_seed0.json",
+      "train_files": 224,
+      "test_files": 54,
+      "test_distinct": 54,
+      "test_in_scope": 29,
+      "train_signal_sets_usable": 117,
+      "rules_from_train": 117,
+      "test_detected_in_scope": 26,
+      "test_detected_all": 26,
+      "heldout_TPR_in_scope": 0.8966,
+      "heldout_TPR_all_test": 0.4815,
+      "median_test_files_matched_per_rule": 10,
+      "median_share_of_test_files_per_rule": 0.1852,
+      "missed_in_scope": [
+        "data/malicious/EVTX-ATTACK-SAMPLES/Defense Evasion/de_hiding_files_via_attrib_cmdlet.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Execution/Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Privilege Escalation/privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.evtx"
+      ],
+      "by_tactic": {
+        "AutomatedTestingTools": {
+          "in_scope": 1,
+          "detected": 1
+        },
+        "Credential Access": {
+          "in_scope": 1,
+          "detected": 1
+        },
+        "Defense Evasion": {
+          "in_scope": 4,
+          "detected": 3
+        },
+        "Execution": {
+          "in_scope": 6,
+          "detected": 5
+        },
+        "Lateral Movement": {
+          "in_scope": 4,
+          "detected": 4
+        },
+        "Malware": {
+          "in_scope": 1,
+          "detected": 1
+        },
+        "Privilege Escalation": {
+          "in_scope": 12,
+          "detected": 11
+        }
+      }
+    },
+    {
+      "seed": 1,
+      "split_file": "reports/heldout/splits/split_seed1.json",
+      "train_files": 223,
+      "test_files": 55,
+      "test_distinct": 54,
+      "test_in_scope": 34,
+      "train_signal_sets_usable": 112,
+      "rules_from_train": 112,
+      "test_detected_in_scope": 31,
+      "test_detected_all": 31,
+      "heldout_TPR_in_scope": 0.9118,
+      "heldout_TPR_all_test": 0.5741,
+      "median_test_files_matched_per_rule": 17.0,
+      "median_share_of_test_files_per_rule": 0.3148,
+      "missed_in_scope": [
+        "data/malicious/EVTX-ATTACK-SAMPLES/Credential Access/CA_keefarce_keepass_credump.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Defense Evasion/evasion_codeinj_odzhan_conhost_sysmon_10_1.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Persistence/Persistence_Winsock_Catalog Change EventId_1.evtx"
+      ],
+      "by_tactic": {
+        "AutomatedTestingTools": {
+          "in_scope": 1,
+          "detected": 1
+        },
+        "Credential Access": {
+          "in_scope": 3,
+          "detected": 2
+        },
+        "Defense Evasion": {
+          "in_scope": 5,
+          "detected": 4
+        },
+        "Execution": {
+          "in_scope": 7,
+          "detected": 7
+        },
+        "Lateral Movement": {
+          "in_scope": 4,
+          "detected": 4
+        },
+        "Malware": {
+          "in_scope": 1,
+          "detected": 1
+        },
+        "Persistence": {
+          "in_scope": 2,
+          "detected": 1
+        },
+        "Privilege Escalation": {
+          "in_scope": 11,
+          "detected": 11
+        }
+      }
+    },
+    {
+      "seed": 2,
+      "split_file": "reports/heldout/splits/split_seed2.json",
+      "train_files": 224,
+      "test_files": 54,
+      "test_distinct": 54,
+      "test_in_scope": 31,
+      "train_signal_sets_usable": 115,
+      "rules_from_train": 115,
+      "test_detected_in_scope": 26,
+      "test_detected_all": 26,
+      "heldout_TPR_in_scope": 0.8387,
+      "heldout_TPR_all_test": 0.4815,
+      "median_test_files_matched_per_rule": 16,
+      "median_share_of_test_files_per_rule": 0.2963,
+      "missed_in_scope": [
+        "data/malicious/EVTX-ATTACK-SAMPLES/Credential Access/CA_keefarce_keepass_credump.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Defense Evasion/DSE_bypass_BYOV_TDL_dummydriver_sysmon_6_7_13.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Execution/Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Persistence/wmighost_sysmon_20_21_1.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Privilege Escalation/privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.evtx"
+      ],
+      "by_tactic": {
+        "AutomatedTestingTools": {
+          "in_scope": 1,
+          "detected": 1
+        },
+        "Credential Access": {
+          "in_scope": 4,
+          "detected": 3
+        },
+        "Defense Evasion": {
+          "in_scope": 3,
+          "detected": 2
+        },
+        "Execution": {
+          "in_scope": 6,
+          "detected": 5
+        },
+        "Lateral Movement": {
+          "in_scope": 5,
+          "detected": 5
+        },
+        "Malware": {
+          "in_scope": 1,
+          "detected": 1
+        },
+        "Persistence": {
+          "in_scope": 2,
+          "detected": 1
+        },
+        "Privilege Escalation": {
+          "in_scope": 9,
+          "detected": 8
+        }
+      }
+    },
+    {
+      "seed": 3,
+      "split_file": "reports/heldout/splits/split_seed3.json",
+      "train_files": 224,
+      "test_files": 54,
+      "test_distinct": 54,
+      "test_in_scope": 30,
+      "train_signal_sets_usable": 118,
+      "rules_from_train": 118,
+      "test_detected_in_scope": 27,
+      "test_detected_all": 27,
+      "heldout_TPR_in_scope": 0.9,
+      "heldout_TPR_all_test": 0.5,
+      "median_test_files_matched_per_rule": 7.0,
+      "median_share_of_test_files_per_rule": 0.1296,
+      "missed_in_scope": [
+        "data/malicious/EVTX-ATTACK-SAMPLES/Credential Access/CA_PetiPotam_etw_rpc_efsr_5_6.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Persistence/Persistence_Winsock_Catalog Change EventId_1.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Privilege Escalation/sysmon_11_7_1_uacbypass_windirectory_mocking.evtx"
+      ],
+      "by_tactic": {
+        "AutomatedTestingTools": {
+          "in_scope": 1,
+          "detected": 1
+        },
+        "Credential Access": {
+          "in_scope": 1,
+          "detected": 0
+        },
+        "Defense Evasion": {
+          "in_scope": 1,
+          "detected": 1
+        },
+        "Execution": {
+          "in_scope": 7,
+          "detected": 7
+        },
+        "Lateral Movement": {
+          "in_scope": 3,
+          "detected": 3
+        },
+        "Malware": {
+          "in_scope": 1,
+          "detected": 1
+        },
+        "Persistence": {
+          "in_scope": 3,
+          "detected": 2
+        },
+        "Privilege Escalation": {
+          "in_scope": 13,
+          "detected": 12
+        }
+      }
+    },
+    {
+      "seed": 4,
+      "split_file": "reports/heldout/splits/split_seed4.json",
+      "train_files": 223,
+      "test_files": 55,
+      "test_distinct": 54,
+      "test_in_scope": 28,
+      "train_signal_sets_usable": 118,
+      "rules_from_train": 118,
+      "test_detected_in_scope": 24,
+      "test_detected_all": 24,
+      "heldout_TPR_in_scope": 0.8571,
+      "heldout_TPR_all_test": 0.4444,
+      "median_test_files_matched_per_rule": 12.5,
+      "median_share_of_test_files_per_rule": 0.2315,
+      "missed_in_scope": [
+        "data/malicious/EVTX-ATTACK-SAMPLES/Lateral Movement/LM_sysmon_1_12_13_3_tsclient_SharpRdp.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Persistence/Persistence_Winsock_Catalog Change EventId_1.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Privilege Escalation/eop_appcontainer_il_broker_filewrite.evtx",
+        "data/malicious/EVTX-ATTACK-SAMPLES/Privilege Escalation/privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.evtx"
+      ],
+      "by_tactic": {
+        "Credential Access": {
+          "in_scope": 2,
+          "detected": 2
+        },
+        "Defense Evasion": {
+          "in_scope": 3,
+          "detected": 3
+        },
+        "Execution": {
+          "in_scope": 6,
+          "detected": 6
+        },
+        "Lateral Movement": {
+          "in_scope": 1,
+          "detected": 0
+        },
+        "Malware": {
+          "in_scope": 1,
+          "detected": 1
+        },
+        "Persistence": {
+          "in_scope": 4,
+          "detected": 3
+        },
+        "Privilege Escalation": {
+          "in_scope": 11,
+          "detected": 9
+        }
+      }
+    }
+  ]
+}

@@ -106,8 +106,26 @@ def _navigator_layer(rows: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+SELF_LABEL = "self-detection (train, circular)"
+
+
+def _heldout_line(heldout: dict[str, Any] | None) -> str:
+    if not heldout:
+        return ("- Held-out TPR: **not computed** — run `src/heldout.py` "
+                "(the self-detection figure below is not a generalization measure)")
+    t = heldout["aggregate"]["heldout_TPR_in_scope"]
+    m = heldout["aggregate"]["median_share_of_test_files_per_rule"]
+    return (f"- Held-out TPR: **{t['mean']:.1%} ± {t['std']:.1%}** "
+            f"(min {t['min']:.1%}, max {t['max']:.1%}) over seeds "
+            f"{heldout['seeds_used']}, rules derived from train files only. "
+            f"Caveat: a median rule matches at least {m['mean']:.0%} of test "
+            "files, so this reflects rule breadth as much as generalization — "
+            "see `reports/heldout/heldout_report.md`")
+
+
 def _report_md(agg: dict[str, Any], summary: dict[str, Any],
-               rows: list[dict[str, Any]], gaps: list[str]) -> str:
+               rows: list[dict[str, Any]], gaps: list[str],
+               heldout: dict[str, Any] | None = None) -> str:
     total = summary["rules_total"]
     attack_tactics = [t for t, d in agg.items() if d["is_attack_tactic"]]
     lines: list[str] = []
@@ -123,14 +141,18 @@ def _report_md(agg: dict[str, Any], summary: dict[str, Any],
     lines.append(f"- Accepted: **{summary['accepted']}**  |  "
                  f"Flagged: **{summary['flagged']}**  |  "
                  f"Discarded: **{summary['discarded']}**")
-    lines.append(f"- Overall self-detection TPR: **{summary['self_TPR_overall']:.1%}**")
+    lines.append(_heldout_line(heldout))
+    lines.append(f"- {SELF_LABEL[0].upper() + SELF_LABEL[1:]}: "
+                 f"{summary['self_TPR_overall']:.1%} — each rule scored on the "
+                 "sample it was derived from")
     lines.append(f"- ATT&CK tactics with ≥1 accepted rule: "
                  f"**{sum(1 for t in attack_tactics if agg[t]['accepted'])}** "
                  f"of {len(attack_tactics)} mapped tactics present")
     lines.append("")
     lines.append("## Coverage by tactic")
     lines.append("")
-    lines.append("| Tactic | ATT&CK ID | Rules | Accept | Flag | Self-TPR | Mean FPR |")
+    lines.append("| Tactic | ATT&CK ID | Rules | Accept | Flag | "
+                 "Self-detection (train, circular) | Mean FPR |")
     lines.append("|---|---|--:|--:|--:|--:|--:|")
     for t, d in agg.items():
         tid = d["attack_tactic_id"] or "—"
@@ -139,10 +161,10 @@ def _report_md(agg: dict[str, Any], summary: dict[str, Any],
     lines.append("")
     lines.append("## Metrics — read with the caveats below")
     lines.append("")
-    lines.append(f"- **Self-TPR {summary['self_TPR_overall']:.1%}**: a rule detecting "
-                 "its own source sample under Zircolite. Cross-corpus "
-                 "generalization (a rule firing on other malicious samples) is "
-                 "recorded per rule in the scorecard.")
+    lines.append(f"- **{SELF_LABEL} {summary['self_TPR_overall']:.1%}**: a rule "
+                 "detecting its own source sample under Zircolite. Circular by "
+                 "construction (scored on the data it was derived from); the "
+                 "held-out TPR above is the generalization measure.")
     lines.append(f"- **Mean FPR {summary['mean_FPR_overall']:.2%}**: see gap #2 — this "
                  "number is **not yet meaningful** (measured against the same "
                  "benign set used to derive the signals).")
@@ -198,10 +220,16 @@ def _gap_list(summary: dict[str, Any], scope: dict[str, Any]) -> list[str]:
 
 
 def run(scorecard_path: str, out_dir: str,
-        signals_summary: str | None) -> dict[str, Any]:
+        signals_summary: str | None,
+        heldout_summary: str | None = None) -> dict[str, Any]:
     with open(scorecard_path, encoding="utf-8") as fh:
         sc = json.load(fh)
     summary, rows = sc["summary"], sc["rules"]
+
+    heldout = None
+    if heldout_summary and os.path.exists(heldout_summary):
+        with open(heldout_summary, encoding="utf-8") as fh:
+            heldout = json.load(fh)
 
     scope: dict[str, Any] = {}
     if signals_summary and os.path.exists(signals_summary):
@@ -224,7 +252,7 @@ def run(scorecard_path: str, out_dir: str,
 
     md_path = os.path.join(out_dir, "summary_report.md")
     with open(md_path, "w", encoding="utf-8") as fh:
-        fh.write(_report_md(agg, summary, rows, gaps))
+        fh.write(_report_md(agg, summary, rows, gaps, heldout))
 
     return {
         "coverage_json": cov_path,
@@ -243,9 +271,11 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--scorecard", default="reports/scorecard.json")
     ap.add_argument("--out", default="reports")
     ap.add_argument("--signals-summary", default="signals/signals_summary.json")
+    ap.add_argument("--heldout-summary", default="reports/heldout/heldout_summary.json",
+                    help="output of src/heldout.py (held-out TPR across seeds)")
     args = ap.parse_args(argv)
 
-    r = run(args.scorecard, args.out, args.signals_summary)
+    r = run(args.scorecard, args.out, args.signals_summary, args.heldout_summary)
     attack = {t: d for t, d in r["by_tactic"].items() if d["is_attack_tactic"]}
     print(f"ATT&CK tactics covered:  {sum(1 for d in attack.values() if d['accepted'])}"
           f"/{len(attack)}")
