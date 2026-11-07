@@ -1,12 +1,13 @@
 # Held-out evaluation
 
-_Generated 2026-10-23. Seeds [0, 1, 2, 3, 4], test ratio 0.2, split by file (byte-identical files grouped), stratified by tactic folder._
+_Generated 2026-11-07. Seeds [0, 1, 2, 3, 4], test ratio 0.2, split by file (byte-identical files grouped), stratified by tactic folder._
 
 | Metric | Value | Caveat |
 |---|---|---|
 | Held-out TPR (in-scope test files) | **88.1%** ± 3.1% (min 83.9%, max 91.2%) | Test file counts as detected if ANY train-derived rule matches it. A median rule matches at least 23% of test files, so this reflects rule breadth as much as generalization. No meaningful FPR accompanies it. |
 | Held-out TPR (all test files) | 49.6% ± 4.8% (min 44.4%, max 57.4%) | Includes test files with no Sysmon EID-1, which v1 rules cannot detect by design. |
 | self-detection (train, circular) | 96.6% | Each rule scored on the sample it was derived from; not a generalization measure. |
+| FPR | not measured (baseline-derived) | No independent benign capture; FPR on the Phase 2 baseline is ~0 by construction and is not reported. |
 
 ## Per seed
 

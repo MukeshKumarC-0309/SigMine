@@ -1,147 +1,147 @@
-technique_id,tactic,rule_file,sample,self_detected,malicious_files_hit,benign_events_matched,benign_eid1_total,TPR_self,FPR,verdict
-,Credential Access,CA_keefarce_keepass_credump.yml,CA_keefarce_keepass_credump.evtx,True,1,0,114,1,0.0,accept
-,Privilege Escalation,CVE-2020-0796_SMBV3Ghost_LocalPrivEsc_Sysmon_3_1_10.yml,CVE-2020-0796_SMBV3Ghost_LocalPrivEsc_Sysmon_3_1_10.evtx,True,76,0,114,1,0.0,accept
-,Defense Evasion,DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.yml,DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx,True,2,0,114,1,0.0,accept
-,Defense Evasion,DE_EventLog_Service_Crashed.yml,DE_EventLog_Service_Crashed.evtx,True,8,0,114,1,0.0,accept
-,Defense Evasion,DE_ProcessHerpaderping_Sysmon_11_10_1_7.yml,DE_ProcessHerpaderping_Sysmon_11_10_1_7.evtx,True,1,0,114,1,0.0,accept
-,Defense Evasion,DE_UAC_Disabled_Sysmon_12_13.yml,DE_UAC_Disabled_Sysmon_12_13.evtx,True,5,0,114,1,0.0,accept
-,Defense Evasion,DE_remote_eventlog_svc_crash_byt3bl33d3r_sysmon_17_1_3.yml,DE_remote_eventlog_svc_crash_byt3bl33d3r_sysmon_17_1_3.evtx,True,6,0,114,1,0.0,accept
-,Command and Control,DE_sysmon-3-rdp-tun.yml,DE_sysmon-3-rdp-tun.evtx,True,7,0,114,1,0.0,accept
-,Malware,DE_timestomp_and_dll_sideloading_and_RunPersist.yml,DE_timestomp_and_dll_sideloading_and_RunPersist.evtx,True,76,0,114,1,0.0,accept
-,Defense Evasion,DSE_bypass_BYOV_TDL_dummydriver_sysmon_6_7_13.yml,DSE_bypass_BYOV_TDL_dummydriver_sysmon_6_7_13.evtx,True,1,0,114,1,0.0,accept
-,Privilege Escalation,EfsPotato_sysmon_17_18_privesc_seimpersonate_to_system.yml,EfsPotato_sysmon_17_18_privesc_seimpersonate_to_system.evtx,True,20,0,114,1,0.0,accept
-,Execution,Exec_sysmon_meterpreter_reversetcp_msipackage.yml,Exec_sysmon_meterpreter_reversetcp_msipackage.evtx,True,83,0,114,1,0.0,accept
-,Lateral Movement,ImpersonateUser-via local Pass The Hash Sysmon and Security.yml,ImpersonateUser-via local Pass The Hash Sysmon and Security.evtx,True,85,0,114,1,0.0,accept
-,Lateral Movement,LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1.yml,LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1.evtx,True,6,0,114,1,0.0,accept
-,Lateral Movement,LM_PowershellRemoting_sysmon_1_wsmprovhost.yml,LM_PowershellRemoting_sysmon_1_wsmprovhost.evtx,True,1,0,114,1,0.0,accept
-,Lateral Movement,LM_impacket_docmexec_mmc_sysmon_01.yml,LM_impacket_docmexec_mmc_sysmon_01.evtx,True,85,0,114,1,0.0,accept
-,Lateral Movement,LM_sysmon_1_12_13_3_tsclient_SharpRdp.yml,LM_sysmon_1_12_13_3_tsclient_SharpRdp.evtx,True,2,0,114,1,0.0,accept
-,Lateral Movement,LM_sysmon_3_12_13_1_SharpRDP.yml,LM_sysmon_3_12_13_1_SharpRDP.evtx,True,87,0,114,1,0.0,accept
-,Lateral Movement,LM_sysmon_psexec_smb_meterpreter.yml,LM_sysmon_psexec_smb_meterpreter.evtx,True,84,0,114,1,0.0,accept
-,Lateral Movement,LM_typical_IIS_webshell_sysmon_1_10_traces.yml,LM_typical_IIS_webshell_sysmon_1_10_traces.evtx,True,77,0,114,1,0.0,accept
-,Lateral Movement,LM_winrm_exec_sysmon_1_winrshost.yml,LM_winrm_exec_sysmon_1_winrshost.evtx,True,76,0,114,1,0.0,accept
-,Lateral Movement,LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.yml,LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.evtx,True,82,0,114,1,0.0,accept
-,Lateral Movement,LM_wmiexec_impacket_sysmon_whoami.yml,LM_wmiexec_impacket_sysmon_whoami.evtx,True,83,0,114,1,0.0,accept
-,AutomatedTestingTools,PanacheSysmon_vs_AtomicRedTeam01.yml,PanacheSysmon_vs_AtomicRedTeam01.evtx,True,90,0,114,1,0.0,accept
-,Privilege Escalation,PrivEsc_Imperson_NetSvc_to_Sys_Decoder_Sysmon_1_17_18.yml,PrivEsc_Imperson_NetSvc_to_Sys_Decoder_Sysmon_1_17_18.evtx,True,83,0,114,1,0.0,accept
-,Privilege Escalation,RogueWinRM.yml,RogueWinRM.evtx,True,83,0,114,1,0.0,accept
-,Defense Evasion,Sysmon 7  Update Session Orchestrator Dll Hijack.yml,Sysmon 7  Update Session Orchestrator Dll Hijack.evtx,True,83,0,114,1,0.0,accept
-,Defense Evasion,Sysmon 7 dllhijack_cdpsshims_CDPSvc.yml,Sysmon 7 dllhijack_cdpsshims_CDPSvc.evtx,True,22,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_13_1_UACBypass_SDCLTBypass.yml,Sysmon_13_1_UACBypass_SDCLTBypass.evtx,True,76,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_13_1_UAC_Bypass_EventVwrBypass.yml,Sysmon_13_1_UAC_Bypass_EventVwrBypass.evtx,True,17,0,114,1,0.0,accept
-,Execution,Sysmon_Exec_CompiledHTML.yml,Sysmon_Exec_CompiledHTML.evtx,True,80,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_22.yml,Sysmon_UACME_22.evtx,True,84,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_23.yml,Sysmon_UACME_23.evtx,True,79,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_30.yml,Sysmon_UACME_30.evtx,True,85,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_32.yml,Sysmon_UACME_32.evtx,True,82,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_33.yml,Sysmon_UACME_33.evtx,True,79,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_34.yml,Sysmon_UACME_34.evtx,True,79,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_36_FileCreate.yml,Sysmon_UACME_36_FileCreate.evtx,True,25,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_37_FileCreate.yml,Sysmon_UACME_37_FileCreate.evtx,True,21,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_38.yml,Sysmon_UACME_38.evtx,True,81,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_39.yml,Sysmon_UACME_39.evtx,True,81,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_41.yml,Sysmon_UACME_41.evtx,True,79,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_43.yml,Sysmon_UACME_43.evtx,False,0,0,114,0,0.0,flag
-,Privilege Escalation,Sysmon_UACME_45.yml,Sysmon_UACME_45.evtx,True,16,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_53.yml,Sysmon_UACME_53.evtx,True,82,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_54.yml,Sysmon_UACME_54.evtx,True,79,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_56.yml,Sysmon_UACME_56.evtx,True,81,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_63.yml,Sysmon_UACME_63.evtx,True,76,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_UACME_64.yml,Sysmon_UACME_64.evtx,True,76,0,114,1,0.0,accept
-,Execution,Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.yml,Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.evtx,True,1,0,114,1,0.0,accept
-,Privilege Escalation,Sysmon_uacme_58.yml,Sysmon_uacme_58.evtx,True,76,0,114,1,0.0,accept
-,Privilege Escalation,UACME_59_Sysmon.1.yml,UACME_59_Sysmon.evtx,True,76,0,114,1,0.0,accept
-,Privilege Escalation,UACME_59_Sysmon.yml,UACME_59_Sysmon.evtx,False,0,0,114,0,0.0,flag
-,Privilege Escalation,UACME_61_Changepk.yml,UACME_61_Changepk.evtx,True,76,0,114,1,0.0,accept
-,Defense Evasion,apt10_jjs_sideloading_prochollowing_persist_as_service_sysmon_1_7_8_13.yml,apt10_jjs_sideloading_prochollowing_persist_as_service_sysmon_1_7_8_13.evtx,True,1,0,114,1,0.0,accept
-,Credential Access,babyshark_mimikatz_powershell.yml,babyshark_mimikatz_powershell.evtx,True,31,0,114,1,0.0,accept
-,Defense Evasion,de_hiding_files_via_attrib_cmdlet.yml,de_hiding_files_via_attrib_cmdlet.evtx,True,1,0,114,1,0.0,accept
-,Defense Evasion,de_portforward_netsh_rdp_sysmon_13_1.yml,de_portforward_netsh_rdp_sysmon_13_1.evtx,True,76,0,114,1,0.0,accept
-,Credential Access,discovery_sysmon_1_iis_pwd_and_config_discovery_appcmd.yml,discovery_sysmon_1_iis_pwd_and_config_discovery_appcmd.evtx,True,12,0,114,1,0.0,accept
-,Privilege Escalation,eop_appcontainer_il_broker_filewrite.yml,eop_appcontainer_il_broker_filewrite.evtx,True,1,0,114,1,0.0,accept
-,Defense Evasion,evasion_codeinj_odzhan_conhost_sysmon_10_1.yml,evasion_codeinj_odzhan_conhost_sysmon_10_1.evtx,True,1,0,114,1,0.0,accept
-,Defense Evasion,evasion_codeinj_odzhan_spoolsv_sysmon_10_1.yml,evasion_codeinj_odzhan_spoolsv_sysmon_10_1.evtx,True,1,0,114,1,0.0,accept
-,Execution,evasion_execution_imageload_wuauclt_lolbas.yml,evasion_execution_imageload_wuauclt_lolbas.evtx,True,76,0,114,1,0.0,accept
-,Execution,exec_driveby_cve-2018-15982_sysmon_1_10.yml,exec_driveby_cve-2018-15982_sysmon_1_10.evtx,True,76,0,114,1,0.0,accept
-,emotet,exec_emotet_sysmon_1.yml,exec_emotet_sysmon_1.evtx,True,1,0,114,1,0.0,accept
-,Execution,exec_msxsl_xsl_sysmon_1_7.yml,exec_msxsl_xsl_sysmon_1_7.evtx,True,76,0,114,1,0.0,accept
-,Execution,exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.yml,exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx,True,84,0,114,1,0.0,accept
-,Execution,exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.yml,exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.evtx,True,89,0,114,1,0.0,accept
-,Execution,exec_sysmon_1_11_lolbin_rundll32_shdocvw_openurl.yml,exec_sysmon_1_11_lolbin_rundll32_shdocvw_openurl.evtx,True,14,0,114,1,0.0,accept
-,Execution,exec_sysmon_1_11_lolbin_rundll32_zipfldr_RouteTheCall.yml,exec_sysmon_1_11_lolbin_rundll32_zipfldr_RouteTheCall.evtx,False,0,0,114,0,0.0,flag
-,Execution,exec_sysmon_1_7_jscript9_defense_evasion.yml,exec_sysmon_1_7_jscript9_defense_evasion.evtx,True,5,0,114,1,0.0,accept
-,Execution,exec_sysmon_1_ftp.yml,exec_sysmon_1_ftp.evtx,True,85,0,114,1,0.0,accept
-,Execution,exec_sysmon_1_lolbin_pcalua.yml,exec_sysmon_1_lolbin_pcalua.evtx,True,78,0,114,1,0.0,accept
-,Execution,exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.yml,exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.evtx,True,76,0,114,1,0.0,accept
-,Execution,exec_sysmon_1_lolbin_rundll32_advpack_RegisterOCX.yml,exec_sysmon_1_lolbin_rundll32_advpack_RegisterOCX.evtx,True,78,0,114,1,0.0,accept
-,Execution,exec_sysmon_1_rundll32_pcwutl_LaunchApplication.yml,exec_sysmon_1_rundll32_pcwutl_LaunchApplication.evtx,True,6,0,114,1,0.0,accept
-,Execution,exec_sysmon_lobin_regsvr32_sct.yml,exec_sysmon_lobin_regsvr32_sct.evtx,True,77,0,114,1,0.0,accept
-,Execution,exec_wmic_xsl_internet_sysmon_3_1_11.yml,exec_wmic_xsl_internet_sysmon_3_1_11.evtx,True,76,0,114,1,0.0,accept
-,Execution,execution_evasion_visual_studio_prebuild_event.yml,execution_evasion_visual_studio_prebuild_event.evtx,True,82,0,114,1,0.0,accept
-,Defense Evasion,faxhell_sysmon_7_1_18_3_bindshell_dllhijack.yml,faxhell_sysmon_7_1_18_3_bindshell_dllhijack.evtx,True,83,0,114,1,0.0,accept
-,Lateral Movement,lm_remote_registry_sysmon_1_13_3.yml,lm_remote_registry_sysmon_1_13_3.evtx,True,6,0,114,1,0.0,accept
-,Lateral Movement,lm_sysmon_18_remshell_over_namedpipe.yml,lm_sysmon_18_remshell_over_namedpipe.evtx,True,28,0,114,1,0.0,accept
-,Other,maldoc_mshta_via_shellbrowserwind_rundll32.yml,maldoc_mshta_via_shellbrowserwind_rundll32.evtx,True,81,0,114,1,0.0,accept
-,AutomatedTestingTools,panache_sysmon_vs_EDRTestingScript.yml,panache_sysmon_vs_EDRTestingScript.evtx,True,95,0,114,1,0.0,accept
-,Persistence,persist_firefox_comhijack_sysmon_11_13_7_1.yml,persist_firefox_comhijack_sysmon_11_13_7_1.evtx,True,78,0,114,1,0.0,accept
-,Persistence,persistence_SilentProcessExit_ImageHijack_sysmon_13_1.yml,persistence_SilentProcessExit_ImageHijack_sysmon_13_1.evtx,True,8,0,114,1,0.0,accept
-,Persistence,persistence_accessibility_features_osk_sysmon1.yml,persistence_accessibility_features_osk_sysmon1.evtx,True,21,0,114,1,0.0,accept
-,Persistence,persistence_sysmon_11_13_1_shime_appfix.yml,persistence_sysmon_11_13_1_shime_appfix.evtx,True,90,0,114,1,0.0,accept
-,Lateral Movement,powercat_revShell_sysmon_1_3.yml,powercat_revShell_sysmon_1_3.evtx,True,83,0,114,1,0.0,accept
-,Credential Access,ppl_bypass_ppldump_knowdll_hijack_sysmon_security.yml,ppl_bypass_ppldump_knowdll_hijack_sysmon_security.evtx,True,8,0,114,1,0.0,accept
-,Privilege Escalation,privesc_roguepotato_sysmon_17_18.yml,privesc_roguepotato_sysmon_17_18.evtx,True,79,0,114,1,0.0,accept
-,Privilege Escalation,privesc_rotten_potato_from_webshell_metasploit_sysmon_1_8_3.yml,privesc_rotten_potato_from_webshell_metasploit_sysmon_1_8_3.evtx,True,1,0,114,1,0.0,accept
-,Privilege Escalation,privesc_seimpersonate_tosys_spoolsv_sysmon_17_18.yml,privesc_seimpersonate_tosys_spoolsv_sysmon_17_18.evtx,True,27,0,114,1,0.0,accept
-,Privilege Escalation,privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.yml,privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.evtx,True,1,0,114,1,0.0,accept
-,Privilege Escalation,privesc_spoolsv_spl_file_write_sysmon11.yml,privesc_spoolsv_spl_file_write_sysmon11.evtx,True,83,0,114,1,0.0,accept
-,Privilege Escalation,privesc_sysmon_cve_20201030_spooler.yml,privesc_sysmon_cve_20201030_spooler.evtx,True,2,0,114,1,0.0,accept
-,Privilege Escalation,privesc_unquoted_svc_sysmon_1_11.yml,privesc_unquoted_svc_sysmon_1_11.evtx,True,20,0,114,1,0.0,accept
-,Lateral Movement,remote_file_copy_system_proc_file_write_sysmon_11.yml,remote_file_copy_system_proc_file_write_sysmon_11.evtx,True,3,0,114,1,0.0,accept
-,Execution,revshell_cmd_svchost_sysmon_1.yml,revshell_cmd_svchost_sysmon_1.evtx,True,76,0,114,1,0.0,accept
-,Malware,rundll32_cmd_schtask.yml,rundll32_cmd_schtask.evtx,True,79,0,114,1,0.0,accept
-,Malware,rundll32_hollowing_wermgr_masquerading.yml,rundll32_hollowing_wermgr_masquerading.evtx,True,3,0,114,1,0.0,accept
-,Lateral Movement,sharprdp_sysmon_7_mstscax.dll.yml,sharprdp_sysmon_7_mstscax.dll.evtx,True,1,0,114,1,0.0,accept
-,Malware,sideloading_injection_persistence_run_key.yml,sideloading_injection_persistence_run_key.evtx,True,2,0,114,1,0.0,accept
-,Malware,sideloading_uacbypass_rundll32_injection_c2.yml,sideloading_uacbypass_rundll32_injection_c2.evtx,True,80,0,114,1,0.0,accept
-,Defense Evasion,sideloading_wwlib_sysmon_7_1_11.yml,sideloading_wwlib_sysmon_7_1_11.evtx,True,9,0,114,1,0.0,accept
-,Lateral Movement,smbmap_upload_exec_sysmon.yml,smbmap_upload_exec_sysmon.evtx,True,76,0,114,1,0.0,accept
-,Execution,susp_explorer_exec.yml,susp_explorer_exec.evtx,True,16,0,114,1,0.0,accept
-,Execution,susp_explorer_exec_root_cmdline_@rimpq_@CyberRaiju.yml,susp_explorer_exec_root_cmdline_@rimpq_@CyberRaiju.evtx,True,15,0,114,1,0.0,accept
-,Credential Access,sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.yml,sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.evtx,True,6,0,114,1,0.0,accept
-,Credential Access,sysmon_10_1_memdump_comsvcs_minidump.yml,sysmon_10_1_memdump_comsvcs_minidump.evtx,True,5,0,114,1,0.0,accept
-,Defense Evasion,sysmon_10_1_ppid_spoofing.yml,sysmon_10_1_ppid_spoofing.evtx,True,76,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_11_1_15_WScriptBypassUAC.yml,sysmon_11_1_15_WScriptBypassUAC.evtx,True,86,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_11_1_7_uacbypass_cliconfg.yml,sysmon_11_1_7_uacbypass_cliconfg.evtx,True,18,0,114,1,0.0,accept
-,Execution,sysmon_11_1_lolbas_downldr_desktopimgdownldr.yml,sysmon_11_1_lolbas_downldr_desktopimgdownldr.evtx,True,76,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_11_7_1_uacbypass_windirectory_mocking.yml,sysmon_11_7_1_uacbypass_windirectory_mocking.evtx,True,1,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_13_1_12_11_perfmonUACBypass.yml,sysmon_13_1_12_11_perfmonUACBypass.evtx,True,20,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_13_1_compmgmtlauncherUACBypass.yml,sysmon_13_1_compmgmtlauncherUACBypass.evtx,True,90,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_13_1_meterpreter_getsystem_NamedPipeImpersonation.yml,sysmon_13_1_meterpreter_getsystem_NamedPipeImpersonation.evtx,True,76,0,114,1,0.0,accept
-,Persistence,sysmon_13_1_persistence_via_winlogon_shell.yml,sysmon_13_1_persistence_via_winlogon_shell.evtx,True,16,0,114,1,0.0,accept
-,Credential Access,sysmon_13_keylogger_directx.yml,sysmon_13_keylogger_directx.evtx,True,5,0,114,1,0.0,accept
-,Defense Evasion,sysmon_13_rdp_settings_tampering.yml,sysmon_13_rdp_settings_tampering.evtx,True,78,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_1_11_exec_as_system_via_schedtask.yml,sysmon_1_11_exec_as_system_via_schedtask.evtx,True,83,0,114,1,0.0,accept
-,Execution,sysmon_1_11_rundll32_cpl_ostap.yml,sysmon_1_11_rundll32_cpl_ostap.evtx,True,10,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_1_13_11_cmstp_ini_uacbypass.yml,sysmon_1_13_11_cmstp_ini_uacbypass.evtx,True,83,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_1_13_UACBypass_AppPath_Control.yml,sysmon_1_13_UACBypass_AppPath_Control.evtx,False,0,0,114,0,0.0,flag
-,Privilege Escalation,sysmon_1_7_11_mcx2prov_uacbypass.yml,sysmon_1_7_11_mcx2prov_uacbypass.evtx,True,18,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_1_7_11_migwiz.yml,sysmon_1_7_11_migwiz.evtx,True,18,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_1_7_11_sysprep_uacbypass.yml,sysmon_1_7_11_sysprep_uacbypass.evtx,False,0,0,114,0,0.0,flag
-,Privilege Escalation,sysmon_1_7_elevate_uacbypass_sysprep.yml,sysmon_1_7_elevate_uacbypass_sysprep.evtx,True,27,0,114,1,0.0,accept
-,Lateral Movement,sysmon_1_exec_via_sql_xpcmdshell.yml,sysmon_1_exec_via_sql_xpcmdshell.evtx,True,76,0,114,1,0.0,accept
-,Persistence,sysmon_1_persist_bitsjob_SetNotifyCmdLine.yml,sysmon_1_persist_bitsjob_SetNotifyCmdLine.evtx,True,78,0,114,1,0.0,accept
-,Persistence,sysmon_1_smss_child_proc_bootexecute_setupexecute.yml,sysmon_1_smss_child_proc_bootexecute_setupexecute.evtx,True,76,0,114,1,0.0,accept
-,Persistence,sysmon_20_21_1_CommandLineEventConsumer.yml,sysmon_20_21_1_CommandLineEventConsumer.evtx,True,83,0,114,1,0.0,accept
-,Execution,sysmon_exec_from_vss_persistence.yml,sysmon_exec_from_vss_persistence.evtx,True,83,0,114,1,0.0,accept
-,Execution,sysmon_lolbas_rundll32_zipfldr_routethecall_shell.yml,sysmon_lolbas_rundll32_zipfldr_routethecall_shell.evtx,True,10,0,114,1,0.0,accept
-,Execution,sysmon_lolbin_bohops_vshadow_exec.yml,sysmon_lolbin_bohops_vshadow_exec.evtx,True,3,0,114,1,0.0,accept
-,Execution,sysmon_mshta_sharpshooter_stageless_meterpreter.yml,sysmon_mshta_sharpshooter_stageless_meterpreter.evtx,True,8,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_privesc_from_admin_to_system_handle_inheritance.yml,sysmon_privesc_from_admin_to_system_handle_inheritance.evtx,True,83,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_privesc_psexec_dwell.yml,sysmon_privesc_psexec_dwell.evtx,True,3,0,114,1,0.0,accept
-,Credential Access,sysmon_rdrleakdiag_lsass_dump.yml,sysmon_rdrleakdiag_lsass_dump.evtx,True,3,0,114,1,0.0,accept
-,Privilege Escalation,sysmon_uacbypass_CDSSync_schtask_hijack_byeintegrity5.yml,sysmon_uacbypass_CDSSync_schtask_hijack_byeintegrity5.evtx,True,76,0,114,1,0.0,accept
-,Execution,sysmon_vbs_sharpshooter_stageless_meterpreter.yml,sysmon_vbs_sharpshooter_stageless_meterpreter.evtx,True,9,0,114,1,0.0,accept
-,Execution,sysmon_zipexec.yml,sysmon_zipexec.evtx,True,4,0,114,1,0.0,accept
-,Credential Access,tutto_malseclogon.yml,tutto_malseclogon.evtx,True,1,0,114,1,0.0,accept
-,Lateral Movement,wmi_remote_registry_sysmon.yml,wmi_remote_registry_sysmon.evtx,True,3,0,114,1,0.0,accept
-,Persistence,wmighost_sysmon_20_21_1.yml,wmighost_sysmon_20_21_1.evtx,True,1,0,114,1,0.0,accept
+technique_id,tactic,rule_file,sample,self_detected,malicious_files_hit,benign_events_matched,benign_eid1_total,TPR_self,FPR,fpr_measured,verdict
+,Credential Access,CA_keefarce_keepass_credump.yml,CA_keefarce_keepass_credump.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,CVE-2020-0796_SMBV3Ghost_LocalPrivEsc_Sysmon_3_1_10.yml,CVE-2020-0796_SMBV3Ghost_LocalPrivEsc_Sysmon_3_1_10.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.yml,DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx,True,2,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,DE_EventLog_Service_Crashed.yml,DE_EventLog_Service_Crashed.evtx,True,8,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,DE_ProcessHerpaderping_Sysmon_11_10_1_7.yml,DE_ProcessHerpaderping_Sysmon_11_10_1_7.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,DE_UAC_Disabled_Sysmon_12_13.yml,DE_UAC_Disabled_Sysmon_12_13.evtx,True,5,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,DE_remote_eventlog_svc_crash_byt3bl33d3r_sysmon_17_1_3.yml,DE_remote_eventlog_svc_crash_byt3bl33d3r_sysmon_17_1_3.evtx,True,6,,,1,not measured (baseline-derived),False,accept
+,Command and Control,DE_sysmon-3-rdp-tun.yml,DE_sysmon-3-rdp-tun.evtx,True,7,,,1,not measured (baseline-derived),False,accept
+,Malware,DE_timestomp_and_dll_sideloading_and_RunPersist.yml,DE_timestomp_and_dll_sideloading_and_RunPersist.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,DSE_bypass_BYOV_TDL_dummydriver_sysmon_6_7_13.yml,DSE_bypass_BYOV_TDL_dummydriver_sysmon_6_7_13.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,EfsPotato_sysmon_17_18_privesc_seimpersonate_to_system.yml,EfsPotato_sysmon_17_18_privesc_seimpersonate_to_system.evtx,True,20,,,1,not measured (baseline-derived),False,accept
+,Execution,Exec_sysmon_meterpreter_reversetcp_msipackage.yml,Exec_sysmon_meterpreter_reversetcp_msipackage.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,ImpersonateUser-via local Pass The Hash Sysmon and Security.yml,ImpersonateUser-via local Pass The Hash Sysmon and Security.evtx,True,85,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1.yml,LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1.evtx,True,6,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,LM_PowershellRemoting_sysmon_1_wsmprovhost.yml,LM_PowershellRemoting_sysmon_1_wsmprovhost.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,LM_impacket_docmexec_mmc_sysmon_01.yml,LM_impacket_docmexec_mmc_sysmon_01.evtx,True,85,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,LM_sysmon_1_12_13_3_tsclient_SharpRdp.yml,LM_sysmon_1_12_13_3_tsclient_SharpRdp.evtx,True,2,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,LM_sysmon_3_12_13_1_SharpRDP.yml,LM_sysmon_3_12_13_1_SharpRDP.evtx,True,87,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,LM_sysmon_psexec_smb_meterpreter.yml,LM_sysmon_psexec_smb_meterpreter.evtx,True,84,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,LM_typical_IIS_webshell_sysmon_1_10_traces.yml,LM_typical_IIS_webshell_sysmon_1_10_traces.evtx,True,77,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,LM_winrm_exec_sysmon_1_winrshost.yml,LM_winrm_exec_sysmon_1_winrshost.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.yml,LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.evtx,True,82,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,LM_wmiexec_impacket_sysmon_whoami.yml,LM_wmiexec_impacket_sysmon_whoami.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,AutomatedTestingTools,PanacheSysmon_vs_AtomicRedTeam01.yml,PanacheSysmon_vs_AtomicRedTeam01.evtx,True,90,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,PrivEsc_Imperson_NetSvc_to_Sys_Decoder_Sysmon_1_17_18.yml,PrivEsc_Imperson_NetSvc_to_Sys_Decoder_Sysmon_1_17_18.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,RogueWinRM.yml,RogueWinRM.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,Sysmon 7  Update Session Orchestrator Dll Hijack.yml,Sysmon 7  Update Session Orchestrator Dll Hijack.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,Sysmon 7 dllhijack_cdpsshims_CDPSvc.yml,Sysmon 7 dllhijack_cdpsshims_CDPSvc.evtx,True,22,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_13_1_UACBypass_SDCLTBypass.yml,Sysmon_13_1_UACBypass_SDCLTBypass.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_13_1_UAC_Bypass_EventVwrBypass.yml,Sysmon_13_1_UAC_Bypass_EventVwrBypass.evtx,True,17,,,1,not measured (baseline-derived),False,accept
+,Execution,Sysmon_Exec_CompiledHTML.yml,Sysmon_Exec_CompiledHTML.evtx,True,80,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_22.yml,Sysmon_UACME_22.evtx,True,84,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_23.yml,Sysmon_UACME_23.evtx,True,79,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_30.yml,Sysmon_UACME_30.evtx,True,85,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_32.yml,Sysmon_UACME_32.evtx,True,82,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_33.yml,Sysmon_UACME_33.evtx,True,79,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_34.yml,Sysmon_UACME_34.evtx,True,79,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_36_FileCreate.yml,Sysmon_UACME_36_FileCreate.evtx,True,25,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_37_FileCreate.yml,Sysmon_UACME_37_FileCreate.evtx,True,21,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_38.yml,Sysmon_UACME_38.evtx,True,81,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_39.yml,Sysmon_UACME_39.evtx,True,81,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_41.yml,Sysmon_UACME_41.evtx,True,79,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_43.yml,Sysmon_UACME_43.evtx,False,0,,,0,not measured (baseline-derived),False,flag
+,Privilege Escalation,Sysmon_UACME_45.yml,Sysmon_UACME_45.evtx,True,16,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_53.yml,Sysmon_UACME_53.evtx,True,82,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_54.yml,Sysmon_UACME_54.evtx,True,79,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_56.yml,Sysmon_UACME_56.evtx,True,81,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_63.yml,Sysmon_UACME_63.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_UACME_64.yml,Sysmon_UACME_64.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Execution,Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.yml,Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,Sysmon_uacme_58.yml,Sysmon_uacme_58.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,UACME_59_Sysmon.1.yml,UACME_59_Sysmon.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,UACME_59_Sysmon.yml,UACME_59_Sysmon.evtx,False,0,,,0,not measured (baseline-derived),False,flag
+,Privilege Escalation,UACME_61_Changepk.yml,UACME_61_Changepk.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,apt10_jjs_sideloading_prochollowing_persist_as_service_sysmon_1_7_8_13.yml,apt10_jjs_sideloading_prochollowing_persist_as_service_sysmon_1_7_8_13.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Credential Access,babyshark_mimikatz_powershell.yml,babyshark_mimikatz_powershell.evtx,True,31,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,de_hiding_files_via_attrib_cmdlet.yml,de_hiding_files_via_attrib_cmdlet.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,de_portforward_netsh_rdp_sysmon_13_1.yml,de_portforward_netsh_rdp_sysmon_13_1.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Credential Access,discovery_sysmon_1_iis_pwd_and_config_discovery_appcmd.yml,discovery_sysmon_1_iis_pwd_and_config_discovery_appcmd.evtx,True,12,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,eop_appcontainer_il_broker_filewrite.yml,eop_appcontainer_il_broker_filewrite.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,evasion_codeinj_odzhan_conhost_sysmon_10_1.yml,evasion_codeinj_odzhan_conhost_sysmon_10_1.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,evasion_codeinj_odzhan_spoolsv_sysmon_10_1.yml,evasion_codeinj_odzhan_spoolsv_sysmon_10_1.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Execution,evasion_execution_imageload_wuauclt_lolbas.yml,evasion_execution_imageload_wuauclt_lolbas.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_driveby_cve-2018-15982_sysmon_1_10.yml,exec_driveby_cve-2018-15982_sysmon_1_10.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,emotet,exec_emotet_sysmon_1.yml,exec_emotet_sysmon_1.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_msxsl_xsl_sysmon_1_7.yml,exec_msxsl_xsl_sysmon_1_7.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.yml,exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx,True,84,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.yml,exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.evtx,True,89,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_sysmon_1_11_lolbin_rundll32_shdocvw_openurl.yml,exec_sysmon_1_11_lolbin_rundll32_shdocvw_openurl.evtx,True,14,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_sysmon_1_11_lolbin_rundll32_zipfldr_RouteTheCall.yml,exec_sysmon_1_11_lolbin_rundll32_zipfldr_RouteTheCall.evtx,False,0,,,0,not measured (baseline-derived),False,flag
+,Execution,exec_sysmon_1_7_jscript9_defense_evasion.yml,exec_sysmon_1_7_jscript9_defense_evasion.evtx,True,5,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_sysmon_1_ftp.yml,exec_sysmon_1_ftp.evtx,True,85,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_sysmon_1_lolbin_pcalua.yml,exec_sysmon_1_lolbin_pcalua.evtx,True,78,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.yml,exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_sysmon_1_lolbin_rundll32_advpack_RegisterOCX.yml,exec_sysmon_1_lolbin_rundll32_advpack_RegisterOCX.evtx,True,78,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_sysmon_1_rundll32_pcwutl_LaunchApplication.yml,exec_sysmon_1_rundll32_pcwutl_LaunchApplication.evtx,True,6,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_sysmon_lobin_regsvr32_sct.yml,exec_sysmon_lobin_regsvr32_sct.evtx,True,77,,,1,not measured (baseline-derived),False,accept
+,Execution,exec_wmic_xsl_internet_sysmon_3_1_11.yml,exec_wmic_xsl_internet_sysmon_3_1_11.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Execution,execution_evasion_visual_studio_prebuild_event.yml,execution_evasion_visual_studio_prebuild_event.evtx,True,82,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,faxhell_sysmon_7_1_18_3_bindshell_dllhijack.yml,faxhell_sysmon_7_1_18_3_bindshell_dllhijack.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,lm_remote_registry_sysmon_1_13_3.yml,lm_remote_registry_sysmon_1_13_3.evtx,True,6,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,lm_sysmon_18_remshell_over_namedpipe.yml,lm_sysmon_18_remshell_over_namedpipe.evtx,True,28,,,1,not measured (baseline-derived),False,accept
+,Other,maldoc_mshta_via_shellbrowserwind_rundll32.yml,maldoc_mshta_via_shellbrowserwind_rundll32.evtx,True,81,,,1,not measured (baseline-derived),False,accept
+,AutomatedTestingTools,panache_sysmon_vs_EDRTestingScript.yml,panache_sysmon_vs_EDRTestingScript.evtx,True,95,,,1,not measured (baseline-derived),False,accept
+,Persistence,persist_firefox_comhijack_sysmon_11_13_7_1.yml,persist_firefox_comhijack_sysmon_11_13_7_1.evtx,True,78,,,1,not measured (baseline-derived),False,accept
+,Persistence,persistence_SilentProcessExit_ImageHijack_sysmon_13_1.yml,persistence_SilentProcessExit_ImageHijack_sysmon_13_1.evtx,True,8,,,1,not measured (baseline-derived),False,accept
+,Persistence,persistence_accessibility_features_osk_sysmon1.yml,persistence_accessibility_features_osk_sysmon1.evtx,True,21,,,1,not measured (baseline-derived),False,accept
+,Persistence,persistence_sysmon_11_13_1_shime_appfix.yml,persistence_sysmon_11_13_1_shime_appfix.evtx,True,90,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,powercat_revShell_sysmon_1_3.yml,powercat_revShell_sysmon_1_3.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Credential Access,ppl_bypass_ppldump_knowdll_hijack_sysmon_security.yml,ppl_bypass_ppldump_knowdll_hijack_sysmon_security.evtx,True,8,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,privesc_roguepotato_sysmon_17_18.yml,privesc_roguepotato_sysmon_17_18.evtx,True,79,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,privesc_rotten_potato_from_webshell_metasploit_sysmon_1_8_3.yml,privesc_rotten_potato_from_webshell_metasploit_sysmon_1_8_3.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,privesc_seimpersonate_tosys_spoolsv_sysmon_17_18.yml,privesc_seimpersonate_tosys_spoolsv_sysmon_17_18.evtx,True,27,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.yml,privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,privesc_spoolsv_spl_file_write_sysmon11.yml,privesc_spoolsv_spl_file_write_sysmon11.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,privesc_sysmon_cve_20201030_spooler.yml,privesc_sysmon_cve_20201030_spooler.evtx,True,2,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,privesc_unquoted_svc_sysmon_1_11.yml,privesc_unquoted_svc_sysmon_1_11.evtx,True,20,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,remote_file_copy_system_proc_file_write_sysmon_11.yml,remote_file_copy_system_proc_file_write_sysmon_11.evtx,True,3,,,1,not measured (baseline-derived),False,accept
+,Execution,revshell_cmd_svchost_sysmon_1.yml,revshell_cmd_svchost_sysmon_1.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Malware,rundll32_cmd_schtask.yml,rundll32_cmd_schtask.evtx,True,79,,,1,not measured (baseline-derived),False,accept
+,Malware,rundll32_hollowing_wermgr_masquerading.yml,rundll32_hollowing_wermgr_masquerading.evtx,True,3,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,sharprdp_sysmon_7_mstscax.dll.yml,sharprdp_sysmon_7_mstscax.dll.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Malware,sideloading_injection_persistence_run_key.yml,sideloading_injection_persistence_run_key.evtx,True,2,,,1,not measured (baseline-derived),False,accept
+,Malware,sideloading_uacbypass_rundll32_injection_c2.yml,sideloading_uacbypass_rundll32_injection_c2.evtx,True,80,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,sideloading_wwlib_sysmon_7_1_11.yml,sideloading_wwlib_sysmon_7_1_11.evtx,True,9,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,smbmap_upload_exec_sysmon.yml,smbmap_upload_exec_sysmon.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Execution,susp_explorer_exec.yml,susp_explorer_exec.evtx,True,16,,,1,not measured (baseline-derived),False,accept
+,Execution,susp_explorer_exec_root_cmdline_@rimpq_@CyberRaiju.yml,susp_explorer_exec_root_cmdline_@rimpq_@CyberRaiju.evtx,True,15,,,1,not measured (baseline-derived),False,accept
+,Credential Access,sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.yml,sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.evtx,True,6,,,1,not measured (baseline-derived),False,accept
+,Credential Access,sysmon_10_1_memdump_comsvcs_minidump.yml,sysmon_10_1_memdump_comsvcs_minidump.evtx,True,5,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,sysmon_10_1_ppid_spoofing.yml,sysmon_10_1_ppid_spoofing.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_11_1_15_WScriptBypassUAC.yml,sysmon_11_1_15_WScriptBypassUAC.evtx,True,86,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_11_1_7_uacbypass_cliconfg.yml,sysmon_11_1_7_uacbypass_cliconfg.evtx,True,18,,,1,not measured (baseline-derived),False,accept
+,Execution,sysmon_11_1_lolbas_downldr_desktopimgdownldr.yml,sysmon_11_1_lolbas_downldr_desktopimgdownldr.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_11_7_1_uacbypass_windirectory_mocking.yml,sysmon_11_7_1_uacbypass_windirectory_mocking.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_13_1_12_11_perfmonUACBypass.yml,sysmon_13_1_12_11_perfmonUACBypass.evtx,True,20,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_13_1_compmgmtlauncherUACBypass.yml,sysmon_13_1_compmgmtlauncherUACBypass.evtx,True,90,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_13_1_meterpreter_getsystem_NamedPipeImpersonation.yml,sysmon_13_1_meterpreter_getsystem_NamedPipeImpersonation.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Persistence,sysmon_13_1_persistence_via_winlogon_shell.yml,sysmon_13_1_persistence_via_winlogon_shell.evtx,True,16,,,1,not measured (baseline-derived),False,accept
+,Credential Access,sysmon_13_keylogger_directx.yml,sysmon_13_keylogger_directx.evtx,True,5,,,1,not measured (baseline-derived),False,accept
+,Defense Evasion,sysmon_13_rdp_settings_tampering.yml,sysmon_13_rdp_settings_tampering.evtx,True,78,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_1_11_exec_as_system_via_schedtask.yml,sysmon_1_11_exec_as_system_via_schedtask.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Execution,sysmon_1_11_rundll32_cpl_ostap.yml,sysmon_1_11_rundll32_cpl_ostap.evtx,True,10,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_1_13_11_cmstp_ini_uacbypass.yml,sysmon_1_13_11_cmstp_ini_uacbypass.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_1_13_UACBypass_AppPath_Control.yml,sysmon_1_13_UACBypass_AppPath_Control.evtx,False,0,,,0,not measured (baseline-derived),False,flag
+,Privilege Escalation,sysmon_1_7_11_mcx2prov_uacbypass.yml,sysmon_1_7_11_mcx2prov_uacbypass.evtx,True,18,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_1_7_11_migwiz.yml,sysmon_1_7_11_migwiz.evtx,True,18,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_1_7_11_sysprep_uacbypass.yml,sysmon_1_7_11_sysprep_uacbypass.evtx,False,0,,,0,not measured (baseline-derived),False,flag
+,Privilege Escalation,sysmon_1_7_elevate_uacbypass_sysprep.yml,sysmon_1_7_elevate_uacbypass_sysprep.evtx,True,27,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,sysmon_1_exec_via_sql_xpcmdshell.yml,sysmon_1_exec_via_sql_xpcmdshell.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Persistence,sysmon_1_persist_bitsjob_SetNotifyCmdLine.yml,sysmon_1_persist_bitsjob_SetNotifyCmdLine.evtx,True,78,,,1,not measured (baseline-derived),False,accept
+,Persistence,sysmon_1_smss_child_proc_bootexecute_setupexecute.yml,sysmon_1_smss_child_proc_bootexecute_setupexecute.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Persistence,sysmon_20_21_1_CommandLineEventConsumer.yml,sysmon_20_21_1_CommandLineEventConsumer.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Execution,sysmon_exec_from_vss_persistence.yml,sysmon_exec_from_vss_persistence.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Execution,sysmon_lolbas_rundll32_zipfldr_routethecall_shell.yml,sysmon_lolbas_rundll32_zipfldr_routethecall_shell.evtx,True,10,,,1,not measured (baseline-derived),False,accept
+,Execution,sysmon_lolbin_bohops_vshadow_exec.yml,sysmon_lolbin_bohops_vshadow_exec.evtx,True,3,,,1,not measured (baseline-derived),False,accept
+,Execution,sysmon_mshta_sharpshooter_stageless_meterpreter.yml,sysmon_mshta_sharpshooter_stageless_meterpreter.evtx,True,8,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_privesc_from_admin_to_system_handle_inheritance.yml,sysmon_privesc_from_admin_to_system_handle_inheritance.evtx,True,83,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_privesc_psexec_dwell.yml,sysmon_privesc_psexec_dwell.evtx,True,3,,,1,not measured (baseline-derived),False,accept
+,Credential Access,sysmon_rdrleakdiag_lsass_dump.yml,sysmon_rdrleakdiag_lsass_dump.evtx,True,3,,,1,not measured (baseline-derived),False,accept
+,Privilege Escalation,sysmon_uacbypass_CDSSync_schtask_hijack_byeintegrity5.yml,sysmon_uacbypass_CDSSync_schtask_hijack_byeintegrity5.evtx,True,76,,,1,not measured (baseline-derived),False,accept
+,Execution,sysmon_vbs_sharpshooter_stageless_meterpreter.yml,sysmon_vbs_sharpshooter_stageless_meterpreter.evtx,True,9,,,1,not measured (baseline-derived),False,accept
+,Execution,sysmon_zipexec.yml,sysmon_zipexec.evtx,True,4,,,1,not measured (baseline-derived),False,accept
+,Credential Access,tutto_malseclogon.yml,tutto_malseclogon.evtx,True,1,,,1,not measured (baseline-derived),False,accept
+,Lateral Movement,wmi_remote_registry_sysmon.yml,wmi_remote_registry_sysmon.evtx,True,3,,,1,not measured (baseline-derived),False,accept
+,Persistence,wmighost_sysmon_20_21_1.yml,wmighost_sysmon_20_21_1.evtx,True,1,,,1,not measured (baseline-derived),False,accept

@@ -9,32 +9,39 @@ Zircolite lives in its own virtualenv (tools/Zircolite/.venv) because its Rust
 `python-evtx` (module `Evtx`). It is therefore invoked as a subprocess.
 
 Method:
-  * One Zircolite run over the whole malicious corpus and one over the benign
-    corpus. Each detection carries its matched events, and every match retains
-    `OriginalLogfile`, so a single run per corpus yields per-rule, per-source
-    attribution.
+  * One Zircolite run over the whole malicious corpus. Each detection carries
+    its matched events, and every match retains `OriginalLogfile`, so a single
+    run yields per-rule, per-source attribution.
   * TPR signal per rule  = did the rule detect its OWN source sample
     ("self-detection (train, circular)": the rule is scored on the data it was
     derived from), plus how many distinct malicious files it hit. The
     generalization measure is held-out TPR, computed by src/heldout.py.
-  * FPR per rule         = benign EID-1 events matched / total benign EID-1
-    events (rules target process_creation == Sysmon EID 1).
+  * FPR per rule         = distinct benign EID-1 events matched / total benign
+    EID-1 events, measured ONLY on an independent benign capture passed with
+    --benign-independent (a directory of benign Sysmon EVTX that was NOT used to
+    build the Phase 2 baseline). The baseline itself is never used for FPR:
+    discriminators are chosen as values absent from it, so its FPR is ~0 by
+    construction. Without an independent set, FPR is reported as
+    "not measured (baseline-derived)".
   * Verdict (thresholds from DESIGN.md):
-        FPR >= 5%                 -> discard
-        FPR < 5% and self-detected-> accept
-        FPR < 5% and not detected -> flag
+        FPR measured and >= 5%          -> discard
+        self-detected (FPR < 5% or untested) -> accept
+        otherwise                        -> flag
+    When FPR is not measured no rule can be discarded, and every verdict
+    carries fpr_measured = false ("FPR untested").
 
 Outputs reports/scorecard.json and reports/scorecard.csv.
 
 CLI:
     python src/validate.py --rules rules --malicious data/malicious/EVTX-ATTACK-SAMPLES \\
-        --benign data/benign/benign_sysmon.evtx --out reports/
+        [--benign-independent data/benign_independent] --out reports/
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import os
 import subprocess
@@ -42,6 +49,7 @@ import sys
 from typing import Any
 
 FPR_THRESHOLD = 0.05  # DESIGN.md acceptance threshold
+FPR_NOT_MEASURED = "not measured (baseline-derived)"
 
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _ZIRCOLITE = os.path.join(_REPO, "tools", "Zircolite", "zircolite.py")
@@ -88,48 +96,119 @@ def run_zircolite(events_path: str, rules_dir: str, out_json: str,
 
 
 def index_detections(detections: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
-    """Index a Zircolite run by rule id -> {files: set, events: int}."""
+    """Index a Zircolite run by rule id -> {files, events, event_keys}.
+
+    `event_keys` = distinct (file, EventRecordID) pairs, so an event matched by
+    several selections or rules is counted once.
+    """
     idx: dict[str, dict[str, Any]] = {}
     for det in detections:
         rid = det.get("id")
-        files = {
-            m.get("OriginalLogfile")
-            for m in det.get("matches", [])
-            if m.get("OriginalLogfile")
-        }
-        events = int(det.get("count", len(det.get("matches", []))))
-        cur = idx.setdefault(rid, {"files": set(), "events": 0})
-        cur["files"] |= files
-        cur["events"] += events
+        cur = idx.setdefault(rid, {"files": set(), "events": 0, "event_keys": set()})
+        for m in det.get("matches", []):
+            f = m.get("OriginalLogfile")
+            if f:
+                cur["files"].add(f)
+            rec = m.get("EventRecordID")
+            cur["event_keys"].add((f, rec if rec is not None else ("row", m.get("row_id"))))
+        cur["events"] += int(det.get("count", len(det.get("matches", []))))
     return idx
 
 
-def _benign_eid1_total(benign_parsed: str) -> int:
-    """Total benign EID-1 events = the FPR denominator."""
-    if benign_parsed and os.path.exists(benign_parsed):
-        with open(benign_parsed, encoding="utf-8") as fh:
-            recs = json.load(fh)
-        return sum(1 for r in recs if r.get("event_id") == 1) or 1
-    return 1
+# --- Independent benign set ---------------------------------------------------
 
+def _sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def evtx_files(root: str) -> list[str]:
+    if os.path.isfile(root):
+        return [root] if root.lower().endswith(".evtx") else []
+    return sorted(os.path.join(d, f) for d, _, fs in os.walk(root)
+                  for f in fs if f.lower().endswith(".evtx"))
+
+
+def check_independent(benign_dir: str, excluded: list[str]) -> list[str]:
+    """Refuse an 'independent' benign set that shares any file with `excluded`.
+
+    `excluded` = the Phase 2 baseline and the malicious corpus (files or dirs).
+    Compared by content hash, so a renamed copy is still caught.
+    """
+    files = evtx_files(benign_dir)
+    if not files:
+        raise SystemExit(f"no .evtx files under independent benign set {benign_dir!r}")
+    banned: dict[str, str] = {}
+    for root in excluded:
+        if root and os.path.exists(root):
+            for p in evtx_files(root):
+                banned[_sha256(p)] = p
+    clashes = [(p, banned[h]) for p in files if (h := _sha256(p)) in banned]
+    if clashes:
+        raise SystemExit(
+            "independent benign set is not independent - identical to:\n" +
+            "\n".join(f"  {a}  ==  {b}" for a, b in clashes[:10]))
+    return files
+
+
+def count_eid1(files: list[str]) -> int:
+    """FPR denominator: Sysmon EID-1 events in the independent benign set."""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import parse  # noqa: E402  (pipeline module; python-evtx lives in this venv)
+    total = 0
+    for p in files:
+        records, _ = parse.parse_file(p)
+        total += sum(1 for r in records if r.get("event_id") == 1)
+    return total
+
+
+def measure_fpr(rules_dir: str, benign_dir: str, work_dir: str,
+                excluded: list[str]) -> dict[str, Any]:
+    """Run the rules over an independent benign set; return per-rule + ruleset FPR."""
+    files = check_independent(benign_dir, excluded)
+    total = count_eid1(files)
+    if total == 0:
+        raise SystemExit(f"independent benign set {benign_dir!r} has no Sysmon EID-1 "
+                         "events; process-creation rules cannot be scored on it")
+    det = run_zircolite(benign_dir, rules_dir,
+                        os.path.join(work_dir, "independent_benign_detections.json"),
+                        work_dir)
+    idx = index_detections(det)
+    all_keys: set = set().union(*(v["event_keys"] for v in idx.values())) if idx else set()
+    return {
+        "source": benign_dir,
+        "files": len(files),
+        "eid1_total": total,
+        "per_rule": idx,
+        "ruleset_events_matched": len(all_keys),
+        "ruleset_FPR": round(len(all_keys) / total, 4),
+    }
+
+
+# --- Scorecard ------------------------------------------------------------------
 
 def build_scorecard(rules_meta: list[dict[str, Any]],
                     mal_idx: dict[str, dict[str, Any]],
-                    ben_idx: dict[str, dict[str, Any]],
-                    benign_total: int) -> list[dict[str, Any]]:
+                    fpr: dict[str, Any] | None) -> list[dict[str, Any]]:
+    """One row per rule. `fpr` is measure_fpr()'s result, or None (not measured)."""
     rows: list[dict[str, Any]] = []
     for r in rules_meta:
         rid = r["rule_id"]
         sample = r["sample"]
         mal = mal_idx.get(rid, {"files": set(), "events": 0})
-        ben = ben_idx.get(rid, {"files": set(), "events": 0})
-
         self_detected = sample in mal["files"]
-        malicious_files_hit = len(mal["files"])
-        benign_events = ben["events"]
-        fpr = round(benign_events / benign_total, 4)
 
-        if fpr >= FPR_THRESHOLD:
+        if fpr is not None:
+            hits = len(fpr["per_rule"].get(rid, {"event_keys": set()})["event_keys"])
+            rate: float | None = round(hits / fpr["eid1_total"], 4)
+            benign_total: int | None = fpr["eid1_total"]
+        else:
+            hits, rate, benign_total = None, None, None
+
+        if rate is not None and rate >= FPR_THRESHOLD:
             verdict = "discard"
         elif self_detected:
             verdict = "accept"
@@ -142,21 +221,20 @@ def build_scorecard(rules_meta: list[dict[str, Any]],
             "rule_file": os.path.basename(r["out"]),
             "sample": sample,
             "self_detected": self_detected,
-            "malicious_files_hit": malicious_files_hit,
-            "benign_events_matched": benign_events,
+            "malicious_files_hit": len(mal["files"]),
+            "benign_events_matched": hits,
             "benign_eid1_total": benign_total,
             "TPR_self": 1 if self_detected else 0,
-            "FPR": fpr,
+            "FPR": rate if rate is not None else FPR_NOT_MEASURED,
+            "fpr_measured": rate is not None,
             "verdict": verdict,
         })
     return rows
 
 
-def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
+def _aggregate(rows: list[dict[str, Any]], fpr: dict[str, Any] | None) -> dict[str, Any]:
     n = len(rows)
-    accepted = [r for r in rows if r["verdict"] == "accept"]
-    flagged = [r for r in rows if r["verdict"] == "flag"]
-    discarded = [r for r in rows if r["verdict"] == "discard"]
+    measured = fpr is not None
     self_tp = sum(r["TPR_self"] for r in rows)
 
     by_tactic: dict[str, dict[str, Any]] = {}
@@ -167,26 +245,35 @@ def _aggregate(rows: list[dict[str, Any]]) -> dict[str, Any]:
         d["rules"] += 1
         d["self_detected"] += r["TPR_self"]
         d["accepted"] += 1 if r["verdict"] == "accept" else 0
-        d["fpr_sum"] += r["FPR"]
+        d["fpr_sum"] += r["FPR"] if measured else 0.0
     for t, d in by_tactic.items():
         d["self_TPR"] = round(d["self_detected"] / d["rules"], 3)
-        d["mean_FPR"] = round(d["fpr_sum"] / d["rules"], 4)
+        d["mean_FPR"] = (round(d["fpr_sum"] / d["rules"], 4) if measured
+                         else FPR_NOT_MEASURED)
         del d["fpr_sum"]
 
     return {
         "rules_total": n,
-        "accepted": len(accepted),
-        "flagged": len(flagged),
-        "discarded": len(discarded),
+        "accepted": sum(r["verdict"] == "accept" for r in rows),
+        "flagged": sum(r["verdict"] == "flag" for r in rows),
+        "discarded": sum(r["verdict"] == "discard" for r in rows),
+        "self_TPR_label": "self-detection (train, circular)",
         "self_TPR_overall": round(self_tp / n, 3) if n else 0,
-        "mean_FPR_overall": round(sum(r["FPR"] for r in rows) / n, 4) if n else 0,
+        "fpr_measured": measured,
+        "fpr_source": (f"independent benign set: {fpr['source']} "
+                       f"({fpr['files']} files, {fpr['eid1_total']} EID-1 events)"
+                       if measured else None),
+        "mean_FPR_overall": (round(sum(r["FPR"] for r in rows) / n, 4)
+                             if measured and n else FPR_NOT_MEASURED),
+        "ruleset_FPR": fpr["ruleset_FPR"] if measured else FPR_NOT_MEASURED,
         "fpr_threshold": FPR_THRESHOLD,
         "by_tactic": dict(sorted(by_tactic.items())),
     }
 
 
-def run(rules_dir: str, malicious: str, benign: str, out_dir: str,
-        generate_summary: str, benign_parsed: str) -> dict[str, Any]:
+def run(rules_dir: str, malicious: str, out_dir: str, generate_summary: str,
+        benign_independent: str | None = None,
+        baseline: str | None = None) -> dict[str, Any]:
     with open(generate_summary, encoding="utf-8") as fh:
         rules_meta = json.load(fh)["rules"]
 
@@ -196,16 +283,14 @@ def run(rules_dir: str, malicious: str, benign: str, out_dir: str,
     print("[*] Running Zircolite over malicious corpus ...")
     mal_det = run_zircolite(malicious, rules_dir,
                             os.path.join(work, "malicious_detections.json"), work)
-    print("[*] Running Zircolite over benign corpus ...")
-    ben_det = run_zircolite(benign, rules_dir,
-                            os.path.join(work, "benign_detections.json"), work)
+    fpr = None
+    if benign_independent:
+        print("[*] Running Zircolite over independent benign set ...")
+        fpr = measure_fpr(rules_dir, benign_independent, work,
+                          excluded=[baseline or "", malicious])
 
-    mal_idx = index_detections(mal_det)
-    ben_idx = index_detections(ben_det)
-    benign_total = _benign_eid1_total(benign_parsed)
-
-    rows = build_scorecard(rules_meta, mal_idx, ben_idx, benign_total)
-    agg = _aggregate(rows)
+    rows = build_scorecard(rules_meta, index_detections(mal_det), fpr)
+    agg = _aggregate(rows, fpr)
 
     scorecard = {"summary": agg, "rules": rows}
     json_path = os.path.join(out_dir, "scorecard.json")
@@ -230,22 +315,30 @@ def main(argv: list[str] | None = None) -> int:
     )
     ap.add_argument("--rules", default="rules")
     ap.add_argument("--malicious", default="data/malicious/EVTX-ATTACK-SAMPLES")
-    ap.add_argument("--benign", default="data/benign/benign_sysmon.evtx")
     ap.add_argument("--out", default="reports")
     ap.add_argument("--generate-summary", default="rules/generate_summary.json")
-    ap.add_argument("--benign-parsed", default="parsed/benign_sysmon.json",
-                    help="Phase 1 parsed benign JSON (for the FPR denominator)")
+    ap.add_argument("--benign-independent", default=None, metavar="DIR",
+                    help="directory of benign Sysmon EVTX NOT used to build the "
+                         "Phase 2 baseline; FPR is measured only on this")
+    ap.add_argument("--baseline", default="data/benign/benign_sysmon.evtx",
+                    help="the Phase 2 baseline, refused as an independent set")
     args = ap.parse_args(argv)
 
-    a = run(args.rules, args.malicious, args.benign, args.out,
-            args.generate_summary, args.benign_parsed)
+    a = run(args.rules, args.malicious, args.out, args.generate_summary,
+            args.benign_independent, args.baseline)
+    untested = "" if a["fpr_measured"] else "  (FPR untested)"
     print(f"\nrules validated:   {a['rules_total']}")
-    print(f"  accepted:        {a['accepted']}")
-    print(f"  flagged:         {a['flagged']}")
-    print(f"  discarded:       {a['discarded']}  (FPR >= {a['fpr_threshold']:.0%})")
+    print(f"  accepted:        {a['accepted']}{untested}")
+    print(f"  flagged:         {a['flagged']}{untested}")
+    print(f"  discarded:       {a['discarded']}  (FPR >= {a['fpr_threshold']:.0%}"
+          f"{'' if a['fpr_measured'] else '; gate not applied: FPR not measured'})")
     print(f"self-detection (train, circular): {a['self_TPR_overall']:.1%}"
           "  [held-out TPR: run src/heldout.py]")
-    print(f"mean FPR overall:  {a['mean_FPR_overall']:.2%}")
+    if a["fpr_measured"]:
+        print(f"mean per-rule FPR: {a['mean_FPR_overall']:.2%}   "
+              f"ruleset FPR: {a['ruleset_FPR']:.2%}   [{a['fpr_source']}]")
+    else:
+        print(f"FPR:               {FPR_NOT_MEASURED}")
     print(f"scorecard:         {a['scorecard_csv']}")
     return 0
 

@@ -4,8 +4,12 @@
     "accepted": 141,
     "flagged": 5,
     "discarded": 0,
+    "self_TPR_label": "self-detection (train, circular)",
     "self_TPR_overall": 0.966,
-    "mean_FPR_overall": 0.0,
+    "fpr_measured": false,
+    "fpr_source": null,
+    "mean_FPR_overall": "not measured (baseline-derived)",
+    "ruleset_FPR": "not measured (baseline-derived)",
     "fpr_threshold": 0.05,
     "by_tactic": {
       "AutomatedTestingTools": {
@@ -13,77 +17,77 @@
         "self_detected": 2,
         "accepted": 2,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Command and Control": {
         "rules": 1,
         "self_detected": 1,
         "accepted": 1,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Credential Access": {
         "rules": 9,
         "self_detected": 9,
         "accepted": 9,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Defense Evasion": {
         "rules": 17,
         "self_detected": 17,
         "accepted": 17,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Execution": {
         "rules": 30,
         "self_detected": 29,
         "accepted": 29,
         "self_TPR": 0.967,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Lateral Movement": {
         "rules": 19,
         "self_detected": 19,
         "accepted": 19,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Malware": {
         "rules": 5,
         "self_detected": 5,
         "accepted": 5,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Other": {
         "rules": 1,
         "self_detected": 1,
         "accepted": 1,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Persistence": {
         "rules": 9,
         "self_detected": 9,
         "accepted": 9,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Privilege Escalation": {
         "rules": 52,
         "self_detected": 48,
         "accepted": 48,
         "self_TPR": 0.923,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "emotet": {
         "rules": 1,
         "self_detected": 1,
         "accepted": 1,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       }
     }
   },
@@ -95,10 +99,11 @@
       "sample": "CA_keefarce_keepass_credump.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -108,10 +113,11 @@
       "sample": "CVE-2020-0796_SMBV3Ghost_LocalPrivEsc_Sysmon_3_1_10.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -121,10 +127,11 @@
       "sample": "DE_BYOV_Zam64_CA_Memdump_sysmon_7_10.evtx",
       "self_detected": true,
       "malicious_files_hit": 2,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -134,10 +141,11 @@
       "sample": "DE_EventLog_Service_Crashed.evtx",
       "self_detected": true,
       "malicious_files_hit": 8,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -147,10 +155,11 @@
       "sample": "DE_ProcessHerpaderping_Sysmon_11_10_1_7.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -160,10 +169,11 @@
       "sample": "DE_UAC_Disabled_Sysmon_12_13.evtx",
       "self_detected": true,
       "malicious_files_hit": 5,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -173,10 +183,11 @@
       "sample": "DE_remote_eventlog_svc_crash_byt3bl33d3r_sysmon_17_1_3.evtx",
       "self_detected": true,
       "malicious_files_hit": 6,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -186,10 +197,11 @@
       "sample": "DE_sysmon-3-rdp-tun.evtx",
       "self_detected": true,
       "malicious_files_hit": 7,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -199,10 +211,11 @@
       "sample": "DE_timestomp_and_dll_sideloading_and_RunPersist.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -212,10 +225,11 @@
       "sample": "DSE_bypass_BYOV_TDL_dummydriver_sysmon_6_7_13.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -225,10 +239,11 @@
       "sample": "EfsPotato_sysmon_17_18_privesc_seimpersonate_to_system.evtx",
       "self_detected": true,
       "malicious_files_hit": 20,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -238,10 +253,11 @@
       "sample": "Exec_sysmon_meterpreter_reversetcp_msipackage.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -251,10 +267,11 @@
       "sample": "ImpersonateUser-via local Pass The Hash Sysmon and Security.evtx",
       "self_detected": true,
       "malicious_files_hit": 85,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -264,10 +281,11 @@
       "sample": "LM_DCOM_MSHTA_LethalHTA_Sysmon_3_1.evtx",
       "self_detected": true,
       "malicious_files_hit": 6,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -277,10 +295,11 @@
       "sample": "LM_PowershellRemoting_sysmon_1_wsmprovhost.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -290,10 +309,11 @@
       "sample": "LM_impacket_docmexec_mmc_sysmon_01.evtx",
       "self_detected": true,
       "malicious_files_hit": 85,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -303,10 +323,11 @@
       "sample": "LM_sysmon_1_12_13_3_tsclient_SharpRdp.evtx",
       "self_detected": true,
       "malicious_files_hit": 2,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -316,10 +337,11 @@
       "sample": "LM_sysmon_3_12_13_1_SharpRDP.evtx",
       "self_detected": true,
       "malicious_files_hit": 87,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -329,10 +351,11 @@
       "sample": "LM_sysmon_psexec_smb_meterpreter.evtx",
       "self_detected": true,
       "malicious_files_hit": 84,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -342,10 +365,11 @@
       "sample": "LM_typical_IIS_webshell_sysmon_1_10_traces.evtx",
       "self_detected": true,
       "malicious_files_hit": 77,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -355,10 +379,11 @@
       "sample": "LM_winrm_exec_sysmon_1_winrshost.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -368,10 +393,11 @@
       "sample": "LM_wmi_PoisonHandler_Mr-Un1k0d3r_sysmon_1_13.evtx",
       "self_detected": true,
       "malicious_files_hit": 82,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -381,10 +407,11 @@
       "sample": "LM_wmiexec_impacket_sysmon_whoami.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -394,10 +421,11 @@
       "sample": "PanacheSysmon_vs_AtomicRedTeam01.evtx",
       "self_detected": true,
       "malicious_files_hit": 90,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -407,10 +435,11 @@
       "sample": "PrivEsc_Imperson_NetSvc_to_Sys_Decoder_Sysmon_1_17_18.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -420,10 +449,11 @@
       "sample": "RogueWinRM.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -433,10 +463,11 @@
       "sample": "Sysmon 7  Update Session Orchestrator Dll Hijack.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -446,10 +477,11 @@
       "sample": "Sysmon 7 dllhijack_cdpsshims_CDPSvc.evtx",
       "self_detected": true,
       "malicious_files_hit": 22,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -459,10 +491,11 @@
       "sample": "Sysmon_13_1_UACBypass_SDCLTBypass.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -472,10 +505,11 @@
       "sample": "Sysmon_13_1_UAC_Bypass_EventVwrBypass.evtx",
       "self_detected": true,
       "malicious_files_hit": 17,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -485,10 +519,11 @@
       "sample": "Sysmon_Exec_CompiledHTML.evtx",
       "self_detected": true,
       "malicious_files_hit": 80,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -498,10 +533,11 @@
       "sample": "Sysmon_UACME_22.evtx",
       "self_detected": true,
       "malicious_files_hit": 84,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -511,10 +547,11 @@
       "sample": "Sysmon_UACME_23.evtx",
       "self_detected": true,
       "malicious_files_hit": 79,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -524,10 +561,11 @@
       "sample": "Sysmon_UACME_30.evtx",
       "self_detected": true,
       "malicious_files_hit": 85,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -537,10 +575,11 @@
       "sample": "Sysmon_UACME_32.evtx",
       "self_detected": true,
       "malicious_files_hit": 82,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -550,10 +589,11 @@
       "sample": "Sysmon_UACME_33.evtx",
       "self_detected": true,
       "malicious_files_hit": 79,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -563,10 +603,11 @@
       "sample": "Sysmon_UACME_34.evtx",
       "self_detected": true,
       "malicious_files_hit": 79,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -576,10 +617,11 @@
       "sample": "Sysmon_UACME_36_FileCreate.evtx",
       "self_detected": true,
       "malicious_files_hit": 25,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -589,10 +631,11 @@
       "sample": "Sysmon_UACME_37_FileCreate.evtx",
       "self_detected": true,
       "malicious_files_hit": 21,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -602,10 +645,11 @@
       "sample": "Sysmon_UACME_38.evtx",
       "self_detected": true,
       "malicious_files_hit": 81,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -615,10 +659,11 @@
       "sample": "Sysmon_UACME_39.evtx",
       "self_detected": true,
       "malicious_files_hit": 81,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -628,10 +673,11 @@
       "sample": "Sysmon_UACME_41.evtx",
       "self_detected": true,
       "malicious_files_hit": 79,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -641,10 +687,11 @@
       "sample": "Sysmon_UACME_43.evtx",
       "self_detected": false,
       "malicious_files_hit": 0,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 0,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "flag"
     },
     {
@@ -654,10 +701,11 @@
       "sample": "Sysmon_UACME_45.evtx",
       "self_detected": true,
       "malicious_files_hit": 16,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -667,10 +715,11 @@
       "sample": "Sysmon_UACME_53.evtx",
       "self_detected": true,
       "malicious_files_hit": 82,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -680,10 +729,11 @@
       "sample": "Sysmon_UACME_54.evtx",
       "self_detected": true,
       "malicious_files_hit": 79,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -693,10 +743,11 @@
       "sample": "Sysmon_UACME_56.evtx",
       "self_detected": true,
       "malicious_files_hit": 81,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -706,10 +757,11 @@
       "sample": "Sysmon_UACME_63.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -719,10 +771,11 @@
       "sample": "Sysmon_UACME_64.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -732,10 +785,11 @@
       "sample": "Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -745,10 +799,11 @@
       "sample": "Sysmon_uacme_58.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -758,10 +813,11 @@
       "sample": "UACME_59_Sysmon.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -771,10 +827,11 @@
       "sample": "UACME_59_Sysmon.evtx",
       "self_detected": false,
       "malicious_files_hit": 0,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 0,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "flag"
     },
     {
@@ -784,10 +841,11 @@
       "sample": "UACME_61_Changepk.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -797,10 +855,11 @@
       "sample": "apt10_jjs_sideloading_prochollowing_persist_as_service_sysmon_1_7_8_13.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -810,10 +869,11 @@
       "sample": "babyshark_mimikatz_powershell.evtx",
       "self_detected": true,
       "malicious_files_hit": 31,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -823,10 +883,11 @@
       "sample": "de_hiding_files_via_attrib_cmdlet.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -836,10 +897,11 @@
       "sample": "de_portforward_netsh_rdp_sysmon_13_1.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -849,10 +911,11 @@
       "sample": "discovery_sysmon_1_iis_pwd_and_config_discovery_appcmd.evtx",
       "self_detected": true,
       "malicious_files_hit": 12,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -862,10 +925,11 @@
       "sample": "eop_appcontainer_il_broker_filewrite.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -875,10 +939,11 @@
       "sample": "evasion_codeinj_odzhan_conhost_sysmon_10_1.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -888,10 +953,11 @@
       "sample": "evasion_codeinj_odzhan_spoolsv_sysmon_10_1.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -901,10 +967,11 @@
       "sample": "evasion_execution_imageload_wuauclt_lolbas.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -914,10 +981,11 @@
       "sample": "exec_driveby_cve-2018-15982_sysmon_1_10.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -927,10 +995,11 @@
       "sample": "exec_emotet_sysmon_1.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -940,10 +1009,11 @@
       "sample": "exec_msxsl_xsl_sysmon_1_7.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -953,10 +1023,11 @@
       "sample": "exec_persist_rundll32_mshta_scheduledtask_sysmon_1_3_11.evtx",
       "self_detected": true,
       "malicious_files_hit": 84,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -966,10 +1037,11 @@
       "sample": "exec_sysmon_1_11_lolbin_rundll32_openurl_FileProtocolHandler.evtx",
       "self_detected": true,
       "malicious_files_hit": 89,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -979,10 +1051,11 @@
       "sample": "exec_sysmon_1_11_lolbin_rundll32_shdocvw_openurl.evtx",
       "self_detected": true,
       "malicious_files_hit": 14,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -992,10 +1065,11 @@
       "sample": "exec_sysmon_1_11_lolbin_rundll32_zipfldr_RouteTheCall.evtx",
       "self_detected": false,
       "malicious_files_hit": 0,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 0,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "flag"
     },
     {
@@ -1005,10 +1079,11 @@
       "sample": "exec_sysmon_1_7_jscript9_defense_evasion.evtx",
       "self_detected": true,
       "malicious_files_hit": 5,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1018,10 +1093,11 @@
       "sample": "exec_sysmon_1_ftp.evtx",
       "self_detected": true,
       "malicious_files_hit": 85,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1031,10 +1107,11 @@
       "sample": "exec_sysmon_1_lolbin_pcalua.evtx",
       "self_detected": true,
       "malicious_files_hit": 78,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1044,10 +1121,11 @@
       "sample": "exec_sysmon_1_lolbin_renamed_regsvr32_scrobj.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1057,10 +1135,11 @@
       "sample": "exec_sysmon_1_lolbin_rundll32_advpack_RegisterOCX.evtx",
       "self_detected": true,
       "malicious_files_hit": 78,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1070,10 +1149,11 @@
       "sample": "exec_sysmon_1_rundll32_pcwutl_LaunchApplication.evtx",
       "self_detected": true,
       "malicious_files_hit": 6,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1083,10 +1163,11 @@
       "sample": "exec_sysmon_lobin_regsvr32_sct.evtx",
       "self_detected": true,
       "malicious_files_hit": 77,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1096,10 +1177,11 @@
       "sample": "exec_wmic_xsl_internet_sysmon_3_1_11.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1109,10 +1191,11 @@
       "sample": "execution_evasion_visual_studio_prebuild_event.evtx",
       "self_detected": true,
       "malicious_files_hit": 82,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1122,10 +1205,11 @@
       "sample": "faxhell_sysmon_7_1_18_3_bindshell_dllhijack.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1135,10 +1219,11 @@
       "sample": "lm_remote_registry_sysmon_1_13_3.evtx",
       "self_detected": true,
       "malicious_files_hit": 6,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1148,10 +1233,11 @@
       "sample": "lm_sysmon_18_remshell_over_namedpipe.evtx",
       "self_detected": true,
       "malicious_files_hit": 28,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1161,10 +1247,11 @@
       "sample": "maldoc_mshta_via_shellbrowserwind_rundll32.evtx",
       "self_detected": true,
       "malicious_files_hit": 81,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1174,10 +1261,11 @@
       "sample": "panache_sysmon_vs_EDRTestingScript.evtx",
       "self_detected": true,
       "malicious_files_hit": 95,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1187,10 +1275,11 @@
       "sample": "persist_firefox_comhijack_sysmon_11_13_7_1.evtx",
       "self_detected": true,
       "malicious_files_hit": 78,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1200,10 +1289,11 @@
       "sample": "persistence_SilentProcessExit_ImageHijack_sysmon_13_1.evtx",
       "self_detected": true,
       "malicious_files_hit": 8,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1213,10 +1303,11 @@
       "sample": "persistence_accessibility_features_osk_sysmon1.evtx",
       "self_detected": true,
       "malicious_files_hit": 21,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1226,10 +1317,11 @@
       "sample": "persistence_sysmon_11_13_1_shime_appfix.evtx",
       "self_detected": true,
       "malicious_files_hit": 90,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1239,10 +1331,11 @@
       "sample": "powercat_revShell_sysmon_1_3.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1252,10 +1345,11 @@
       "sample": "ppl_bypass_ppldump_knowdll_hijack_sysmon_security.evtx",
       "self_detected": true,
       "malicious_files_hit": 8,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1265,10 +1359,11 @@
       "sample": "privesc_roguepotato_sysmon_17_18.evtx",
       "self_detected": true,
       "malicious_files_hit": 79,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1278,10 +1373,11 @@
       "sample": "privesc_rotten_potato_from_webshell_metasploit_sysmon_1_8_3.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1291,10 +1387,11 @@
       "sample": "privesc_seimpersonate_tosys_spoolsv_sysmon_17_18.evtx",
       "self_detected": true,
       "malicious_files_hit": 27,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1304,10 +1401,11 @@
       "sample": "privesc_spoolfool_mahdihtm_sysmon_1_11_7_13.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1317,10 +1415,11 @@
       "sample": "privesc_spoolsv_spl_file_write_sysmon11.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1330,10 +1429,11 @@
       "sample": "privesc_sysmon_cve_20201030_spooler.evtx",
       "self_detected": true,
       "malicious_files_hit": 2,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1343,10 +1443,11 @@
       "sample": "privesc_unquoted_svc_sysmon_1_11.evtx",
       "self_detected": true,
       "malicious_files_hit": 20,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1356,10 +1457,11 @@
       "sample": "remote_file_copy_system_proc_file_write_sysmon_11.evtx",
       "self_detected": true,
       "malicious_files_hit": 3,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1369,10 +1471,11 @@
       "sample": "revshell_cmd_svchost_sysmon_1.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1382,10 +1485,11 @@
       "sample": "rundll32_cmd_schtask.evtx",
       "self_detected": true,
       "malicious_files_hit": 79,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1395,10 +1499,11 @@
       "sample": "rundll32_hollowing_wermgr_masquerading.evtx",
       "self_detected": true,
       "malicious_files_hit": 3,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1408,10 +1513,11 @@
       "sample": "sharprdp_sysmon_7_mstscax.dll.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1421,10 +1527,11 @@
       "sample": "sideloading_injection_persistence_run_key.evtx",
       "self_detected": true,
       "malicious_files_hit": 2,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1434,10 +1541,11 @@
       "sample": "sideloading_uacbypass_rundll32_injection_c2.evtx",
       "self_detected": true,
       "malicious_files_hit": 80,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1447,10 +1555,11 @@
       "sample": "sideloading_wwlib_sysmon_7_1_11.evtx",
       "self_detected": true,
       "malicious_files_hit": 9,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1460,10 +1569,11 @@
       "sample": "smbmap_upload_exec_sysmon.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1473,10 +1583,11 @@
       "sample": "susp_explorer_exec.evtx",
       "self_detected": true,
       "malicious_files_hit": 16,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1486,10 +1597,11 @@
       "sample": "susp_explorer_exec_root_cmdline_@rimpq_@CyberRaiju.evtx",
       "self_detected": true,
       "malicious_files_hit": 15,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1499,10 +1611,11 @@
       "sample": "sysmon_10_11_outlfank_dumpert_and_andrewspecial_memdump.evtx",
       "self_detected": true,
       "malicious_files_hit": 6,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1512,10 +1625,11 @@
       "sample": "sysmon_10_1_memdump_comsvcs_minidump.evtx",
       "self_detected": true,
       "malicious_files_hit": 5,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1525,10 +1639,11 @@
       "sample": "sysmon_10_1_ppid_spoofing.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1538,10 +1653,11 @@
       "sample": "sysmon_11_1_15_WScriptBypassUAC.evtx",
       "self_detected": true,
       "malicious_files_hit": 86,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1551,10 +1667,11 @@
       "sample": "sysmon_11_1_7_uacbypass_cliconfg.evtx",
       "self_detected": true,
       "malicious_files_hit": 18,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1564,10 +1681,11 @@
       "sample": "sysmon_11_1_lolbas_downldr_desktopimgdownldr.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1577,10 +1695,11 @@
       "sample": "sysmon_11_7_1_uacbypass_windirectory_mocking.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1590,10 +1709,11 @@
       "sample": "sysmon_13_1_12_11_perfmonUACBypass.evtx",
       "self_detected": true,
       "malicious_files_hit": 20,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1603,10 +1723,11 @@
       "sample": "sysmon_13_1_compmgmtlauncherUACBypass.evtx",
       "self_detected": true,
       "malicious_files_hit": 90,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1616,10 +1737,11 @@
       "sample": "sysmon_13_1_meterpreter_getsystem_NamedPipeImpersonation.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1629,10 +1751,11 @@
       "sample": "sysmon_13_1_persistence_via_winlogon_shell.evtx",
       "self_detected": true,
       "malicious_files_hit": 16,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1642,10 +1765,11 @@
       "sample": "sysmon_13_keylogger_directx.evtx",
       "self_detected": true,
       "malicious_files_hit": 5,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1655,10 +1779,11 @@
       "sample": "sysmon_13_rdp_settings_tampering.evtx",
       "self_detected": true,
       "malicious_files_hit": 78,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1668,10 +1793,11 @@
       "sample": "sysmon_1_11_exec_as_system_via_schedtask.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1681,10 +1807,11 @@
       "sample": "sysmon_1_11_rundll32_cpl_ostap.evtx",
       "self_detected": true,
       "malicious_files_hit": 10,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1694,10 +1821,11 @@
       "sample": "sysmon_1_13_11_cmstp_ini_uacbypass.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1707,10 +1835,11 @@
       "sample": "sysmon_1_13_UACBypass_AppPath_Control.evtx",
       "self_detected": false,
       "malicious_files_hit": 0,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 0,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "flag"
     },
     {
@@ -1720,10 +1849,11 @@
       "sample": "sysmon_1_7_11_mcx2prov_uacbypass.evtx",
       "self_detected": true,
       "malicious_files_hit": 18,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1733,10 +1863,11 @@
       "sample": "sysmon_1_7_11_migwiz.evtx",
       "self_detected": true,
       "malicious_files_hit": 18,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1746,10 +1877,11 @@
       "sample": "sysmon_1_7_11_sysprep_uacbypass.evtx",
       "self_detected": false,
       "malicious_files_hit": 0,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 0,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "flag"
     },
     {
@@ -1759,10 +1891,11 @@
       "sample": "sysmon_1_7_elevate_uacbypass_sysprep.evtx",
       "self_detected": true,
       "malicious_files_hit": 27,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1772,10 +1905,11 @@
       "sample": "sysmon_1_exec_via_sql_xpcmdshell.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1785,10 +1919,11 @@
       "sample": "sysmon_1_persist_bitsjob_SetNotifyCmdLine.evtx",
       "self_detected": true,
       "malicious_files_hit": 78,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1798,10 +1933,11 @@
       "sample": "sysmon_1_smss_child_proc_bootexecute_setupexecute.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1811,10 +1947,11 @@
       "sample": "sysmon_20_21_1_CommandLineEventConsumer.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1824,10 +1961,11 @@
       "sample": "sysmon_exec_from_vss_persistence.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1837,10 +1975,11 @@
       "sample": "sysmon_lolbas_rundll32_zipfldr_routethecall_shell.evtx",
       "self_detected": true,
       "malicious_files_hit": 10,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1850,10 +1989,11 @@
       "sample": "sysmon_lolbin_bohops_vshadow_exec.evtx",
       "self_detected": true,
       "malicious_files_hit": 3,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1863,10 +2003,11 @@
       "sample": "sysmon_mshta_sharpshooter_stageless_meterpreter.evtx",
       "self_detected": true,
       "malicious_files_hit": 8,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1876,10 +2017,11 @@
       "sample": "sysmon_privesc_from_admin_to_system_handle_inheritance.evtx",
       "self_detected": true,
       "malicious_files_hit": 83,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1889,10 +2031,11 @@
       "sample": "sysmon_privesc_psexec_dwell.evtx",
       "self_detected": true,
       "malicious_files_hit": 3,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1902,10 +2045,11 @@
       "sample": "sysmon_rdrleakdiag_lsass_dump.evtx",
       "self_detected": true,
       "malicious_files_hit": 3,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1915,10 +2059,11 @@
       "sample": "sysmon_uacbypass_CDSSync_schtask_hijack_byeintegrity5.evtx",
       "self_detected": true,
       "malicious_files_hit": 76,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1928,10 +2073,11 @@
       "sample": "sysmon_vbs_sharpshooter_stageless_meterpreter.evtx",
       "self_detected": true,
       "malicious_files_hit": 9,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1941,10 +2087,11 @@
       "sample": "sysmon_zipexec.evtx",
       "self_detected": true,
       "malicious_files_hit": 4,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1954,10 +2101,11 @@
       "sample": "tutto_malseclogon.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1967,10 +2115,11 @@
       "sample": "wmi_remote_registry_sysmon.evtx",
       "self_detected": true,
       "malicious_files_hit": 3,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     },
     {
@@ -1980,10 +2129,11 @@
       "sample": "wmighost_sysmon_20_21_1.evtx",
       "self_detected": true,
       "malicious_files_hit": 1,
-      "benign_events_matched": 0,
-      "benign_eid1_total": 114,
+      "benign_events_matched": null,
+      "benign_eid1_total": null,
       "TPR_self": 1,
-      "FPR": 0.0,
+      "FPR": "not measured (baseline-derived)",
+      "fpr_measured": false,
       "verdict": "accept"
     }
   ]

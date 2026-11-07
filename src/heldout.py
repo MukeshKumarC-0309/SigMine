@@ -76,7 +76,9 @@ def _spread(values: list[float]) -> dict[str, float]:
 
 def run_seed(files: list[dict[str, str]], seed: int, test_ratio: float, *,
              parsed_dir: str, benign_parsed: str, manifest: str,
-             out_dir: str, work_dir: str) -> dict[str, Any]:
+             out_dir: str, work_dir: str,
+             benign_independent: str | None = None,
+             fpr_excluded: list[str] | None = None) -> dict[str, Any]:
     split = splitmod.make_split(files, seed, test_ratio)
     splitmod.check_disjoint(split)
     split_file = splitmod.write_split(split, os.path.join(out_dir, "splits"))
@@ -127,6 +129,17 @@ def run_seed(files: list[dict[str, str]], seed: int, test_ratio: float, *,
     per_rule = [len(idx.get(r["rule_id"], {"files": set()})["files"] & test_basenames)
                 for r in gen["rules"]]
 
+    fpr_ruleset: Any = validate.FPR_NOT_MEASURED
+    fpr_mean_rule: Any = validate.FPR_NOT_MEASURED
+    if benign_independent:
+        fpr = validate.measure_fpr(rules_dir, benign_independent,
+                                   os.path.join(seed_work, "zircolite_benign"),
+                                   excluded=fpr_excluded or [])
+        fpr_ruleset = fpr["ruleset_FPR"]
+        per = [len(fpr["per_rule"].get(r["rule_id"], {"event_keys": set()})["event_keys"])
+               / fpr["eid1_total"] for r in gen["rules"]]
+        fpr_mean_rule = round(statistics.mean(per), 4) if per else 0.0
+
     by_tactic: dict[str, dict[str, int]] = {}
     for f in in_scope:
         d = by_tactic.setdefault(f["folder"], {"in_scope": 0, "detected": 0})
@@ -150,6 +163,8 @@ def run_seed(files: list[dict[str, str]], seed: int, test_ratio: float, *,
         "median_share_of_test_files_per_rule": (
             round(statistics.median(per_rule) / len(test_files), 4)
             if per_rule and test_files else 0.0),
+        "FPR_ruleset": fpr_ruleset,
+        "FPR_mean_per_rule": fpr_mean_rule,
         "missed_in_scope": sorted(f["path"] for f in in_scope if f["filename"] not in matched),
         "by_tactic": dict(sorted(by_tactic.items())),
     }
@@ -189,6 +204,15 @@ def _report_md(summary: dict[str, Any]) -> str:
     if self_tpr is not None:
         L.append(f"| {SELF_LABEL} | {self_tpr:.1%} | Each rule scored on the sample "
                  "it was derived from; not a generalization measure. |")
+    f = a.get("FPR_ruleset")
+    if isinstance(f, dict):
+        L.append(f"| FPR (whole train ruleset) | {f['mean']:.2%} ± {f['std']:.2%} "
+                 f"(min {f['min']:.2%}, max {f['max']:.2%}) | Measured on "
+                 f"{summary['fpr_source']}, not on the Phase 2 baseline. |")
+    else:
+        L.append(f"| FPR | {validate.FPR_NOT_MEASURED} | No independent benign "
+                 "capture; FPR on the Phase 2 baseline is ~0 by construction and "
+                 "is not reported. |")
     L += [
         "",
         "## Per seed",
@@ -214,14 +238,17 @@ def _report_md(summary: dict[str, Any]) -> str:
 
 def run(manifest: str, parsed_dir: str, benign_parsed: str, seeds: list[int],
         test_ratio: float, out_dir: str, work_dir: str,
-        full_scorecard: str) -> dict[str, Any]:
+        full_scorecard: str, benign_independent: str | None = None,
+        fpr_excluded: list[str] | None = None) -> dict[str, Any]:
     files = splitmod.load_corpus(manifest)
     results = []
     for seed in seeds:
         print(f"[*] seed {seed}: split -> extract(train) -> generate -> Zircolite(test)")
         r = run_seed(files, seed, test_ratio, parsed_dir=parsed_dir,
                      benign_parsed=benign_parsed, manifest=manifest,
-                     out_dir=out_dir, work_dir=work_dir)
+                     out_dir=out_dir, work_dir=work_dir,
+                     benign_independent=benign_independent,
+                     fpr_excluded=fpr_excluded)
         print(f"    test {r['test_in_scope']} in-scope, detected "
               f"{r['test_detected_in_scope']} -> {r['heldout_TPR_in_scope']:.1%}")
         results.append(r)
@@ -241,6 +268,8 @@ def run(manifest: str, parsed_dir: str, benign_parsed: str, seeds: list[int],
                        "derived from train files only / in-scope test files; "
                        "in-scope = >=1 Sysmon EID-1 record"),
         "self_detection_train_circular": _self_detection(full_scorecard),
+        "fpr_source": (f"independent benign set {benign_independent}"
+                       if benign_independent else None),
         "aggregate": {
             k: _spread([r[k] for r in results])
             for k in ("heldout_TPR_in_scope", "heldout_TPR_all_test",
@@ -250,6 +279,10 @@ def run(manifest: str, parsed_dir: str, benign_parsed: str, seeds: list[int],
         "by_tactic_pooled": dict(sorted(pooled.items())),
         "seeds": results,
     }
+    agg = summary["aggregate"]
+    for k in ("FPR_ruleset", "FPR_mean_per_rule"):
+        agg[k] = (_spread([r[k] for r in results]) if benign_independent
+                  else validate.FPR_NOT_MEASURED)
 
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "heldout_summary.json"), "w", encoding="utf-8") as fh:
@@ -281,15 +314,26 @@ def main(argv: list[str] | None = None) -> int:
                     help="git-ignored scratch for per-seed signals/rules/test copies")
     ap.add_argument("--full-scorecard", default="reports/scorecard.json",
                     help=f"standard-run scorecard, for the {SELF_LABEL} figure")
+    ap.add_argument("--benign-independent", default=None, metavar="DIR",
+                    help="benign Sysmon EVTX NOT used for the baseline; FPR is "
+                         "measured only on this (else reported as not measured)")
+    ap.add_argument("--baseline", default="data/benign/benign_sysmon.evtx",
+                    help="Phase 2 baseline EVTX, refused as an independent set")
+    ap.add_argument("--malicious", default="data/malicious/EVTX-ATTACK-SAMPLES",
+                    help="malicious corpus, refused as an independent set")
     args = ap.parse_args(argv)
 
     s = run(args.manifest, args.parsed_malicious, args.benign_parsed, args.seeds,
-            args.test_ratio, args.out, args.work, args.full_scorecard)
+            args.test_ratio, args.out, args.work, args.full_scorecard,
+            args.benign_independent, [args.baseline, args.malicious])
     t = s["aggregate"]["heldout_TPR_in_scope"]
     print(f"\nheld-out TPR (in-scope): mean {t['mean']:.1%}  std {t['std']:.1%}  "
           f"min {t['min']:.1%}  max {t['max']:.1%}  over seeds {s['seeds_used']}")
     if s["self_detection_train_circular"] is not None:
         print(f"{SELF_LABEL}: {s['self_detection_train_circular']:.1%}")
+    f = s["aggregate"]["FPR_ruleset"]
+    print("FPR (ruleset): " + (f"mean {f['mean']:.2%}  std {f['std']:.2%}"
+                               if isinstance(f, dict) else str(f)))
     print(f"report: {os.path.join(args.out, 'heldout_report.md')}")
     return 0
 

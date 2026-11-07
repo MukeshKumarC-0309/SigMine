@@ -147,7 +147,7 @@
     <div class="kpi"><div class="n">146</div><div class="l">Rules validated</div></div>
     <div class="kpi accept"><div class="n">141</div><div class="l">Accepted</div></div>
     <div class="kpi flag"><div class="n">5</div><div class="l">Flagged</div></div>
-    <div class="kpi"><div class="n">0</div><div class="l">Discarded</div></div>
+    <div class="kpi"><div class="n">0</div><div class="l">Discarded (FPR gate untested)</div></div>
     <div class="kpi"><div class="n">88.1%<span style="font-size:14px;color:var(--faint)"> ±3.1</span></div><div class="l">Held-out TPR (5 seeds)</div></div>
     <div class="kpi"><div class="n">96.6%</div><div class="l">Self-detection (train, circular)</div></div>
     <div class="kpi"><div class="n">7<span style="font-size:18px;color:var(--faint)">/7</span></div><div class="l">ATT&amp;CK tactics</div></div>
@@ -173,12 +173,12 @@
 
   <h2>Before you read the metrics</h2>
   <div class="panel">
-    <h3>False-Positive Rate is not yet meaningful <span class="tag">circular</span></h3>
-    <p>Signals were selected as values <em>absent from</em> <code>benign_sysmon.evtx</code>,
-      and FPR was then measured against that <em>same</em> file — so 0 benign hits is true
-      by construction, not evidence. A real FPR needs an independent benign Sysmon EID-1
-      capture, which the project does not yet have. The <code>&lt;5%</code> acceptance gate
-      is therefore currently <b>untested, not passed</b>.</p>
+    <h3>False-Positive Rate: not measured (baseline-derived) <span class="tag">circular</span></h3>
+    <p>Signals are selected as values <em>absent from</em> <code>benign_sysmon.evtx</code>,
+      so any FPR measured on that file is ~0 by construction and is not reported. A real FPR
+      needs an independent benign Sysmon EID-1 capture
+      (<code>validate.py --benign-independent DIR</code>), which the project does not yet
+      have. The <code>&lt;5%</code> discard gate is therefore <b>untested, not passed</b>.</p>
   </div>
   <div class="panel" style="border-left-color:var(--accent)">
     <h3>Coverage is tactic-level, not technique-level <span class="tag" style="color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)">scope</span></h3>
@@ -194,7 +194,7 @@
   <footer>
     pipeline: parse.py → extract_signals.py → generate_rules.py → validate.py → report.py<br>
     artifacts: parsed/ · signals/ · rules/ (146 pySigma-valid) · reports/scorecard.{json,csv}<br>
-    Held-out TPR 88.1% ± 3.1% (seeds 0–4) · self-detection (train, circular) 96.6% · FPR pending independent benign corpus
+    Held-out TPR 88.1% ± 3.1% (seeds 0–4) · self-detection (train, circular) 96.6% · FPR not measured (baseline-derived)
   </footer>
 </div>
 
@@ -216,7 +216,7 @@
   ];
   const GAPS = [
     ["Technique-ID mapping absent","reported at tactic granularity; blocks the “15–20 techniques” metric until IDs are backfilled from upstream docs."],
-    ["FPR circular / unproven","measured against the same benign set used to derive signals; needs an independent benign Sysmon capture."],
+    ["FPR not measured (baseline-derived)","the only benign data is the set the signals were derived against; needs an independent benign Sysmon capture."],
     ["130 files have no Sysmon EID 1","outside v1 process-creation scope: 4688, 4698/4699, 5140/5145, registry- and network-only events not yet covered."],
     ["Kerberos 4768/4769 out of scope","structurally impossible on a standalone VM with no domain controller — excluded by design."],
     ["5 rules flagged","generic discriminators (\\cmd.exe, common parent→child) produce SQL identical to siblings; Zircolite dedups and credits one id. Detected, not uniquely attributed."],

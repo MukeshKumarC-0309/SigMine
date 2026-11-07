@@ -4,8 +4,12 @@
     "accepted": 141,
     "flagged": 5,
     "discarded": 0,
+    "self_TPR_label": "self-detection (train, circular)",
     "self_TPR_overall": 0.966,
-    "mean_FPR_overall": 0.0,
+    "fpr_measured": false,
+    "fpr_source": null,
+    "mean_FPR_overall": "not measured (baseline-derived)",
+    "ruleset_FPR": "not measured (baseline-derived)",
     "fpr_threshold": 0.05,
     "by_tactic": {
       "AutomatedTestingTools": {
@@ -13,77 +17,77 @@
         "self_detected": 2,
         "accepted": 2,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Command and Control": {
         "rules": 1,
         "self_detected": 1,
         "accepted": 1,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Credential Access": {
         "rules": 9,
         "self_detected": 9,
         "accepted": 9,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Defense Evasion": {
         "rules": 17,
         "self_detected": 17,
         "accepted": 17,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Execution": {
         "rules": 30,
         "self_detected": 29,
         "accepted": 29,
         "self_TPR": 0.967,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Lateral Movement": {
         "rules": 19,
         "self_detected": 19,
         "accepted": 19,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Malware": {
         "rules": 5,
         "self_detected": 5,
         "accepted": 5,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Other": {
         "rules": 1,
         "self_detected": 1,
         "accepted": 1,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Persistence": {
         "rules": 9,
         "self_detected": 9,
         "accepted": 9,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "Privilege Escalation": {
         "rules": 52,
         "self_detected": 48,
         "accepted": 48,
         "self_TPR": 0.923,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       },
       "emotet": {
         "rules": 1,
         "self_detected": 1,
         "accepted": 1,
         "self_TPR": 1.0,
-        "mean_FPR": 0.0
+        "mean_FPR": "not measured (baseline-derived)"
       }
     }
   },
@@ -96,7 +100,7 @@
       "flagged": 0,
       "discarded": 0,
       "self_TPR": 1.0,
-      "mean_FPR": 0.0
+      "mean_FPR": "not measured (baseline-derived)"
     },
     "Command and Control": {
       "attack_tactic_id": "TA0011",
@@ -106,7 +110,7 @@
       "flagged": 0,
       "discarded": 0,
       "self_TPR": 1.0,
-      "mean_FPR": 0.0
+      "mean_FPR": "not measured (baseline-derived)"
     },
     "Credential Access": {
       "attack_tactic_id": "TA0006",
@@ -116,7 +120,7 @@
       "flagged": 0,
       "discarded": 0,
       "self_TPR": 1.0,
-      "mean_FPR": 0.0
+      "mean_FPR": "not measured (baseline-derived)"
     },
     "Defense Evasion": {
       "attack_tactic_id": "TA0005",
@@ -126,7 +130,7 @@
       "flagged": 0,
       "discarded": 0,
       "self_TPR": 1.0,
-      "mean_FPR": 0.0
+      "mean_FPR": "not measured (baseline-derived)"
     },
     "Execution": {
       "attack_tactic_id": "TA0002",
@@ -136,7 +140,7 @@
       "flagged": 1,
       "discarded": 0,
       "self_TPR": 0.967,
-      "mean_FPR": 0.0
+      "mean_FPR": "not measured (baseline-derived)"
     },
     "Lateral Movement": {
       "attack_tactic_id": "TA0008",
@@ -146,7 +150,7 @@
       "flagged": 0,
       "discarded": 0,
       "self_TPR": 1.0,
-      "mean_FPR": 0.0
+      "mean_FPR": "not measured (baseline-derived)"
     },
     "Malware": {
       "attack_tactic_id": null,
@@ -156,7 +160,7 @@
       "flagged": 0,
       "discarded": 0,
       "self_TPR": 1.0,
-      "mean_FPR": 0.0
+      "mean_FPR": "not measured (baseline-derived)"
     },
     "Other": {
       "attack_tactic_id": null,
@@ -166,7 +170,7 @@
       "flagged": 0,
       "discarded": 0,
       "self_TPR": 1.0,
-      "mean_FPR": 0.0
+      "mean_FPR": "not measured (baseline-derived)"
     },
     "Persistence": {
       "attack_tactic_id": "TA0003",
@@ -176,7 +180,7 @@
       "flagged": 0,
       "discarded": 0,
       "self_TPR": 1.0,
-      "mean_FPR": 0.0
+      "mean_FPR": "not measured (baseline-derived)"
     },
     "Privilege Escalation": {
       "attack_tactic_id": "TA0004",
@@ -186,7 +190,7 @@
       "flagged": 4,
       "discarded": 0,
       "self_TPR": 0.923,
-      "mean_FPR": 0.0
+      "mean_FPR": "not measured (baseline-derived)"
     },
     "emotet": {
       "attack_tactic_id": null,
@@ -196,7 +200,7 @@
       "flagged": 0,
       "discarded": 0,
       "self_TPR": 1.0,
-      "mean_FPR": 0.0
+      "mean_FPR": "not measured (baseline-derived)"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-23",
+  "generated": "2026-11-07",
   "seeds_used": [
     0,
     1,
@@ -10,6 +10,7 @@
   "test_ratio": 0.2,
   "definition": "held-out TPR = in-scope test files matched by >=1 rule derived from train files only / in-scope test files; in-scope = >=1 Sysmon EID-1 record",
   "self_detection_train_circular": 0.966,
+  "fpr_source": null,
   "aggregate": {
     "heldout_TPR_in_scope": {
       "mean": 0.8808,
@@ -40,7 +41,9 @@
       "std": 2.3022,
       "min": 28,
       "max": 34
-    }
+    },
+    "FPR_ruleset": "not measured (baseline-derived)",
+    "FPR_mean_per_rule": "not measured (baseline-derived)"
   },
   "by_tactic_pooled": {
     "AutomatedTestingTools": {
@@ -92,6 +95,8 @@
       "heldout_TPR_all_test": 0.4815,
       "median_test_files_matched_per_rule": 10,
       "median_share_of_test_files_per_rule": 0.1852,
+      "FPR_ruleset": "not measured (baseline-derived)",
+      "FPR_mean_per_rule": "not measured (baseline-derived)",
       "missed_in_scope": [
         "data/malicious/EVTX-ATTACK-SAMPLES/Defense Evasion/de_hiding_files_via_attrib_cmdlet.evtx",
         "data/malicious/EVTX-ATTACK-SAMPLES/Execution/Sysmon_meterpreter_ReflectivePEInjection_to_notepad_.evtx",
@@ -143,6 +148,8 @@
       "heldout_TPR_all_test": 0.5741,
       "median_test_files_matched_per_rule": 17.0,
       "median_share_of_test_files_per_rule": 0.3148,
+      "FPR_ruleset": "not measured (baseline-derived)",
+      "FPR_mean_per_rule": "not measured (baseline-derived)",
       "missed_in_scope": [
         "data/malicious/EVTX-ATTACK-SAMPLES/Credential Access/CA_keefarce_keepass_credump.evtx",
         "data/malicious/EVTX-ATTACK-SAMPLES/Defense Evasion/evasion_codeinj_odzhan_conhost_sysmon_10_1.evtx",
@@ -198,6 +205,8 @@
       "heldout_TPR_all_test": 0.4815,
       "median_test_files_matched_per_rule": 16,
       "median_share_of_test_files_per_rule": 0.2963,
+      "FPR_ruleset": "not measured (baseline-derived)",
+      "FPR_mean_per_rule": "not measured (baseline-derived)",
       "missed_in_scope": [
         "data/malicious/EVTX-ATTACK-SAMPLES/Credential Access/CA_keefarce_keepass_credump.evtx",
         "data/malicious/EVTX-ATTACK-SAMPLES/Defense Evasion/DSE_bypass_BYOV_TDL_dummydriver_sysmon_6_7_13.evtx",
@@ -255,6 +264,8 @@
       "heldout_TPR_all_test": 0.5,
       "median_test_files_matched_per_rule": 7.0,
       "median_share_of_test_files_per_rule": 0.1296,
+      "FPR_ruleset": "not measured (baseline-derived)",
+      "FPR_mean_per_rule": "not measured (baseline-derived)",
       "missed_in_scope": [
         "data/malicious/EVTX-ATTACK-SAMPLES/Credential Access/CA_PetiPotam_etw_rpc_efsr_5_6.evtx",
         "data/malicious/EVTX-ATTACK-SAMPLES/Persistence/Persistence_Winsock_Catalog Change EventId_1.evtx",
@@ -310,6 +321,8 @@
       "heldout_TPR_all_test": 0.4444,
       "median_test_files_matched_per_rule": 12.5,
       "median_share_of_test_files_per_rule": 0.2315,
+      "FPR_ruleset": "not measured (baseline-derived)",
+      "FPR_mean_per_rule": "not measured (baseline-derived)",
       "missed_in_scope": [
         "data/malicious/EVTX-ATTACK-SAMPLES/Lateral Movement/LM_sysmon_1_12_13_3_tsclient_SharpRdp.evtx",
         "data/malicious/EVTX-ATTACK-SAMPLES/Persistence/Persistence_Winsock_Catalog Change EventId_1.evtx",

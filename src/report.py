@@ -46,7 +46,15 @@ _TACTIC_ID: dict[str, str | None] = {
 }
 
 
+FPR_NOT_MEASURED = "not measured (baseline-derived)"
+
+
+def _fmt_fpr(v: Any) -> str:
+    return f"{v:.2%}" if isinstance(v, (int, float)) else FPR_NOT_MEASURED
+
+
 def _aggregate_by_tactic(rows: list[dict[str, Any]]) -> dict[str, Any]:
+    measured = all(r.get("fpr_measured") for r in rows) if rows else False
     out: dict[str, Any] = {}
     for r in rows:
         t = r.get("tactic") or "unknown"
@@ -61,11 +69,12 @@ def _aggregate_by_tactic(rows: list[dict[str, Any]]) -> dict[str, Any]:
         d["flagged"] += r["verdict"] == "flag"
         d["discarded"] += r["verdict"] == "discard"
         d["self_detected"] += r["TPR_self"]
-        d["fpr_sum"] += r["FPR"]
+        d["fpr_sum"] += r["FPR"] if measured else 0.0
     for t, d in out.items():
         n = d["rules_total"]
         d["self_TPR"] = round(d["self_detected"] / n, 3) if n else 0
-        d["mean_FPR"] = round(d["fpr_sum"] / n, 4) if n else 0
+        d["mean_FPR"] = (round(d["fpr_sum"] / n, 4) if n else 0) if measured \
+            else FPR_NOT_MEASURED
         del d["fpr_sum"], d["self_detected"]
     return dict(sorted(out.items()))
 
@@ -138,9 +147,11 @@ def _report_md(agg: dict[str, Any], summary: dict[str, Any],
     lines.append("")
     lines.append(f"- Rules generated & validated: **{total}** "
                  "(one per malicious Sysmon EID-1 sample)")
+    measured = summary.get("fpr_measured", False)
+    untested = "" if measured else " (FPR untested — discard gate not applied)"
     lines.append(f"- Accepted: **{summary['accepted']}**  |  "
                  f"Flagged: **{summary['flagged']}**  |  "
-                 f"Discarded: **{summary['discarded']}**")
+                 f"Discarded: **{summary['discarded']}**{untested}")
     lines.append(_heldout_line(heldout))
     lines.append(f"- {SELF_LABEL[0].upper() + SELF_LABEL[1:]}: "
                  f"{summary['self_TPR_overall']:.1%} — each rule scored on the "
@@ -157,7 +168,8 @@ def _report_md(agg: dict[str, Any], summary: dict[str, Any],
     for t, d in agg.items():
         tid = d["attack_tactic_id"] or "—"
         lines.append(f"| {t} | {tid} | {d['rules_total']} | {d['accepted']} | "
-                     f"{d['flagged']} | {d['self_TPR']:.0%} | {d['mean_FPR']:.2%} |")
+                     f"{d['flagged']} | {d['self_TPR']:.0%} | "
+                     f"{_fmt_fpr(d['mean_FPR'])} |")
     lines.append("")
     lines.append("## Metrics — read with the caveats below")
     lines.append("")
@@ -165,9 +177,14 @@ def _report_md(agg: dict[str, Any], summary: dict[str, Any],
                  "detecting its own source sample under Zircolite. Circular by "
                  "construction (scored on the data it was derived from); the "
                  "held-out TPR above is the generalization measure.")
-    lines.append(f"- **Mean FPR {summary['mean_FPR_overall']:.2%}**: see gap #2 — this "
-                 "number is **not yet meaningful** (measured against the same "
-                 "benign set used to derive the signals).")
+    if measured:
+        lines.append(f"- **FPR** (on {summary['fpr_source']}): mean per rule "
+                     f"**{_fmt_fpr(summary['mean_FPR_overall'])}**, whole ruleset "
+                     f"**{_fmt_fpr(summary['ruleset_FPR'])}**.")
+    else:
+        lines.append(f"- **FPR: {FPR_NOT_MEASURED}.** The only benign data is the "
+                     "baseline the discriminators were chosen against, so any FPR "
+                     "on it is ~0 by construction and is not reported. See gap #2.")
     lines.append("")
     lines.append("## Gap list (required deliverable)")
     lines.append("")
@@ -185,12 +202,16 @@ def _gap_list(summary: dict[str, Any], scope: dict[str, Any]) -> list[str]:
         "tactic granularity, and the DESIGN.md '15–20 distinct techniques' "
         "metric cannot be claimed until technique IDs are backfilled from the "
         "upstream EVTX-ATTACK-SAMPLES documentation.",
-        "**False-Positive Rate is not yet meaningful (circular).** Signals were "
-        "selected as values absent from `benign_sysmon.evtx`, and FPR was "
-        "measured against that same file → 0 benign hits by construction. A real "
-        "FPR needs an INDEPENDENT benign Sysmon EID-1 capture; none is currently "
-        "available (the benign Security log is 4624/4672 only; the "
-        "Security-Datasets clone holds attack scenarios, not idle baselines).",
+        ("**FPR measured on an independent benign set** "
+         f"({summary.get('fpr_source')}), not on the baseline used to derive "
+         "the signals." if summary.get("fpr_measured") else
+         f"**False-Positive Rate: {FPR_NOT_MEASURED}.** Signals are selected as "
+         "values absent from `benign_sysmon.evtx`, so FPR on that file is ~0 by "
+         "construction and is not reported. A real FPR needs an INDEPENDENT "
+         "benign Sysmon EID-1 capture (`validate.py --benign-independent DIR`); "
+         "none is currently available (the benign Security log is 4624/4672 "
+         "only; the Security-Datasets clone holds attack scenarios, not idle "
+         "baselines). Until then the <5% discard gate is untested, not passed."),
         f"**{scope.get('files_without_eid1', '≈130')} malicious files have no "
         "Sysmon EID-1 (process creation)** and are outside the v1 scope, which "
         "targets process-creation. Techniques visible only in other event types "
