@@ -98,7 +98,7 @@ def _navigator_layer(rows: list[dict[str, Any]]) -> dict[str, Any]:
                 "enabled": True,
             })
     return {
-        "name": "sigmagen — EVTX-derived Sigma coverage",
+        "name": "sigmine — EVTX-derived Sigma coverage",
         "versions": {"attack": "14", "navigator": "4.9.1", "layer": "4.5"},
         "domain": "enterprise-attack",
         "description": (
@@ -138,7 +138,7 @@ def _report_md(agg: dict[str, Any], summary: dict[str, Any],
     total = summary["rules_total"]
     attack_tactics = [t for t, d in agg.items() if d["is_attack_tactic"]]
     lines: list[str] = []
-    lines.append("# sigmagen — Coverage & Validation Report")
+    lines.append("# sigmine — Coverage & Validation Report")
     lines.append("")
     lines.append(f"_Generated {_dt.date.today().isoformat()} from "
                  f"`reports/scorecard.json`._")
@@ -232,7 +232,7 @@ def _gap_list(summary: dict[str, Any], scope: dict[str, Any]) -> list[str]:
         "'novel' only because the idle-VM capture is narrow, not because they "
         "are inherently malicious. A broader benign capture would tighten this.",
         "**Environment: Windows Defender quarantines parsed attack-sample "
-        "artifacts** unless `C:\\SigmaForge` is AV-excluded (already applied). "
+        "artifacts** unless the repository folder is AV-excluded (see README). "
         "Batch steps skip-and-report so a quarantine never silently drops data.",
         "**Deferred reuse.** The IOC-enrichment tool's ATT&CK-mapping code is a "
         "planned reuse at the technique-backfill milestone (technique-level "
@@ -286,7 +286,7 @@ def run(scorecard_path: str, out_dir: str,
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        prog="sigmagen report",
+        prog="sigmine report",
         description="Aggregate the scorecard into ATT&CK coverage + report (Phase 5).",
     )
     ap.add_argument("--scorecard", default="reports/scorecard.json")

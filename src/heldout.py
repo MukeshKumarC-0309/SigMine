@@ -300,7 +300,7 @@ def run(manifest: str, parsed_dir: str, benign_parsed: str, seeds: list[int],
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        prog="heldout",
+        prog="sigmine heldout",
         description="Multi-seed held-out evaluation (train on some files, test on others).",
     )
     ap.add_argument("--manifest", default="manifest.csv")

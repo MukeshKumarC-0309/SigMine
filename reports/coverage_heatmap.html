@@ -131,7 +131,7 @@
 </style>
 
 <div class="wrap">
-  <p class="eyebrow">sigmagen · detection coverage</p>
+  <p class="eyebrow">sigmine · detection coverage</p>
   <h1>Sigma Coverage Scorecard</h1>
   <p class="lede">Sigma rules auto-generated from labeled EVTX attack samples, then
     validated with Zircolite against a benign baseline. Coverage is reported at
@@ -221,7 +221,7 @@
     ["Kerberos 4768/4769 out of scope","structurally impossible on a standalone VM with no domain controller — excluded by design."],
     ["5 rules flagged","generic discriminators (\\cmd.exe, common parent→child) produce SQL identical to siblings; Zircolite dedups and credits one id. Detected, not uniquely attributed."],
     ["Benign baseline is small","114 Sysmon EID-1 records; some “novel” images are novel only because the idle-VM capture is narrow."],
-    ["Windows Defender quarantines artifacts","parsed attack-sample JSON trips AV; C:\\SigmaForge is now excluded and batch steps skip-and-report."],
+    ["Windows Defender quarantines artifacts","parsed attack-sample JSON trips AV; the repository folder must be AV-excluded and batch steps skip-and-report."],
     ["IOC ATT&CK-code reuse deferred","planned for the technique-backfill milestone, where technique-level mapping is what it provides."],
   ];
   const MAX = 52;

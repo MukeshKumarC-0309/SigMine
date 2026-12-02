@@ -310,7 +310,7 @@ def run(rules_dir: str, malicious: str, out_dir: str, generate_summary: str,
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        prog="sigmagen validate",
+        prog="sigmine validate",
         description="Validate generated Sigma rules with Zircolite (Phase 4).",
     )
     ap.add_argument("--rules", default="rules")

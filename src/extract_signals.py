@@ -384,7 +384,7 @@ def run(malicious_dir: str, benign_path: str, out_dir: str,
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        prog="sigmagen extract-signals",
+        prog="sigmine extract-signals",
         description="Extract discriminating signal sets from parsed EVTX (Phase 2).",
     )
     ap.add_argument("--malicious", default="parsed/malicious",

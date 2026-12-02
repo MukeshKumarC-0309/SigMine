@@ -132,7 +132,7 @@ def write_split(split: dict[str, Any], out_dir: str) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        prog="split",
+        prog="sigmine split",
         description="File-level, stratified train/test split of the malicious corpus.",
     )
     ap.add_argument("--manifest", default="manifest.csv")

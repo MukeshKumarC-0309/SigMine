@@ -1,6 +1,6 @@
-# sigmagen — Coverage & Validation Report
+# sigmine — Coverage & Validation Report
 
-_Generated 2026-11-07 from `reports/scorecard.json`._
+_Generated 2026-12-02 from `reports/scorecard.json`._
 
 ## Overview
 
@@ -39,5 +39,5 @@ _Generated 2026-11-07 from `reports/scorecard.json`._
 4. **Kerberos-dependent techniques (Security 4768/4769) are structurally out of scope** for a standalone VM with no domain controller and are excluded from coverage claims entirely, by design.
 5. **5 rules are 'flagged' (self-detection not uniquely attributed).** Their discriminators are generic (e.g. `\cmd.exe`, common parent→child pairs) and produce detection SQL identical to sibling rules; Zircolite dedups identical queries and credits the hit to one representative rule id. The events are detected — just not under the rule's own id. Signal: low-confidence generic signals don't earn unique attribution.
 6. **Benign baseline is small (114 Sysmon EID-1 records).** Novel-image / novel-parent-child discriminators are sensitive to this; some are 'novel' only because the idle-VM capture is narrow, not because they are inherently malicious. A broader benign capture would tighten this.
-7. **Environment: Windows Defender quarantines parsed attack-sample artifacts** unless `C:\SigmaForge` is AV-excluded (already applied). Batch steps skip-and-report so a quarantine never silently drops data.
+7. **Environment: Windows Defender quarantines parsed attack-sample artifacts** unless the repository folder is AV-excluded (see README). Batch steps skip-and-report so a quarantine never silently drops data.
 8. **Deferred reuse.** The IOC-enrichment tool's ATT&CK-mapping code is a planned reuse at the technique-backfill milestone (technique-level mapping), not for the current tactic-level emitter.

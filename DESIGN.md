@@ -2,7 +2,7 @@
 
 ## Project Identity
 
-**Name:** (working title) `sigmagen` — EVTX-driven Sigma rule auto-generation and validation pipeline
+**Name:** (working title) `sigmine` — EVTX-driven Sigma rule auto-generation and validation pipeline
 **Portfolio slot:** Third DFIR/detection-engineering project — replaces the earlier Volatility3/YARA memory-forensics approach (blocked on labeled memory-image sourcing; pivoted to EVTX logs, which have mature, pre-labeled public corpora).
 **Target audience for this project:** SOC/DFIR and Detection Engineering internship interviewers. This is a detection-engineering-flavored portfolio piece, not a research project — every phase should produce something explainable in an interview, including its limitations.
 **Reuses from other portfolio projects:** ATT&CK-mapping logic from the IOC enrichment tool (Phase 5).
@@ -61,7 +61,7 @@ Given a corpus of Windows Event Log (EVTX) samples individually labeled with MIT
 **Tasks:**
 - [ ] Build EVTX → JSON parser (`python-evtx` or `evtx` Rust crate with Python bindings).
 - [ ] Define one normalized schema across event types (Sysmon 1/3/7/11/13, Security 4688/4624/4698/4699 at minimum): `timestamp, event_id, process, parent_process, command_line, user, target, raw_fields`.
-- [ ] CLI: `sigmagen parse <file.evtx> --out records.json`
+- [ ] CLI: `sigmine parse <file.evtx> --out records.json`
 
 **Exit criteria:** every file in the Phase 0 manifest parses without error into the normalized schema; spot-check output against 3-4 files by hand.
 
@@ -91,7 +91,7 @@ Given a corpus of Windows Event Log (EVTX) samples individually labeled with MIT
 **Tasks:**
 - [ ] Template engine: signal set → Sigma YAML (`title`, `logsource`, `detection.selection`, `detection.condition`, `tags: [attack.txxxx]`).
 - [ ] Validate every generated rule with `pySigma` before accepting it into the output set.
-- [ ] CLI: `sigmagen generate --signals <phase2_output> --out rules/`
+- [ ] CLI: `sigmine generate --signals <phase2_output> --out rules/`
 
 **Exit criteria:** one `.yml` file per processable technique, 100% passing `pySigma` validation (invalid rules are a Phase 3 bug, not a Phase 4 concern).
 
@@ -147,7 +147,7 @@ Explicitly optional. Phases 0-5 alone constitute a complete, defensible project.
 ## Repo Structure
 
 ```
-sigmagen/
+sigmine/
 ├── README.md
 ├── DESIGN.md
 ├── data/

@@ -417,7 +417,7 @@ def _summarize(input_path: str, file_summaries: list[dict[str, Any]]) -> dict[st
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(
-        prog="sigmagen parse",
+        prog="sigmine parse",
         description="Parse EVTX file(s) into normalized JSON records (Phase 1).",
     )
     ap.add_argument("input", help="path to a .evtx file or a directory of them")

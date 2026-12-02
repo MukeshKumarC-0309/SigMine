@@ -1,5 +1,5 @@
 {
-  "name": "sigmagen — EVTX-derived Sigma coverage",
+  "name": "sigmine — EVTX-derived Sigma coverage",
   "versions": {
     "attack": "14",
     "navigator": "4.9.1",
