@@ -2,7 +2,7 @@
 
 ## Project Identity
 
-**Name:** (working title) `sigmine` — EVTX-driven Sigma rule auto-generation and validation pipeline
+**Name:** (working title) `SigMine` — EVTX-driven Sigma rule auto-generation and validation pipeline
 **Portfolio slot:** Third DFIR/detection-engineering project — replaces the earlier Volatility3/YARA memory-forensics approach (blocked on labeled memory-image sourcing; pivoted to EVTX logs, which have mature, pre-labeled public corpora).
 **Target audience for this project:** SOC/DFIR and Detection Engineering internship interviewers. This is a detection-engineering-flavored portfolio piece, not a research project — every phase should produce something explainable in an interview, including its limitations.
 **Reuses from other portfolio projects:** ATT&CK-mapping logic from the IOC enrichment tool (Phase 5).
@@ -147,7 +147,7 @@ Explicitly optional. Phases 0-5 alone constitute a complete, defensible project.
 ## Repo Structure
 
 ```
-sigmine/
+SigMine/
 ├── README.md
 ├── DESIGN.md
 ├── data/

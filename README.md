@@ -1,4 +1,4 @@
-# sigmine
+# SigMine
 
 Generates Sigma rules automatically from labeled EVTX attack samples and validates them with Zircolite, rather than relying on hand-written rules.
 

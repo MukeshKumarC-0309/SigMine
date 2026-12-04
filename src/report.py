@@ -98,7 +98,7 @@ def _navigator_layer(rows: list[dict[str, Any]]) -> dict[str, Any]:
                 "enabled": True,
             })
     return {
-        "name": "sigmine — EVTX-derived Sigma coverage",
+        "name": "SigMine — EVTX-derived Sigma coverage",
         "versions": {"attack": "14", "navigator": "4.9.1", "layer": "4.5"},
         "domain": "enterprise-attack",
         "description": (
@@ -138,7 +138,7 @@ def _report_md(agg: dict[str, Any], summary: dict[str, Any],
     total = summary["rules_total"]
     attack_tactics = [t for t, d in agg.items() if d["is_attack_tactic"]]
     lines: list[str] = []
-    lines.append("# sigmine — Coverage & Validation Report")
+    lines.append("# SigMine — Coverage & Validation Report")
     lines.append("")
     lines.append(f"_Generated {_dt.date.today().isoformat()} from "
                  f"`reports/scorecard.json`._")
