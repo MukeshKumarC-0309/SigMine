@@ -1,4 +1,4 @@
-# sigmine - Coverage & Validation Report
+# SigMine - Coverage & Validation Report
 
 _Generated 2026-12-05 from `reports/scorecard.json`._
 
