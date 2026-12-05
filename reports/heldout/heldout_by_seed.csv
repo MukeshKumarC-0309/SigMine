@@ -1,6 +1,6 @@
-seed,split_file,train_files,test_files,test_distinct,test_in_scope,train_signal_sets_usable,rules_from_train,test_detected_in_scope,test_detected_all,heldout_TPR_in_scope,heldout_TPR_all_test,median_test_files_matched_per_rule,median_share_of_test_files_per_rule
-0,reports/heldout/splits/split_seed0.json,224,54,54,29,117,117,26,26,0.8966,0.4815,10,0.1852
-1,reports/heldout/splits/split_seed1.json,223,55,54,34,112,112,31,31,0.9118,0.5741,17.0,0.3148
-2,reports/heldout/splits/split_seed2.json,224,54,54,31,115,115,26,26,0.8387,0.4815,16,0.2963
-3,reports/heldout/splits/split_seed3.json,224,54,54,30,118,118,27,27,0.9,0.5,7.0,0.1296
-4,reports/heldout/splits/split_seed4.json,223,55,54,28,118,118,24,24,0.8571,0.4444,12.5,0.2315
+seed,split_file,train_files,test_files,test_distinct,test_in_scope,train_signal_sets_usable,rules_from_train,test_detected_in_scope,test_detected_all,heldout_TPR_in_scope,heldout_TPR_all_test,median_test_files_matched_per_rule,median_share_of_test_files_per_rule,FPR_ruleset,FPR_mean_per_rule
+0,reports/heldout/splits/split_seed0.json,224,54,54,29,117,117,26,26,0.8966,0.4815,10,0.1852,not measured (baseline-derived),not measured (baseline-derived)
+1,reports/heldout/splits/split_seed1.json,223,55,54,34,112,112,31,31,0.9118,0.5741,17.0,0.3148,not measured (baseline-derived),not measured (baseline-derived)
+2,reports/heldout/splits/split_seed2.json,224,54,54,31,115,115,26,26,0.8387,0.4815,16,0.2963,not measured (baseline-derived),not measured (baseline-derived)
+3,reports/heldout/splits/split_seed3.json,224,54,54,30,118,118,27,27,0.9,0.5,7.0,0.1296,not measured (baseline-derived),not measured (baseline-derived)
+4,reports/heldout/splits/split_seed4.json,223,55,54,28,118,118,24,24,0.8571,0.4444,12.5,0.2315,not measured (baseline-derived),not measured (baseline-derived)
