@@ -1,4 +1,4 @@
-# SigmaForge
+# sigmine
 
 Generates Sigma rules automatically from labeled EVTX attack samples and validates them with Zircolite, rather than relying on hand-written rules.
 
@@ -8,10 +8,6 @@ selection in a rule traces back to a specific field and a plain-language
 reason. Rules are then run with [Zircolite](https://github.com/wagga40/Zircolite)
 over attack samples they were **not** derived from, to measure held-out
 detection.
-
-> Not to be confused with other projects of the same name: this one does not
-> help you hand-author or convert Sigma rules; it generates them from labeled
-> logs and scores them.
 
 ---
 
