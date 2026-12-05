@@ -203,7 +203,8 @@ def main(argv: list[str] | None = None) -> int:
     print(f"  accepted:        {a['accepted']}")
     print(f"  flagged:         {a['flagged']}")
     print(f"  discarded:       {a['discarded']}  (FPR >= {a['fpr_threshold']:.0%})")
-    print(f"self-TPR overall:  {a['self_TPR_overall']:.1%}")
+    print(f"self-detection (train, circular): {a['self_TPR_overall']:.1%}"
+          "  [held-out TPR: run src/heldout.py]")
     print(f"mean FPR overall:  {a['mean_FPR_overall']:.2%}")
     print(f"scorecard:         {a['scorecard_csv']}")
     return 0
