@@ -1,4 +1,4 @@
-﻿import os, csv
+import os, csv
 
 SRC_DIR = os.path.join("data", "malicious", "EVTX-ATTACK-SAMPLES")
 rows = []

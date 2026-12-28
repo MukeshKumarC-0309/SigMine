@@ -36,6 +36,8 @@ _SECURITY_PROVIDER = "Microsoft-Windows-Security-Auditing"
 
 class RecordError(Exception):
     pass
+
+
 def _localname(tag: str) -> str:
     return tag.split("}", 1)[1] if "}" in tag else tag
 
