@@ -76,8 +76,8 @@ and the full gap list is in [`reports/summary_report.md`](reports/summary_report
                           → Zircolite on test only, repeated over seeds
 ```
 
-See [`DESIGN.md`](DESIGN.md) for the original specification and phase exit
-criteria.
+See [`DESIGN.md`](DESIGN.md) for the design of each stage and how the results
+compare with the original targets.
 
 ## Reproducing results
 
@@ -159,7 +159,7 @@ tests/          leakage tests for the split, FPR-reporting tests
 rules/          generated Sigma YAML (one per processable sample, full corpus)
 signals/        Phase 2 candidate signal sets (intermediate contract with Phase 3)
 reports/        scorecard, held-out results, Navigator layer, coverage page, summary
-DESIGN.md       original specification, phases, metrics, non-goals
+DESIGN.md       scope, stage design, targets and results
 manifest.csv    corpus catalog (file -> tactic folder)
 ```
 
